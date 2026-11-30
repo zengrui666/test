@@ -7,14 +7,13 @@ using System.Text;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using DevExpress.XtraEditors;
 using Cowain_Machine.Flow;
 using Cowain_AutoMotion;
 using Cowain_Machine;
 
 namespace Cowain_AutoDispenser.FormView._4弹窗
 {
-    public partial class frm_HardWare : DevExpress.XtraBars.Ribbon.RibbonForm
+    public partial class frm_HardWare : Form
     {
         public frm_HardWare()
         {
@@ -23,14 +22,15 @@ namespace Cowain_AutoDispenser.FormView._4弹窗
 
         private void frm_HardWare_Load(object sender, EventArgs e)
         {
-            radioRemote.EditValue = ConvertHelper.GetDef_Int(MachineDataDefine.HardwareCfg.Remote);
-            radioAxis.EditValue = (int)MachineDataDefine.HardwareCfg.AxisTypeEnum;
-          //  radiomaterial.EditValue = (int)MachineDataDefine.HardwareCfg.MaterialTypeEnum;
+            int remote = ConvertHelper.GetDef_Int(MachineDataDefine.HardwareCfg.Remote);
+            radioRemoteOn.Checked = remote == 1;
+            radioRemoteOff.Checked = remote != 1;
+            radioAxisInovance.Checked = true;
         }
 
-        private void BtnOK_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        private void BtnOK_Click(object sender, EventArgs e)
         {
-            MachineDataDefine.HardwareCfg.Remote = ConvertHelper.GetDef_Int(radioRemote.EditValue);
+            MachineDataDefine.HardwareCfg.Remote = radioRemoteOn.Checked ? 1 : 0;
             if (MachineDataDefine.HardwareCfg.Remote == 1)
             {
                 MachineDataDefine.machineState.b_UseRemoteQualification = true;
@@ -39,14 +39,12 @@ namespace Cowain_AutoDispenser.FormView._4弹窗
             {
                 MachineDataDefine.machineState.b_UseRemoteQualification = false;
             }
-            MachineDataDefine.HardwareCfg.AxisTypeEnum = (AxisType)radioAxis.EditValue;
-            //MachineDataDefine.HardwareCfg.AxisTypeEnum = AxisType.汇川;
+            MachineDataDefine.HardwareCfg.AxisTypeEnum = AxisType.汇川;
             MachineDataDefine.HardwareCfg.WriteParams(MachineDataDefine.HardwareCfg);
-          //  MachineDataDefine.HardwareCfg.MaterialTypeEnum = (MaterialType)radiomaterial.EditValue;
             this.DialogResult = DialogResult.OK;
         }
 
-        private void BtnCancel_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        private void BtnCancel_Click(object sender, EventArgs e)
         {
             this.DialogResult = DialogResult.Cancel;
         }

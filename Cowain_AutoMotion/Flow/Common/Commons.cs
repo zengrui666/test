@@ -1,6 +1,6 @@
 ﻿using Cowain_Form.FormView;
 using Cowain_Machine.Flow;
-using DevExpress.XtraCharts;
+using DevExpress.XtraCharts; // TODO: remove together with the HomeForm chart migration
 using MotionBase;
 using System;
 using System.Collections.Generic;

@@ -22,7 +22,6 @@ using Cowain_AutoMachine.Flow.IO_Cylinder_Motor;
 using Cowain_AutoMachine.Flow.IO_Cylinder;
 using OpenOffice_Connect;
 using System.Reflection;
-using DevExpress.ReportServer.IndexedCache;
 using Cowain_AutoMotion.Flow.MESAndHIVE.Control;
 using static Chart.ChartTime;
 using static Cowain_Form.FormView.frm_Main;

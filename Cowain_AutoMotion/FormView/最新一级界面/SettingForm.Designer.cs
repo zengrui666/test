@@ -29,72 +29,60 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            this.xtraTabControlMain = new DevExpress.XtraTab.XtraTabControl();
-            this.xtraTabPage信息配置 = new DevExpress.XtraTab.XtraTabPage();
+            this.xtraTabControlMain = new System.Windows.Forms.TabControl();
+            this.xtraTabPage信息配置 = new System.Windows.Forms.TabPage();
             this.panel_configContain = new System.Windows.Forms.Panel();
-            this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
-            this.labShow = new DevExpress.XtraEditors.LabelControl();
-            this.groupControl1 = new DevExpress.XtraEditors.GroupControl();
-            this.btn_Config = new DevExpress.XtraEditors.SimpleButton();
+            this.panelControl1 = new System.Windows.Forms.Panel();
+            this.labShow = new System.Windows.Forms.Label();
+            this.groupControl1 = new System.Windows.Forms.GroupBox();
+            this.btn_Config = new System.Windows.Forms.Button();
             this.lb_splitLine = new System.Windows.Forms.Label();
-            this.groupControl_general = new DevExpress.XtraEditors.GroupControl();
+            this.groupControl_general = new System.Windows.Forms.GroupBox();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
-            this.cmb_Style = new DevExpress.XtraEditors.ComboBoxEdit();
-            this.labStyle = new DevExpress.XtraEditors.LabelControl();
-            this.labSite = new DevExpress.XtraEditors.LabelControl();
-            this.labStation = new DevExpress.XtraEditors.LabelControl();
-            this.labMachine = new DevExpress.XtraEditors.LabelControl();
-            this.lab语言 = new DevExpress.XtraEditors.LabelControl();
-            this.cmb_site = new DevExpress.XtraEditors.ComboBoxEdit();
-            this.cmb_station = new DevExpress.XtraEditors.ComboBoxEdit();
-            this.cmb_language = new DevExpress.XtraEditors.ComboBoxEdit();
-            this.btn_saveGeneral = new DevExpress.XtraEditors.SimpleButton();
-            this.labLine = new DevExpress.XtraEditors.LabelControl();
-            this.spinEdit_qpl = new DevExpress.XtraEditors.ComboBoxEdit();
-            this.cmb_line = new DevExpress.XtraEditors.TextEdit();
-            this.check_NoUseMesLogin = new DevExpress.XtraEditors.CheckEdit();
-            this.TabPage胶路参数 = new DevExpress.XtraTab.XtraTabPage();
-            this.TabPage设备参数 = new DevExpress.XtraTab.XtraTabPage();
-            this.TabPage手动 = new DevExpress.XtraTab.XtraTabPage();
+            this.cmb_Style = new System.Windows.Forms.ComboBox();
+            this.labStyle = new System.Windows.Forms.Label();
+            this.labSite = new System.Windows.Forms.Label();
+            this.labStation = new System.Windows.Forms.Label();
+            this.labMachine = new System.Windows.Forms.Label();
+            this.lab语言 = new System.Windows.Forms.Label();
+            this.cmb_site = new System.Windows.Forms.ComboBox();
+            this.cmb_station = new System.Windows.Forms.ComboBox();
+            this.cmb_language = new System.Windows.Forms.ComboBox();
+            this.btn_saveGeneral = new System.Windows.Forms.Button();
+            this.labLine = new System.Windows.Forms.Label();
+            this.spinEdit_qpl = new System.Windows.Forms.ComboBox();
+            this.cmb_line = new System.Windows.Forms.TextBox();
+            this.check_NoUseMesLogin = new System.Windows.Forms.CheckBox();
+            this.TabPage胶路参数 = new System.Windows.Forms.TabPage();
+            this.TabPage设备参数 = new System.Windows.Forms.TabPage();
+            this.TabPage手动 = new System.Windows.Forms.TabPage();
             this.timer1 = new System.Windows.Forms.Timer(this.components);
             this.timer2 = new System.Windows.Forms.Timer(this.components);
-            ((System.ComponentModel.ISupportInitialize)(this.xtraTabControlMain)).BeginInit();
             this.xtraTabControlMain.SuspendLayout();
             this.xtraTabPage信息配置.SuspendLayout();
             this.panel_configContain.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).BeginInit();
             this.panelControl1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.groupControl1)).BeginInit();
             this.groupControl1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.groupControl_general)).BeginInit();
             this.groupControl_general.SuspendLayout();
-            this.tableLayoutPanel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.cmb_Style.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.cmb_site.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.cmb_station.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.cmb_language.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.spinEdit_qpl.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.cmb_line.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.check_NoUseMesLogin.Properties)).BeginInit();
+            this.tableLayoutPanel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // xtraTabControlMain
             // 
-            this.xtraTabControlMain.Appearance.BackColor = System.Drawing.Color.Transparent;
-            this.xtraTabControlMain.Appearance.Options.UseBackColor = true;
+            
             this.xtraTabControlMain.Dock = System.Windows.Forms.DockStyle.Fill;
             this.xtraTabControlMain.Location = new System.Drawing.Point(0, 0);
             this.xtraTabControlMain.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.xtraTabControlMain.Name = "xtraTabControlMain";
-            this.xtraTabControlMain.SelectedTabPage = this.xtraTabPage信息配置;
+            this.xtraTabControlMain.SelectedTab = this.xtraTabPage信息配置;
             this.xtraTabControlMain.Size = new System.Drawing.Size(1559, 779);
             this.xtraTabControlMain.TabIndex = 0;
-            this.xtraTabControlMain.TabPages.AddRange(new DevExpress.XtraTab.XtraTabPage[] {
+            this.xtraTabControlMain.TabPages.AddRange(new System.Windows.Forms.TabPage[] {
             this.xtraTabPage信息配置,
             this.TabPage胶路参数,
             this.TabPage设备参数,
             this.TabPage手动});
-            this.xtraTabControlMain.SelectedPageChanged += new DevExpress.XtraTab.TabPageChangedEventHandler(this.xtraTabControlMain_SelectedPageChanged);
+            this.xtraTabControlMain.SelectedIndexChanged += new System.EventHandler(this.xtraTabControlMain_SelectedPageChanged);
             // 
             // xtraTabPage信息配置
             // 
@@ -137,7 +125,6 @@
             // groupControl1
             // 
             this.groupControl1.Controls.Add(this.btn_Config);
-            this.groupControl1.GroupStyle = DevExpress.Utils.GroupStyle.Light;
             this.groupControl1.Location = new System.Drawing.Point(30, 455);
             this.groupControl1.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.groupControl1.Name = "groupControl1";
@@ -147,8 +134,7 @@
             // 
             // btn_Config
             // 
-            this.btn_Config.Appearance.ForeColor = System.Drawing.Color.Black;
-            this.btn_Config.Appearance.Options.UseForeColor = true;
+            this.btn_Config.ForeColor = System.Drawing.Color.Black;
             this.btn_Config.Location = new System.Drawing.Point(71, 66);
             this.btn_Config.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.btn_Config.Name = "btn_Config";
@@ -174,7 +160,6 @@
             // groupControl_general
             // 
             this.groupControl_general.Controls.Add(this.tableLayoutPanel1);
-            this.groupControl_general.GroupStyle = DevExpress.Utils.GroupStyle.Light;
             this.groupControl_general.Location = new System.Drawing.Point(27, 15);
             this.groupControl_general.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.groupControl_general.Name = "groupControl_general";
@@ -219,23 +204,19 @@
             // cmb_Style
             // 
             this.cmb_Style.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.cmb_Style.EditValue = "E_SKU";
+            this.cmb_Style.Text = "E_SKU";
             this.cmb_Style.Location = new System.Drawing.Point(117, 62);
             this.cmb_Style.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.cmb_Style.Name = "cmb_Style";
-            this.cmb_Style.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cmb_Style.Properties.Appearance.Options.UseFont = true;
-            this.cmb_Style.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
-            this.cmb_Style.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
+            this.cmb_Style.Font = new System.Drawing.Font("Tahoma", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cmb_Style.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmb_Style.Size = new System.Drawing.Size(168, 28);
             this.cmb_Style.TabIndex = 12;
             // 
             // labStyle
             // 
             this.labStyle.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.labStyle.Appearance.Font = new System.Drawing.Font("Tahoma", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labStyle.Appearance.Options.UseFont = true;
+            this.labStyle.Font = new System.Drawing.Font("Tahoma", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labStyle.Location = new System.Drawing.Point(14, 66);
             this.labStyle.Margin = new System.Windows.Forms.Padding(14, 5, 5, 5);
             this.labStyle.Name = "labStyle";
@@ -246,8 +227,7 @@
             // labSite
             // 
             this.labSite.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.labSite.Appearance.Font = new System.Drawing.Font("Tahoma", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labSite.Appearance.Options.UseFont = true;
+            this.labSite.Font = new System.Drawing.Font("Tahoma", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labSite.Location = new System.Drawing.Point(14, 15);
             this.labSite.Margin = new System.Windows.Forms.Padding(14, 5, 5, 5);
             this.labSite.Name = "labSite";
@@ -258,8 +238,7 @@
             // labStation
             // 
             this.labStation.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.labStation.Appearance.Font = new System.Drawing.Font("Tahoma", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labStation.Appearance.Options.UseFont = true;
+            this.labStation.Font = new System.Drawing.Font("Tahoma", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labStation.Location = new System.Drawing.Point(14, 170);
             this.labStation.Margin = new System.Windows.Forms.Padding(14, 5, 5, 5);
             this.labStation.Name = "labStation";
@@ -270,8 +249,7 @@
             // labMachine
             // 
             this.labMachine.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.labMachine.Appearance.Font = new System.Drawing.Font("Tahoma", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labMachine.Appearance.Options.UseFont = true;
+            this.labMachine.Font = new System.Drawing.Font("Tahoma", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labMachine.Location = new System.Drawing.Point(14, 221);
             this.labMachine.Margin = new System.Windows.Forms.Padding(14, 5, 5, 5);
             this.labMachine.Name = "labMachine";
@@ -282,8 +260,7 @@
             // lab语言
             // 
             this.lab语言.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.lab语言.Appearance.Font = new System.Drawing.Font("Tahoma", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lab语言.Appearance.Options.UseFont = true;
+            this.lab语言.Font = new System.Drawing.Font("Tahoma", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lab语言.Location = new System.Drawing.Point(14, 272);
             this.lab语言.Margin = new System.Windows.Forms.Padding(14, 5, 5, 5);
             this.lab语言.Name = "lab语言";
@@ -294,15 +271,12 @@
             // cmb_site
             // 
             this.cmb_site.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.cmb_site.EditValue = "ITKS";
+            this.cmb_site.Text = "ITKS";
             this.cmb_site.Location = new System.Drawing.Point(117, 11);
             this.cmb_site.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.cmb_site.Name = "cmb_site";
-            this.cmb_site.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cmb_site.Properties.Appearance.Options.UseFont = true;
-            this.cmb_site.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
-            this.cmb_site.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
+            this.cmb_site.Font = new System.Drawing.Font("Tahoma", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cmb_site.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmb_site.Size = new System.Drawing.Size(168, 28);
             this.cmb_site.TabIndex = 10;
             this.cmb_site.SelectedIndexChanged += new System.EventHandler(this.cmb_site_SelectedIndexChanged);
@@ -310,30 +284,24 @@
             // cmb_station
             // 
             this.cmb_station.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.cmb_station.EditValue = "FT850";
+            this.cmb_station.Text = "FT850";
             this.cmb_station.Location = new System.Drawing.Point(117, 166);
             this.cmb_station.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.cmb_station.Name = "cmb_station";
-            this.cmb_station.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cmb_station.Properties.Appearance.Options.UseFont = true;
-            this.cmb_station.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
-            this.cmb_station.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
+            this.cmb_station.Font = new System.Drawing.Font("Tahoma", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cmb_station.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmb_station.Size = new System.Drawing.Size(168, 28);
             this.cmb_station.TabIndex = 12;
             // 
             // cmb_language
             // 
             this.cmb_language.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.cmb_language.EditValue = "简体中文";
+            this.cmb_language.Text = "简体中文";
             this.cmb_language.Location = new System.Drawing.Point(117, 268);
             this.cmb_language.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.cmb_language.Name = "cmb_language";
-            this.cmb_language.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cmb_language.Properties.Appearance.Options.UseFont = true;
-            this.cmb_language.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
-            this.cmb_language.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
+            this.cmb_language.Font = new System.Drawing.Font("Tahoma", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cmb_language.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmb_language.Size = new System.Drawing.Size(168, 28);
             this.cmb_language.TabIndex = 13;
             this.cmb_language.SelectedIndexChanged += new System.EventHandler(this.cmb_language_SelectedIndexChanged);
@@ -341,8 +309,7 @@
             // btn_saveGeneral
             // 
             this.btn_saveGeneral.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
-            this.btn_saveGeneral.Appearance.Font = new System.Drawing.Font("Tahoma", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btn_saveGeneral.Appearance.Options.UseFont = true;
+            this.btn_saveGeneral.Font = new System.Drawing.Font("Tahoma", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btn_saveGeneral.Location = new System.Drawing.Point(167, 340);
             this.btn_saveGeneral.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.btn_saveGeneral.Name = "btn_saveGeneral";
@@ -354,8 +321,7 @@
             // labLine
             // 
             this.labLine.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.labLine.Appearance.Font = new System.Drawing.Font("Tahoma", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labLine.Appearance.Options.UseFont = true;
+            this.labLine.Font = new System.Drawing.Font("Tahoma", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labLine.Location = new System.Drawing.Point(14, 118);
             this.labLine.Margin = new System.Windows.Forms.Padding(14, 5, 5, 5);
             this.labLine.Name = "labLine";
@@ -366,27 +332,23 @@
             // spinEdit_qpl
             // 
             this.spinEdit_qpl.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.spinEdit_qpl.EditValue = "Line 1";
+            this.spinEdit_qpl.Text = "Line 1";
             this.spinEdit_qpl.Location = new System.Drawing.Point(117, 217);
             this.spinEdit_qpl.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.spinEdit_qpl.Name = "spinEdit_qpl";
-            this.spinEdit_qpl.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.spinEdit_qpl.Properties.Appearance.Options.UseFont = true;
-            this.spinEdit_qpl.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
-            this.spinEdit_qpl.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
+            this.spinEdit_qpl.Font = new System.Drawing.Font("Tahoma", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.spinEdit_qpl.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.spinEdit_qpl.Size = new System.Drawing.Size(168, 28);
             this.spinEdit_qpl.TabIndex = 14;
             // 
             // cmb_line
             // 
             this.cmb_line.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.cmb_line.EditValue = "Line 1";
+            this.cmb_line.Text = "Line 1";
             this.cmb_line.Location = new System.Drawing.Point(117, 114);
             this.cmb_line.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.cmb_line.Name = "cmb_line";
-            this.cmb_line.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cmb_line.Properties.Appearance.Options.UseFont = true;
+            this.cmb_line.Font = new System.Drawing.Font("Tahoma", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cmb_line.Size = new System.Drawing.Size(168, 28);
             this.cmb_line.TabIndex = 11;
             // 
@@ -397,9 +359,7 @@
             this.check_NoUseMesLogin.Location = new System.Drawing.Point(8, 334);
             this.check_NoUseMesLogin.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.check_NoUseMesLogin.Name = "check_NoUseMesLogin";
-            this.check_NoUseMesLogin.Properties.Caption = "本地登陆";
-            this.check_NoUseMesLogin.Properties.ContentAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.check_NoUseMesLogin.Properties.GlyphAlignment = DevExpress.Utils.HorzAlignment.Default;
+            this.check_NoUseMesLogin.Text = "本地登陆";
             this.check_NoUseMesLogin.Size = new System.Drawing.Size(95, 24);
             this.check_NoUseMesLogin.TabIndex = 15;
             // 
@@ -436,60 +396,49 @@
             this.Name = "SettingForm";
             this.Text = "SettingForm";
             this.Load += new System.EventHandler(this.SettingForm_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.xtraTabControlMain)).EndInit();
             this.xtraTabControlMain.ResumeLayout(false);
             this.xtraTabPage信息配置.ResumeLayout(false);
             this.panel_configContain.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).EndInit();
             this.panelControl1.ResumeLayout(false);
             this.panelControl1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.groupControl1)).EndInit();
             this.groupControl1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.groupControl_general)).EndInit();
             this.groupControl_general.ResumeLayout(false);
             this.tableLayoutPanel1.ResumeLayout(false);
-            this.tableLayoutPanel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.cmb_Style.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.cmb_site.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.cmb_station.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.cmb_language.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.spinEdit_qpl.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.cmb_line.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.check_NoUseMesLogin.Properties)).EndInit();
+            this.tableLayoutPanel1.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
 
-        private DevExpress.XtraTab.XtraTabControl xtraTabControlMain;
-        private DevExpress.XtraTab.XtraTabPage xtraTabPage信息配置;
+        private System.Windows.Forms.TabControl xtraTabControlMain;
+        private System.Windows.Forms.TabPage xtraTabPage信息配置;
         private System.Windows.Forms.Panel panel_configContain;
-        private DevExpress.XtraEditors.GroupControl groupControl_general;
+        private System.Windows.Forms.GroupBox groupControl_general;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
-        private DevExpress.XtraEditors.LabelControl labSite;
-        private DevExpress.XtraEditors.LabelControl labLine;
-        private DevExpress.XtraEditors.LabelControl labStation;
-        private DevExpress.XtraEditors.LabelControl labMachine;
-        private DevExpress.XtraEditors.LabelControl lab语言;
-        private DevExpress.XtraEditors.SimpleButton btn_saveGeneral;
-        private DevExpress.XtraEditors.ComboBoxEdit cmb_site;
-        private DevExpress.XtraEditors.ComboBoxEdit cmb_station;
-        private DevExpress.XtraEditors.ComboBoxEdit cmb_language;
+        private System.Windows.Forms.Label labSite;
+        private System.Windows.Forms.Label labLine;
+        private System.Windows.Forms.Label labStation;
+        private System.Windows.Forms.Label labMachine;
+        private System.Windows.Forms.Label lab语言;
+        private System.Windows.Forms.Button btn_saveGeneral;
+        private System.Windows.Forms.ComboBox cmb_site;
+        private System.Windows.Forms.ComboBox cmb_station;
+        private System.Windows.Forms.ComboBox cmb_language;
         private System.Windows.Forms.Label lb_splitLine;
-        private DevExpress.XtraEditors.PanelControl panelControl1;
-        private DevExpress.XtraEditors.SimpleButton btn_Config;
-        private DevExpress.XtraEditors.GroupControl groupControl1;
-        private DevExpress.XtraTab.XtraTabPage TabPage胶路参数;
-        private DevExpress.XtraTab.XtraTabPage TabPage设备参数;
-        private DevExpress.XtraTab.XtraTabPage TabPage手动;
-        private DevExpress.XtraEditors.LabelControl labShow;
-        private DevExpress.XtraEditors.LabelControl labStyle;
-        private DevExpress.XtraEditors.ComboBoxEdit cmb_Style;
+        private System.Windows.Forms.Panel panelControl1;
+        private System.Windows.Forms.Button btn_Config;
+        private System.Windows.Forms.GroupBox groupControl1;
+        private System.Windows.Forms.TabPage TabPage胶路参数;
+        private System.Windows.Forms.TabPage TabPage设备参数;
+        private System.Windows.Forms.TabPage TabPage手动;
+        private System.Windows.Forms.Label labShow;
+        private System.Windows.Forms.Label labStyle;
+        private System.Windows.Forms.ComboBox cmb_Style;
         private System.Windows.Forms.Timer timer1;
-        private DevExpress.XtraEditors.ComboBoxEdit spinEdit_qpl;
-        private DevExpress.XtraEditors.TextEdit cmb_line;
-        private DevExpress.XtraEditors.CheckEdit check_NoUseMesLogin;
+        private System.Windows.Forms.ComboBox spinEdit_qpl;
+        private System.Windows.Forms.TextBox cmb_line;
+        private System.Windows.Forms.CheckBox check_NoUseMesLogin;
         private System.Windows.Forms.Timer timer2;
     }
 }

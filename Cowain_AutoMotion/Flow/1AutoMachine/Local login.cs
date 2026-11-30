@@ -1,5 +1,4 @@
 ﻿using Cowain_Machine;
-using DevExpress.XtraGrid.Views.Card.ViewInfo;
 using System;
 using System.Collections.Generic;
 using System.IO;

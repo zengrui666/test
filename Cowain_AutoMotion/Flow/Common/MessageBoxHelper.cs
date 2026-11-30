@@ -1,11 +1,5 @@
-﻿using DevExpress.XtraEditors;
-using DevExpress.XtraSplashScreen;
-using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Linq;
+﻿using System;
 using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace Cowain_AutoMotion
@@ -23,7 +17,7 @@ namespace Cowain_AutoMotion
         {
             if (m_HandleWait != null)
                 m_HandleWait.CloseWait();
-            return DevExpress.XtraEditors.XtraMessageBox.Show(text, caption, buttons, icon);
+            return MessageBox.Show(text, caption, buttons, icon);
         }
 
 
@@ -135,11 +129,8 @@ namespace Cowain_AutoMotion
                 sb.AppendLine("【未处理异常】：" + strMsg);
             }
             sb.AppendLine("***************************************************************");
-            //return sb.ToString();
             DxMsgShowErr(sb.ToString());
         }
-
-
     }
 
     /// <summary>
@@ -148,43 +139,11 @@ namespace Cowain_AutoMotion
     public class HandleWait
     {
         /// <summary>
-        /// 显示操作等待（同步）
-        /// </summary>
-        /// <param name="waitFrm"></param>
-        /// <param name="caption"></param>
-        /// <param name="title"></param>
-        /// <param name="size"></param>
-        public static DevExpress.Utils.WaitDialogForm ShowWait(DevExpress.Utils.WaitDialogForm waitFrm, string caption = "请稍后......", string title = "正在加载数据", int width = 300, int height = 100)
-        {
-            Size size = new Size(width, height);
-            waitFrm = new DevExpress.Utils.WaitDialogForm(caption, title, size);
-
-            return waitFrm;
-        }
-
-        /// <summary>
-        /// 关闭操作等待（同步）
-        /// </summary>
-        /// <param name="waitFrm"></param>
-        public static void CloseWait(DevExpress.Utils.WaitDialogForm waitFrm)
-        {
-            waitFrm.Visible = false;
-        }
-
-        private SplashScreenManager SplashScreen;
-
-
-
-
-        /// <summary>
-        /// 显示操作等待
+        /// 显示操作等待。
+        /// 原 DevExpress 等待窗从未初始化，实际不显示；此处保留接口以维持现有行为。
         /// </summary>
         public void ShowWait()
         {
-            if (SplashScreen != null && !SplashScreen.IsSplashFormVisible)
-            {
-                SplashScreen.ShowWaitForm();
-            }
         }
 
         /// <summary>
@@ -192,10 +151,6 @@ namespace Cowain_AutoMotion
         /// </summary>
         public void CloseWait()
         {
-            if (SplashScreen != null && SplashScreen.IsSplashFormVisible)
-            {
-                SplashScreen.CloseWaitForm();
-            }
         }
     }
 }

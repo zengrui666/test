@@ -1,6 +1,5 @@
 ﻿using Cowain_AutoDispenser.MESAndHIVE;
 using Cowain_Machine.Flow;
-using DevExpress.XtraPrinting.Native;
 using Newtonsoft.Json;
 using Post;
 using System;

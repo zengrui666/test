@@ -21,7 +21,6 @@ using static Cowain_AutoMotion.Flow.Common.MySqlSQLSugar;
 using Cowain_AutoMotion.Flow.Common;
 using Cowain_AutoMotion.Flow.MySqlData;
 using System.IO;
-using DevExpress.XtraPrinting;
 using Cowain_AutoDispenser.MESAndHIVE;
 using MySqlX.XDevAPI.Common;
 using static Cowain_AutoMotion.RunnerIn;

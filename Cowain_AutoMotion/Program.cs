@@ -5,8 +5,6 @@ using Cowain_AutoMotion.FormView;
 using Cowain_Form.FormView;
 using Cowain_Machine;
 using Cowain_Machine.Flow;
-using DevExpress.Utils;
-using DevExpress.XtraEditors;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -25,11 +23,6 @@ namespace Cowain_AutoMotion
         [STAThread]
         static void Main()
         {
-            //禁用动画/透明等耗性能的特性
-            WindowsFormsSettings.OptimizeRemoteConnectionPerformance = DefaultBoolean.True;
-            //禁用平滑滚动相关事件
-            WindowsFormsSettings.AllowPixelScrolling = DefaultBoolean.False;
-
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             if (!HslCommunication.Authorization.SetAuthorizationCode("whx"))

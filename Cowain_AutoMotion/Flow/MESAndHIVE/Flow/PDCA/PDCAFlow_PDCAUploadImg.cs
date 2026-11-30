@@ -9,7 +9,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Timers;
 using static Cowain_AutoDispenser.MESAndHIVE.MESAndHIVEType;
-using static DevExpress.Skins.SolidColorHelper;
 
 namespace Cowain_AutoDispenser.MESAndHIVE
 {

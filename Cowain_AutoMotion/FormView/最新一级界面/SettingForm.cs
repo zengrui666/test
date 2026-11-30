@@ -11,7 +11,6 @@ using Cowain;
 using ReadAndWriteConfig;
 using Cowain_AutoMotion.Flow;
 using Cowain_AutoMotion.FormView._4弹窗;
-using DevExpress.XtraEditors.Controls;
 using static Cowain_AutoMotion.SQLSugarHelper;
 using System.Reflection;
 using MotionBase;
@@ -23,14 +22,13 @@ using System.IO;
 using static Cowain_AutoMotion.Flow.Common.MySqlSQLSugar;
 using Cowain_AutoMotion.Flow.Common;
 using Cowain_AutoMotion.Flow.MySqlData;
-using DevExpress.Utils.MVVM;
 using Cowain_AutoMotion.Flow._2Work;
 
 namespace Cowain_Form.FormView
 {
 
 
-    public partial class SettingForm : DevExpress.XtraEditors.XtraForm
+    public partial class SettingForm : Form
     {
         public SettingForm(clsMachine pM)
         {
@@ -70,37 +68,37 @@ namespace Cowain_Form.FormView
                 return;
             }
             check_NoUseMesLogin.Checked = !MachineDataDefine.settingData.AccessControlWithMES;
-            cmb_station.Properties.Items.Clear();
+            cmb_station.Items.Clear();
             foreach (var item in MachineDataDefine.settingData.GeneralConfig.ProdType)
             {
-                cmb_Style.Properties.Items.Add(item);
+                cmb_Style.Items.Add(item);
             }
             cmb_Style.Text = MachineDataDefine.settingData.ProdType;
             //foreach (var item in MachineDataDefine.settingData.GeneralConfig.Line)
             //{
-            //    cmb_line.Properties.Items.Add(item);
+            //    cmb_line.Items.Add(item);
             //}
             cmb_line.Text = MachineDataDefine.settingData.Line;
             foreach (var item in MachineDataDefine.settingData.GeneralConfig.Station)
             {
-                cmb_station.Properties.Items.Add(item);
+                cmb_station.Items.Add(item);
             }
             cmb_station.Text = MachineDataDefine.settingData.Station;
             foreach (var item in MachineDataDefine.settingData.GeneralConfig.Site)
             {
-                cmb_site.Properties.Items.Add(item);
+                cmb_site.Items.Add(item);
             }
             cmb_site.Text= MachineDataDefine.settingData.Site;
             foreach (var item in MachineDataDefine.settingData.GeneralConfig.Machine)
             {
-                spinEdit_qpl.Properties.Items.Add(item);
+                spinEdit_qpl.Items.Add(item);
             }
             spinEdit_qpl.Text = MachineDataDefine.settingData.Machine;
             ////读取语言
             string lan = ConfigHelper.GetAppConfig("Paramter", "Language");
             foreach (var item in MachineDataDefine.settingData.GeneralConfig.Language)
             {
-                cmb_language.Properties.Items.Add(item);
+                cmb_language.Items.Add(item);
             }
             
             cmb_language.SelectedIndex = ConvertHelper.GetDef_Int(lan, 1) - 1;
@@ -141,30 +139,30 @@ namespace Cowain_Form.FormView
             if (enLoginType == Sys_Define.enPasswordType.Operator ||
                 enLoginType == Sys_Define.enPasswordType.UnLogin)
             {
-                this.TabPage胶路参数.PageVisible = false;
-                this.TabPage设备参数.PageVisible = false;
-                this.TabPage手动.PageVisible = false;
+                SetTabPageVisible(this.TabPage胶路参数, false);
+                SetTabPageVisible(this.TabPage设备参数, false);
+                SetTabPageVisible(this.TabPage手动, false);
                 this.check_NoUseMesLogin.Visible = false;
             }
             else if (enLoginType == Sys_Define.enPasswordType.Eng)
             {
-                this.TabPage胶路参数.PageVisible = true;
-                this.TabPage设备参数.PageVisible = true;
-                this.TabPage手动.PageVisible = true;
+                SetTabPageVisible(this.TabPage胶路参数, true);
+                SetTabPageVisible(this.TabPage设备参数, true);
+                SetTabPageVisible(this.TabPage手动, true);
                 this.check_NoUseMesLogin.Visible = false;
             }
             else if (enLoginType == Sys_Define.enPasswordType.MacEng) 
             {
-                this.TabPage胶路参数.PageVisible = true;
-                this.TabPage设备参数.PageVisible = true;
-                this.TabPage手动.PageVisible = false;
+                SetTabPageVisible(this.TabPage胶路参数, true);
+                SetTabPageVisible(this.TabPage设备参数, true);
+                SetTabPageVisible(this.TabPage手动, false);
                 this.check_NoUseMesLogin.Visible = false;
             }
             else if (enLoginType == Sys_Define.enPasswordType.Maker)
             {
-                this.TabPage胶路参数.PageVisible = true;
-                this.TabPage设备参数.PageVisible = true;
-                this.TabPage手动.PageVisible = true;
+                SetTabPageVisible(this.TabPage胶路参数, true);
+                SetTabPageVisible(this.TabPage设备参数, true);
+                SetTabPageVisible(this.TabPage手动, true);
                 this.check_NoUseMesLogin.Visible = true;
                 this.check_NoUseMesLogin.Enabled = true;
             }
@@ -228,11 +226,10 @@ namespace Cowain_Form.FormView
             }
         }
 
-        private void xtraTabControlMain_SelectedPageChanged(object sender, DevExpress.XtraTab.TabPageChangedEventArgs e)
+        private void xtraTabControlMain_SelectedPageChanged(object sender, EventArgs e)
         {
-
-            int selectIndex = xtraTabControlMain.SelectedTabPageIndex;
-            if (selectIndex==0)
+            int selectIndex = GetSelectedPageIndex();
+            if (selectIndex == 0)
             {
                 return;
             }
@@ -243,7 +240,75 @@ namespace Cowain_Form.FormView
                     pFormView[i].Hide();
                 }
             }
-            pFormView[selectIndex].Show();
+            if (selectIndex >= 0 && selectIndex < pFormView.Length && pFormView[selectIndex] != null)
+            {
+                pFormView[selectIndex].Show();
+            }
+        }
+
+        /// <summary>
+        /// 标准 TabControl 不支持 PageVisible，隐藏页时从集合移除，显示时按原索引插回。
+        /// </summary>
+        private void SetTabPageVisible(TabPage page, bool visible)
+        {
+            if (visible)
+            {
+                if (!xtraTabControlMain.TabPages.Contains(page))
+                {
+                    int index = GetTabPageIndex(page);
+                    if (index >= xtraTabControlMain.TabPages.Count)
+                    {
+                        xtraTabControlMain.TabPages.Add(page);
+                    }
+                    else
+                    {
+                        xtraTabControlMain.TabPages.Insert(index, page);
+                    }
+                }
+            }
+            else
+            {
+                xtraTabControlMain.TabPages.Remove(page);
+            }
+        }
+
+        private int GetTabPageIndex(TabPage page)
+        {
+            if (page == TabPage胶路参数)
+            {
+                return 1;
+            }
+            if (page == TabPage设备参数)
+            {
+                return 2;
+            }
+            if (page == TabPage手动)
+            {
+                return 3;
+            }
+            return xtraTabControlMain.TabPages.Count;
+        }
+
+        private int GetSelectedPageIndex()
+        {
+            TabPage page = xtraTabControlMain.SelectedTab;
+            if (page == xtraTabPage信息配置)
+            {
+                return 0;
+            }
+            if (page == TabPage胶路参数)
+            {
+                return 1;
+            }
+            if (page == TabPage设备参数)
+            {
+                return 2;
+            }
+            if (page == TabPage手动)
+            {
+                return 3;
+            }
+            return 0;
         }
 
         #region 用户管理

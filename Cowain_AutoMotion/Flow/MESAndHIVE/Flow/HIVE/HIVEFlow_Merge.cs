@@ -1,7 +1,6 @@
 ﻿using Cowain_AutoMotion;
 using Cowain_AutoMotion.Flow;
 using Cowain_Machine;
-using DevExpress.XtraCharts.Native;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;

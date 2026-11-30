@@ -1,5 +1,3 @@
-﻿using DevExpress.Charts.Native;
-using DevExpress.Utils.DirectXPaint;
 using System;
 using System.Collections.Generic;
 using System.Linq;
