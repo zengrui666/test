@@ -75,6 +75,7 @@
             // 
             this.toolStrip.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(235)))), ((int)(((byte)(237)))));
             this.toolStrip.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
+            this.toolStrip.AutoSize = false;
             this.toolStrip.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.toolStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.btnHome,
@@ -99,8 +100,12 @@
             this.btnHome.Image = global::Cowain_AutoMotion.Properties.Resources.Home_Energized;
             this.btnHome.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.btnHome.ImageTransparentColor = System.Drawing.Color.Transparent;
-            this.btnHome.Margin = new System.Windows.Forms.Padding(0, 1, 12, 2);
             this.btnHome.Name = "btnHome";
+            this.btnHome.AutoSize = false;
+            this.btnHome.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.ImageAndText;
+            this.btnHome.ImageAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.btnHome.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.btnHome.Margin = new System.Windows.Forms.Padding(4, 1, 4, 2);
             this.btnHome.Size = new System.Drawing.Size(68, 68);
             this.btnHome.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
             this.btnHome.ToolTipText = "主界面";
@@ -113,6 +118,11 @@
             this.btnSetting.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.btnSetting.ImageTransparentColor = System.Drawing.Color.Transparent;
             this.btnSetting.Name = "btnSetting";
+            this.btnSetting.AutoSize = false;
+            this.btnSetting.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.ImageAndText;
+            this.btnSetting.ImageAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.btnSetting.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.btnSetting.Margin = new System.Windows.Forms.Padding(4, 1, 4, 2);
             this.btnSetting.Size = new System.Drawing.Size(68, 68);
             this.btnSetting.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
             this.btnSetting.ToolTipText = "设置";
@@ -138,6 +148,11 @@
             this.btnStart.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.btnStart.ImageTransparentColor = System.Drawing.Color.Transparent;
             this.btnStart.Name = "btnStart";
+            this.btnStart.AutoSize = false;
+            this.btnStart.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.ImageAndText;
+            this.btnStart.ImageAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.btnStart.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.btnStart.Margin = new System.Windows.Forms.Padding(4, 1, 4, 2);
             this.btnStart.Size = new System.Drawing.Size(68, 68);
             this.btnStart.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
             this.btnStart.ToolTipText = "开始";
@@ -151,6 +166,11 @@
             this.btnPause.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.btnPause.ImageTransparentColor = System.Drawing.Color.Transparent;
             this.btnPause.Name = "btnPause";
+            this.btnPause.AutoSize = false;
+            this.btnPause.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.ImageAndText;
+            this.btnPause.ImageAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.btnPause.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.btnPause.Margin = new System.Windows.Forms.Padding(4, 1, 4, 2);
             this.btnPause.Size = new System.Drawing.Size(68, 68);
             this.btnPause.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
             this.btnPause.ToolTipText = "暂停";
@@ -164,6 +184,11 @@
             this.btnStop.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.btnStop.ImageTransparentColor = System.Drawing.Color.Transparent;
             this.btnStop.Name = "btnStop";
+            this.btnStop.AutoSize = false;
+            this.btnStop.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.ImageAndText;
+            this.btnStop.ImageAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.btnStop.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.btnStop.Margin = new System.Windows.Forms.Padding(4, 1, 4, 2);
             this.btnStop.Size = new System.Drawing.Size(68, 68);
             this.btnStop.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
             this.btnStop.ToolTipText = "停止";
