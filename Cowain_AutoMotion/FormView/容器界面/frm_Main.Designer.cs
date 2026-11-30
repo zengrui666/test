@@ -33,6 +33,7 @@
             this.imageList64 = new System.Windows.Forms.ImageList(this.components);
             this.imageList30 = new System.Windows.Forms.ImageList(this.components);
             this.toolStrip = new System.Windows.Forms.ToolStrip();
+            this.btnHome = new System.Windows.Forms.ToolStripButton();
             this.btnSetting = new System.Windows.Forms.ToolStripButton();
             this.toolStripSeparator3 = new System.Windows.Forms.ToolStripSeparator();
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
@@ -76,6 +77,7 @@
             this.toolStrip.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
             this.toolStrip.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.toolStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.btnHome,
             this.btnSetting,
             this.toolStripSeparator3,
             this.toolStripSeparator1,
@@ -89,6 +91,20 @@
             this.toolStrip.Size = new System.Drawing.Size(1497, 71);
             this.toolStrip.TabIndex = 11;
             this.toolStrip.Text = "ToolStrip";
+            // 
+            // btnHome
+            // 
+            this.btnHome.BackColor = System.Drawing.Color.Transparent;
+            this.btnHome.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnHome.Image = global::Cowain_AutoMotion.Properties.Resources.Home_Energized;
+            this.btnHome.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
+            this.btnHome.ImageTransparentColor = System.Drawing.Color.Transparent;
+            this.btnHome.Margin = new System.Windows.Forms.Padding(0, 1, 12, 2);
+            this.btnHome.Name = "btnHome";
+            this.btnHome.Size = new System.Drawing.Size(68, 68);
+            this.btnHome.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
+            this.btnHome.ToolTipText = "主界面";
+            this.btnHome.Click += new System.EventHandler(this.btnHome_Click);
             // btnSetting
             // 
             this.btnSetting.BackColor = System.Drawing.Color.Transparent;
@@ -300,6 +316,7 @@
         private System.Windows.Forms.ImageList imageList64;
         private System.Windows.Forms.ImageList imageList30;
         private System.Windows.Forms.ToolStrip toolStrip;
+        public System.Windows.Forms.ToolStripButton btnHome;
         public System.Windows.Forms.ToolStripButton btnSetting;
         private System.Windows.Forms.StatusStrip statusStrip;
         private System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel;

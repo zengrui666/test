@@ -208,6 +208,7 @@ namespace Cowain_AutoMotion.Flow._2Work
                         else
                         {
                             int wipResult = ConvertHelper.GetDef_Int(result.outParameters["WIP数量"]);
+                            HomeForm.WIPCont = wipResult;
                             if(wipResult>= WIP_StopCount)
                             {
                                 m_state = 1;

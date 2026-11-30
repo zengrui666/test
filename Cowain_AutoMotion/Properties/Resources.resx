@@ -226,6 +226,9 @@
   <data name="sub1" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Picture\BMP\Move\sub.bmp;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="Home_Energized" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Home_Energized.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="SetOk" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Picture\BMP\System\SetOk.bmp;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -304,6 +307,9 @@
   <data name="MoveToP1" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Picture\BMP\Move\MoveToP.bmp;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="Home_De_energized" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Home_De_energized.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="TimerOff" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Picture\ICON\Other\TimerOff.ico;System.Drawing.Icon, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -324,6 +330,9 @@
   </data>
   <data name="Setting_De_energized" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Setting_De_energized.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Home_Disabled" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Home_Disabled.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="MoveToP" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Picture\MoveToP.bmp;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
