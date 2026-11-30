@@ -9,7 +9,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using static Cowain_AutoMotion.PopUpFroms;
 using static Cowain_AutoMotion.RunnerIn;
 using static Cowain_Machine.Flow.MErrorDefine;
 
@@ -173,8 +172,6 @@ namespace Cowain_AutoMotion
                         else if (!MachineDataDefine.machineState.isConnectPLC && overTime.AddSeconds(1) < DateTime.Now)
                         {
                             LogAuto.Notify("强制后站流道下料！", (int)MachineStation.主监控, LogLevel.Info);
-                            formInfors.details = "出料流道已屏蔽，请手动提取物料！";
-                            frm_Main.upFroms.FormShowAction(formInfors);
                             m_nStep = (int)OutRunnerOut_WorkStep.出料口位气缸下降;
                         }
                         break;
@@ -337,8 +334,6 @@ namespace Cowain_AutoMotion
         {
             return base.DoStep(iStep);
         }
-
-        PopUpFroms.FormInfors formInfors;
 
     }
 }

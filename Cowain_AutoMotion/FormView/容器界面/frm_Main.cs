@@ -159,7 +159,6 @@ namespace Cowain_Form.FormView
         /// 用于保存胶量管控参数自动写入 
         /// </summary>
         int Count = 0;
-        ShowInfo showInfo = new ShowInfo();
 
         private enum HIVEState
         {
@@ -200,11 +199,6 @@ namespace Cowain_Form.FormView
         /// 
         /// </summary>
         public bool FlowIsOpen = false;
-        /// <summary>
-        /// 统一就行弹窗
-        /// </summary>
-        public static PopUpFroms upFroms;
-
         Stopwatch sw = new Stopwatch();
 
         /// <summary>
@@ -281,7 +275,6 @@ namespace Cowain_Form.FormView
             MachineDataDefine.pMachine = new clsMachine();
             MachineDataDefine.pMachine.pfrmMain = this;
             frm_Recipe.GetInstance().LoadConfig();
-            upFroms = new PopUpFroms(this);
             String strPath = System.IO.Directory.GetCurrentDirectory();
             String strNowPath = strPath.Replace("\\Cowain_AutoMotion\\bin\\x64\\Debug", "");
             Task.Run(() =>
@@ -1984,7 +1977,6 @@ namespace Cowain_Form.FormView
         private void frm_Main_Shown(object sender, EventArgs e)
         {
             FlowIsOpen = true;
-            upFroms.PopUpFromsStart();
         }
 
         private void btnLogin_Click(object sender, EventArgs e)
