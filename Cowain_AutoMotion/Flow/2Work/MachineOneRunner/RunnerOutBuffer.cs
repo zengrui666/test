@@ -181,8 +181,6 @@ namespace Cowain_AutoMotion
                         else if (!MachineDataDefine.machineState.isConnectPLC && overTime.AddSeconds(1.5) < DateTime.Now)
                         {
                             LogAuto.Notify("强制后站流道下料！", (int)MachineStation.主监控, LogLevel.Info);
-                            formInfors.details = "出料流道已屏蔽，请手动提取物料！";
-                            frm_Main.upFroms.FormShowAction(formInfors);
                             m_nStep = (int)RunnerOutBuffer_WorkStep.出料缓存阻挡气缸下降;
                         }
                         break;
@@ -264,6 +262,5 @@ namespace Cowain_AutoMotion
             overTime = DateTime.Now;
             return base.DoStep(iStep);
         }
-        PopUpFroms.FormInfors formInfors;
     }
 }

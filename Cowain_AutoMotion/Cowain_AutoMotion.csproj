@@ -358,7 +358,6 @@
     <Compile Include="FormView\4弹窗\HoldCaCheWarm.Designer.cs">
       <DependentUpon>HoldCaCheWarm.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormView\Others\PopUpFroms.cs" />
     <Compile Include="FormView\4弹窗\frm_ErrorDlg.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -419,23 +418,11 @@
     <Compile Include="FormView\2参数界面\frm_TeachValveView.designer.cs">
       <DependentUpon>frm_TeachValveView.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormView\ShowInfo.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormView\ShowInfo.Designer.cs">
-      <DependentUpon>ShowInfo.cs</DependentUpon>
-    </Compile>
     <Compile Include="FormView\容器界面\frm_Main.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FormView\容器界面\frm_Main.Designer.cs">
       <DependentUpon>frm_Main.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormView\最新一级界面\HomeForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormView\最新一级界面\HomeForm.Designer.cs">
-      <DependentUpon>HomeForm.cs</DependentUpon>
     </Compile>
     <Compile Include="FormView\最新一级界面\SettingForm.cs">
       <SubType>Form</SubType>
@@ -533,15 +520,9 @@
     <EmbeddedResource Include="FormView\2参数界面\frm_TeachValveView.resx">
       <DependentUpon>frm_TeachValveView.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormView\ShowInfo.resx">
-      <DependentUpon>ShowInfo.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="FormView\容器界面\frm_Main.resx">
       <DependentUpon>frm_Main.cs</DependentUpon>
       <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormView\最新一级界面\HomeForm.resx">
-      <DependentUpon>HomeForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormView\最新一级界面\SettingForm.resx">
       <DependentUpon>SettingForm.cs</DependentUpon>

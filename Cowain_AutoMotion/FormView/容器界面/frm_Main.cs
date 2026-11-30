@@ -94,8 +94,7 @@ namespace Cowain_Form.FormView
         SynchronizationContext _context;
         public enum enformList
         {
-            enHomeForm = 0,
-            enSettingForm,
+            enSettingForm = 0,
             enMax,
         };
         public static Dictionary<enformList, Form> FormList = new Dictionary<enformList, Form>();
@@ -152,14 +151,12 @@ namespace Cowain_Form.FormView
         public const int WM_MalStop = 0x1001;//手动按下停止
         public const int WM_MalPause = 0x1002;//手动按下停止
 
-        public const int WM_ChangeToHome = 0x9000;
 
 
         /// <summary>
         /// 用于保存胶量管控参数自动写入 
         /// </summary>
         int Count = 0;
-        ShowInfo showInfo = new ShowInfo();
 
         private enum HIVEState
         {
@@ -176,7 +173,7 @@ namespace Cowain_Form.FormView
         /// <summary>
         /// 上一次点击的按钮，用于切换按钮图标
         /// </summary>
-        private enformList m_LastSelect = enformList.enHomeForm;
+        private enformList m_LastSelect = enformList.enSettingForm;
         /// <summary>
         /// 矫正速度OR 复检重量
         /// </summary>
@@ -200,11 +197,6 @@ namespace Cowain_Form.FormView
         /// 
         /// </summary>
         public bool FlowIsOpen = false;
-        /// <summary>
-        /// 统一就行弹窗
-        /// </summary>
-        public static PopUpFroms upFroms;
-
         Stopwatch sw = new Stopwatch();
 
         /// <summary>
@@ -281,7 +273,6 @@ namespace Cowain_Form.FormView
             MachineDataDefine.pMachine = new clsMachine();
             MachineDataDefine.pMachine.pfrmMain = this;
             frm_Recipe.GetInstance().LoadConfig();
-            upFroms = new PopUpFroms(this);
             String strPath = System.IO.Directory.GetCurrentDirectory();
             String strNowPath = strPath.Replace("\\Cowain_AutoMotion\\bin\\x64\\Debug", "");
             Task.Run(() =>
@@ -349,7 +340,6 @@ namespace Cowain_Form.FormView
 
             m_tmDelay = new System.Timers.Timer(1000);
             m_tmDelay.Elapsed += new System.Timers.ElapsedEventHandler(OnTimedEvent_DelayTimeOut);
-            MachineDataDefine.pMachine.workProcess_AlignmentMode.SNShowEvent += ShowSN;
 
             //if ((/*MachineDataDefine.machineState.UpLoadError == 1 ||*/ frm_Main.formData.ChartTime1.RunStatus == ChartTime.MachineStatus.idle || oldstatus == ChartTime.MachineStatus.idle))
             //{
@@ -634,7 +624,6 @@ namespace Cowain_Form.FormView
                     MachineDataDefine.m_LoginUser = Sys_Define.enPasswordType.UnLogin;
                     MachineDataDefine.m_LoginUserName = "";
                     MachineDataDefine.m_LoginCardID = "";
-                    ChangForm(enformList.enHomeForm);
                     ShowUserButton(MachineDataDefine.pMachine.m_LoginUser);
                 }
                 //只刷新一次,避免重复刷新
@@ -903,14 +892,9 @@ namespace Cowain_Form.FormView
             //MDataDefine.Log_Version = "V" + Version;
             #endregion
             //---------------------
-            HomeForm hfm = new HomeForm(ref MachineDataDefine.pMachine);
-            hfm.pfrmMain = this;
-            hfm.SensorEvent += ShowSensor;
-            pFormView[(int)enformList.enHomeForm] = hfm;
-
             pFormView[(int)enformList.enSettingForm] = new SettingForm(MachineDataDefine.pMachine);
 
-            ToolStripButton[] pToolstrip = {btnHome, btnSetting};
+            ToolStripButton[] pToolstrip = {btnSetting};
             for (int i = 0; i < pFormView.Length; i++)
             {
                 FormList.Add((enformList)i, pFormView[i]);
@@ -928,7 +912,7 @@ namespace Cowain_Form.FormView
                 //toolStrip_VisionBt.Enabled = false;
                 ShowUserButton(Sys_Define.enPasswordType.UnLogin);
             }
-            ChangForm(enformList.enHomeForm);
+            ChangForm(enformList.enSettingForm);
             m_bShowViewOK = true;
 
             //if (string.IsNullOrWhiteSpace(MachineDataDefine.hive_mac) || MachineDataDefine.hive_mac == "00:00:00:00:00:00")
@@ -959,9 +943,6 @@ namespace Cowain_Form.FormView
             //图标切换
             switch (m_LastSelect)
             {
-                case enformList.enHomeForm:
-                    btnHome.Image = Cowain_AutoMotion.Properties.Resources.Home_De_energized;
-                    break;
                 case enformList.enSettingForm:
                     btnSetting.Image = Cowain_AutoMotion.Properties.Resources.Setting_De_energized;
                     break;
@@ -971,10 +952,6 @@ namespace Cowain_Form.FormView
 
             switch (enFormName)
             {
-                case enformList.enHomeForm:
-                    btnHome.Image = Cowain_AutoMotion.Properties.Resources.Home_Energized;
-                    m_LastSelect = enformList.enHomeForm;
-                    break;
                 case enformList.enSettingForm:
                     btnSetting.Image = Cowain_AutoMotion.Properties.Resources.Setting_Energized;
                     m_LastSelect = enformList.enSettingForm;
@@ -1046,22 +1023,6 @@ namespace Cowain_Form.FormView
         /// <summary>
         /// 显示Sensor窗体
         /// </summary>
-        private void ShowSensor()
-        {
-            int iMax = Convert.ToInt16(enformList.enMax);
-            for (int i = 0; i < iMax; i++)
-            {
-                FormList[(enformList)i].Hide();
-                FormButtonList[(enformList)i].Checked = false;
-            }
-            if (ShowList.Count > 0)
-            {
-                ShowList[0].Close();
-            }
-
-            ShowList.Clear();
-        }
-
         public void DelayMS(int milliSecond)
         {
             int start = Environment.TickCount;
@@ -1107,7 +1068,6 @@ namespace Cowain_Form.FormView
                                 pErrDlg = null;
                             }
                             //-----------------------------------------
-                            ChangForm(enformList.enHomeForm);
                             //toolStrip_LoginBt.Enabled = true;
                             //toolStrip_HomeBt.Enabled = true;
                             //toolStrip_AutoBt.Enabled = false;
@@ -1274,7 +1234,6 @@ namespace Cowain_Form.FormView
 
                             showstate.ShowDialog();
                             ChangeRunPic(enRunstate.enRunning);
-                            ChangForm(enformList.enHomeForm);
                         }
                         break;
                     case WM_MalStop:
@@ -1282,9 +1241,6 @@ namespace Cowain_Form.FormView
                         break;
                     case WM_MalPause:
                         ChangeRunPic(enRunstate.enPause);
-                        break;
-                    case WM_ChangeToHome:
-                        ChangForm(enformList.enHomeForm);
                         break;
                 }
             }
@@ -1296,8 +1252,6 @@ namespace Cowain_Form.FormView
             //-------------------------------------------------
             if (enLoginType == Sys_Define.enPasswordType.Operator)
             {
-                btnHome.Enabled = true;
-                btnHome.Checked = false;
                 btnSetting.Enabled = false;
                 btnSetting.Checked = false;
 
@@ -1325,8 +1279,6 @@ namespace Cowain_Form.FormView
                 //toolStripSeparator_Vision.Visible = false;
                 //toolStrip_LoginBt.Image = Cowain_AutoMotion.Properties.Resources.user2;
                 //toolStrip_LoginBt.Text = "ICTEng";
-                btnHome.Enabled = true;
-                btnHome.Checked = false;
                 btnSetting.Enabled = true;
                 btnSetting.Checked = false;
                 m_enLoginType = Sys_Define.enPasswordType.Eng;
@@ -1342,8 +1294,6 @@ namespace Cowain_Form.FormView
             else if (enLoginType == Sys_Define.enPasswordType.MacEng)  //enLoginType == Sys_Define.enPasswordType.ItEng ||
             {
 
-                btnHome.Enabled = true;
-                btnHome.Checked = false;
 
                 btnSetting.Enabled = true;
                 btnSetting.Checked = false;
@@ -1371,8 +1321,6 @@ namespace Cowain_Form.FormView
                 //toolStripSeparator_Vision.Visible = false;
                 //toolStrip_LoginBt.Image = Cowain_AutoMotion.Properties.Resources.user5;
                 //toolStrip_LoginBt.Text = "SW";
-                btnHome.Enabled = true;
-                btnHome.Checked = false;
                 btnSetting.Enabled = true;
                 btnSetting.Checked = false;
                 m_enLoginType = Sys_Define.enPasswordType.Maker;
@@ -1387,8 +1335,6 @@ namespace Cowain_Form.FormView
             }
             else
             {
-                btnHome.Enabled = true;
-                btnHome.Checked = false;
                 btnSetting.Enabled = false;
                 btnSetting.Checked = false;
 
@@ -1408,7 +1354,6 @@ namespace Cowain_Form.FormView
             }
 
             //----------------------
-            //ChangForm(enformList.enHomeForm);
         }
 
         private void CheckMachineError()
@@ -1560,24 +1505,11 @@ namespace Cowain_Form.FormView
         /// </summary>
         /// <param name="sn"></param>
         /// <param name="ok"></param>
-        private void ShowSN(string sn, bool ok)
-        {
-            this.BeginInvoke(new Action(() =>
-            {
-                HomeForm fm = (HomeForm)FormList[enformList.enHomeForm];
-                fm.ShowSN(sn, ok);
-            }));
-        }
         #endregion
 
         private void btnSetting_Click(object sender, EventArgs e)
         {
             ChangForm(enformList.enSettingForm);
-        }
-
-        private void btnHome_Click(object sender, EventArgs e)
-        {
-            ChangForm(enformList.enHomeForm);
         }
 
         private void btnStart_Click(object sender, EventArgs e)
@@ -1968,7 +1900,6 @@ namespace Cowain_Form.FormView
                     LogAuto.Notify("退出登录" + ":" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff") + $" User:{MachineDataDefine.Login_Name} Function:{MachineDataDefine.Login_Function} UID:{MachineDataDefine.Login_CardID} Authorize:{MachineDataDefine.Authorize_Name} Function:{MachineDataDefine.Authorize_Function} UID:{MachineDataDefine.Authorize_CardID} ", (int)MachineStation.主监控, LogLevel.Info);
                     string ss = $" User:{MachineDataDefine.Login_Name} Function:{MachineDataDefine.Login_Function} UID:{MachineDataDefine.Login_CardID} Authorize:{MachineDataDefine.Authorize_Name} Function:{MachineDataDefine.Authorize_Function} UID:{MachineDataDefine.Authorize_CardID} ";
                     MachineDataDefine.msg = ss;
-                    ChangForm(enformList.enHomeForm);
                     ShowUserButton(MachineDataDefine.pMachine.m_LoginUser);
                 }
                 else
@@ -1984,7 +1915,6 @@ namespace Cowain_Form.FormView
         private void frm_Main_Shown(object sender, EventArgs e)
         {
             FlowIsOpen = true;
-            upFroms.PopUpFromsStart();
         }
 
         private void btnLogin_Click(object sender, EventArgs e)
@@ -2011,7 +1941,6 @@ namespace Cowain_Form.FormView
             }
             #endregion
             ShowUserButton(MachineDataDefine.pMachine.m_LoginUser);
-            ChangForm(enformList.enHomeForm);
             //m_LoginDlg.Close();
             //-------------------------
         }
@@ -2155,7 +2084,6 @@ namespace Cowain_Form.FormView
             }
             #endregion
             ShowUserButton(MachineDataDefine.pMachine.m_LoginUser);
-            ChangForm(enformList.enHomeForm);
             //m_LoginDlg.Close();
             //-------------------------
         }

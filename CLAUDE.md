@@ -38,7 +38,7 @@ There is no lint or test command.
 4. `Connections.Instance.initial()` opens all configured serial/TCP connections (from `ConnectionControlParam.json`); `MySqlSQLSugar.InitMysql()` connects MySQL.
 5. Runs the singleton main form `frm_Main.GetInstance()`.
 
-`frm_Main`'s constructor creates `MachineDataDefine.pMachine = new clsMachine()` **before** `InitializeComponent()`, then shows `frm_LoadingDlg` while `clsMachine` initializes. The main form now hosts two top-level views under `FormView\最新一级界面`: `HomeForm` and `SettingForm`; dialogs live in `FormView\4弹窗`, teaching/manual screens in `FormView\2参数界面` and `FormView\3手动界面`. (The DataReview, Alarm and Control pages were removed at the operator's request; alarm-queue errors are still surfaced through `frm_ErrorDlg`.)
+`frm_Main`'s constructor creates `MachineDataDefine.pMachine = new clsMachine()` **before** `InitializeComponent()`, then shows `frm_LoadingDlg` while `clsMachine` initializes. The main form now hosts only `SettingForm` under `FormView\最新一级界面`; dialogs live in `FormView\4弹窗`, teaching/manual screens in `FormView\2参数界面` and `FormView\3手动界面`. (The Home, DataReview, Alarm and Control pages, the `ShowInfo` dialog and the `FormView\Others` helper folder were removed at the operator's request; alarm-queue errors are still surfaced through `frm_ErrorDlg`.)
 
 ### Parameter persistence
 
