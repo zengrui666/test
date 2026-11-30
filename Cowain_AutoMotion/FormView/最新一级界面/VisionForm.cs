@@ -7,7 +7,6 @@ using System.Text;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using DevExpress.XtraEditors;
 using System.IO;
 using Cowain_Machine.Flow;
 using Cowain_AutoMotion;
@@ -15,7 +14,7 @@ using Cowain_AutoMotion.Flow;
 
 namespace Cowain_Form.FormView
 {
-    public partial class VisionForm : DevExpress.XtraEditors.XtraForm
+    public partial class VisionForm : Form
     {
         public VisionForm()
         {
@@ -64,7 +63,7 @@ namespace Cowain_Form.FormView
         /// </summary>
         /// <param name="picName">图片名</param>
         /// <param name="picedit">显示图片的控件</param>
-        private void ShowPic(string picName,PictureEdit picedit)
+        private void ShowPic(string picName,PictureBox picedit)
         {
             try
             {
@@ -116,7 +115,7 @@ namespace Cowain_Form.FormView
 
         private void pictureEdit1_1_DoubleClick(object sender, EventArgs e)
         {
-            PictureEdit picedit = (PictureEdit)sender;
+            PictureBox picedit = (PictureBox)sender;
             PictureInfo picInfo = new PictureInfo();
             if(picedit.Tag.ToString() == "0")
             {

@@ -7,7 +7,6 @@ using System.Text;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using DevExpress.XtraEditors;
 using Cowain_Machine.Flow;
 using Cowain_AutoMotion.Flow;
 using System.IO;
@@ -24,7 +23,7 @@ using static Cowain_AutoMotion.SQLSugarHelper;
 
 namespace Cowain_Form.FormView
 {
-    public partial class dia_Login_Remote : DevExpress.XtraEditors.XtraForm
+    public partial class dia_Login_Remote : Form
     {
         #region 
         private static List<dia_Login_Remote> _Login_Remotes = new List<dia_Login_Remote>() ;

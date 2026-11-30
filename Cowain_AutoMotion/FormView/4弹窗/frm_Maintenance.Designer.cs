@@ -35,10 +35,10 @@
             this.radioButton1 = new System.Windows.Forms.RadioButton();
             this.radioButton6 = new System.Windows.Forms.RadioButton();
             this.radioButton7 = new System.Windows.Forms.RadioButton();
-            this.btnOK = new DevExpress.XtraEditors.SimpleButton();
-            this.btnCancel = new DevExpress.XtraEditors.SimpleButton();
-            this.xtraTabControl = new DevExpress.XtraTab.XtraTabControl();
-            this.xtraTabPageType = new DevExpress.XtraTab.XtraTabPage();
+            this.btnOK = new System.Windows.Forms.Button();
+            this.btnCancel = new System.Windows.Forms.Button();
+            this.xtraTabControl = new System.Windows.Forms.TabControl();
+            this.xtraTabPageType = new System.Windows.Forms.TabPage();
             this.radioButton13 = new System.Windows.Forms.RadioButton();
             this.radioButton12 = new System.Windows.Forms.RadioButton();
             this.radioButton15 = new System.Windows.Forms.RadioButton();
@@ -46,7 +46,6 @@
             this.radioButton9 = new System.Windows.Forms.RadioButton();
             this.radioButton8 = new System.Windows.Forms.RadioButton();
             this.radioButton10 = new System.Windows.Forms.RadioButton();
-            ((System.ComponentModel.ISupportInitialize)(this.xtraTabControl)).BeginInit();
             this.xtraTabControl.SuspendLayout();
             this.xtraTabPageType.SuspendLayout();
             this.SuspendLayout();
@@ -173,10 +172,10 @@
             this.xtraTabControl.Dock = System.Windows.Forms.DockStyle.Top;
             this.xtraTabControl.Location = new System.Drawing.Point(0, 0);
             this.xtraTabControl.Name = "xtraTabControl";
-            this.xtraTabControl.SelectedTabPage = this.xtraTabPageType;
+            this.xtraTabControl.SelectedTab = this.xtraTabPageType;
             this.xtraTabControl.Size = new System.Drawing.Size(610, 187);
             this.xtraTabControl.TabIndex = 10;
-            this.xtraTabControl.TabPages.AddRange(new DevExpress.XtraTab.XtraTabPage[] {
+            this.xtraTabControl.TabPages.AddRange(new System.Windows.Forms.TabPage[] {
             this.xtraTabPageType});
             // 
             // xtraTabPageType
@@ -315,7 +314,6 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Maintenance Action";
             this.Load += new System.EventHandler(this.frm_Maintenance_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.xtraTabControl)).EndInit();
             this.xtraTabControl.ResumeLayout(false);
             this.xtraTabPageType.ResumeLayout(false);
             this.xtraTabPageType.PerformLayout();
@@ -332,10 +330,10 @@
         private System.Windows.Forms.RadioButton radioButton1;
         private System.Windows.Forms.RadioButton radioButton6;
         private System.Windows.Forms.RadioButton radioButton7;
-        private DevExpress.XtraEditors.SimpleButton btnOK;
-        private DevExpress.XtraEditors.SimpleButton btnCancel;
-        private DevExpress.XtraTab.XtraTabControl xtraTabControl;
-        private DevExpress.XtraTab.XtraTabPage xtraTabPageType;
+        private System.Windows.Forms.Button btnOK;
+        private System.Windows.Forms.Button btnCancel;
+        private System.Windows.Forms.TabControl xtraTabControl;
+        private System.Windows.Forms.TabPage xtraTabPageType;
         private System.Windows.Forms.RadioButton radioButton9;
         private System.Windows.Forms.RadioButton radioButton8;
         private System.Windows.Forms.RadioButton radioButton10;

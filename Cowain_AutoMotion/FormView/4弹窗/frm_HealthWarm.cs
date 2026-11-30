@@ -4,8 +4,6 @@ using Cowain_AutoMotion;
 using Cowain_AutoMotion.Flow;
 using Cowain_Machine;
 using Cowain_Machine.Flow;
-using DevExpress.Utils.About;
-using DevExpress.XtraEditors;
 using MotionBase;
 using System;
 using System.Collections.Concurrent;
@@ -21,7 +19,7 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace Cowain_Form.FormView
 {
-    public partial class frm_HealthWarm : DevExpress.XtraEditors.XtraForm
+    public partial class frm_HealthWarm : Form
     {
         public frm_HealthWarm()
         {

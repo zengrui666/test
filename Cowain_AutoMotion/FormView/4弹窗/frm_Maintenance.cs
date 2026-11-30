@@ -7,14 +7,13 @@ using System.Text;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using DevExpress.XtraEditors;
 using Cowain_AutoMotion;
 using Cowain_Machine.Flow;
 using Cowain_Machine;
 
 namespace Cowain_Form.FormView
 {
-    public partial class frm_Maintenance : DevExpress.XtraEditors.XtraForm
+    public partial class frm_Maintenance : Form
     {
         public frm_Maintenance(ref clsMachine pM)
         {
@@ -68,7 +67,7 @@ namespace Cowain_Form.FormView
         #endregion
         private void btnOK_Click(object sender, EventArgs e)
         {
-            if (xtraTabPageType.PageVisible)
+            if (xtraTabPageType.Visible)
             {
                 if (m_CurMode == enPlanMode.original)
                 {

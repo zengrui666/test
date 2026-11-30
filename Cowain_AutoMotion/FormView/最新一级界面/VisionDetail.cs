@@ -7,14 +7,13 @@ using System.Text;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using DevExpress.XtraEditors;
 using System.IO;
 using Cowain_AutoMotion.Flow;
 using Cowain_AutoMotion;
 
 namespace Cowain_Form.FormView
 {
-    public partial class VisionDetail : DevExpress.XtraEditors.XtraForm
+    public partial class VisionDetail : Form
     {
         public VisionDetail()
         {
@@ -46,7 +45,7 @@ namespace Cowain_Form.FormView
         /// </summary>
         /// <param name="picName">图片名</param>
         /// <param name="picedit">显示图片的控件</param>
-        private void ShowPic(string picName, PictureEdit picedit)
+        private void ShowPic(string picName, PictureBox picedit)
         {
             string path = Path.Combine(mESLXData.StrCCDPicturePath, picName);
             if(!File.Exists(path))

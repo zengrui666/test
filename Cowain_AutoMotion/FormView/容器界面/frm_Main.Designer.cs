@@ -50,18 +50,14 @@
             this.toolStripStatusLabel2 = new System.Windows.Forms.ToolStripStatusLabel();
             this.toolStripStatusLabel3 = new System.Windows.Forms.ToolStripStatusLabel();
             this.toolStripStatusLabel4 = new System.Windows.Forms.ToolStripStatusLabel();
-            this.labelMode = new DevExpress.XtraEditors.LabelControl();
-            this.pictureEdit1 = new DevExpress.XtraEditors.PictureEdit();
-            this.picUser = new DevExpress.XtraEditors.PictureEdit();
-            this.pictureEdit2 = new DevExpress.XtraEditors.PictureEdit();
-            this.pictureEdit3 = new DevExpress.XtraEditors.PictureEdit();
-            this.labelControl1 = new DevExpress.XtraEditors.LabelControl();
+            this.labelMode = new System.Windows.Forms.Label();
+            this.pictureEdit1 = new System.Windows.Forms.PictureBox();
+            this.picUser = new System.Windows.Forms.PictureBox();
+            this.pictureEdit2 = new System.Windows.Forms.PictureBox();
+            this.pictureEdit3 = new System.Windows.Forms.PictureBox();
+            this.labelControl1 = new System.Windows.Forms.Label();
             this.toolStrip.SuspendLayout();
             this.statusStrip.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureEdit1.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picUser.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureEdit2.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureEdit3.Properties)).BeginInit();
             this.SuspendLayout();
             // 
             // imageList64
@@ -281,101 +277,81 @@
             this.toolStripStatusLabel4.Visible = false;
             // 
             // labelMode
-            // 
-            this.labelMode.Appearance.BackColor = System.Drawing.Color.Silver;
-            this.labelMode.Appearance.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelMode.Appearance.Options.UseBackColor = true;
-            this.labelMode.Appearance.Options.UseFont = true;
-            this.labelMode.Appearance.Options.UseTextOptions = true;
-            this.labelMode.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.labelMode.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            //
+            this.labelMode.AutoSize = false;
+            this.labelMode.BackColor = System.Drawing.Color.Silver;
+            this.labelMode.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelMode.Location = new System.Drawing.Point(1876, 60);
             this.labelMode.Margin = new System.Windows.Forms.Padding(5);
             this.labelMode.Name = "labelMode";
             this.labelMode.Size = new System.Drawing.Size(160, 42);
             this.labelMode.TabIndex = 34;
             this.labelMode.Text = "HIVE";
+            this.labelMode.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.labelMode.Click += new System.EventHandler(this.labelMode_Click);
             // 
             // pictureEdit1
             // 
-            this.pictureEdit1.EditValue = global::Cowain_AutoMotion.Properties.Resources.Audio_Logo;
+            this.pictureEdit1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(235)))), ((int)(((byte)(237)))));
+            this.pictureEdit1.Image = global::Cowain_AutoMotion.Properties.Resources.Audio_Logo;
             this.pictureEdit1.Location = new System.Drawing.Point(2044, 5);
             this.pictureEdit1.Margin = new System.Windows.Forms.Padding(5);
             this.pictureEdit1.Name = "pictureEdit1";
-            this.pictureEdit1.Properties.Appearance.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(235)))), ((int)(((byte)(237)))));
-            this.pictureEdit1.Properties.Appearance.Options.UseBackColor = true;
-            this.pictureEdit1.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
-            this.pictureEdit1.Properties.ShowCameraMenuItem = DevExpress.XtraEditors.Controls.CameraMenuItemVisibility.Auto;
-            this.pictureEdit1.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Squeeze;
             this.pictureEdit1.Size = new System.Drawing.Size(72, 100);
+            this.pictureEdit1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureEdit1.TabIndex = 36;
             this.pictureEdit1.Click += new System.EventHandler(this.pictureEdit1_Click);
             // 
             // picUser
             // 
-            this.picUser.EditValue = global::Cowain_AutoMotion.Properties.Resources.No_login;
+            this.picUser.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(235)))), ((int)(((byte)(237)))));
+            this.picUser.Image = global::Cowain_AutoMotion.Properties.Resources.No_login;
             this.picUser.Location = new System.Drawing.Point(1876, 10);
             this.picUser.Margin = new System.Windows.Forms.Padding(5);
             this.picUser.Name = "picUser";
-            this.picUser.Properties.Appearance.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(235)))), ((int)(((byte)(237)))));
-            this.picUser.Properties.Appearance.Options.UseBackColor = true;
-            this.picUser.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
-            this.picUser.Properties.ShowCameraMenuItem = DevExpress.XtraEditors.Controls.CameraMenuItemVisibility.Auto;
-            this.picUser.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Stretch;
             this.picUser.Size = new System.Drawing.Size(160, 42);
+            this.picUser.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.picUser.TabIndex = 36;
-            this.picUser.EditValueChanged += new System.EventHandler(this.picUser_EditValueChanged);
             this.picUser.Click += new System.EventHandler(this.btnLogin_Click);
             this.picUser.MouseDown += new System.Windows.Forms.MouseEventHandler(this.picUser_MouseDown);
             // 
             // pictureEdit2
             // 
-            this.pictureEdit2.EditValue = global::Cowain_AutoMotion.Properties.Resources.E_SKU;
+            this.pictureEdit2.Image = global::Cowain_AutoMotion.Properties.Resources.E_SKU;
             this.pictureEdit2.Location = new System.Drawing.Point(405, 9);
             this.pictureEdit2.Margin = new System.Windows.Forms.Padding(5);
             this.pictureEdit2.Name = "pictureEdit2";
-            this.pictureEdit2.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.UltraFlat;
-            this.pictureEdit2.Properties.ShowCameraMenuItem = DevExpress.XtraEditors.Controls.CameraMenuItemVisibility.Auto;
-            this.pictureEdit2.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Stretch;
             this.pictureEdit2.Size = new System.Drawing.Size(487, 62);
+            this.pictureEdit2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureEdit2.TabIndex = 41;
             // 
             // pictureEdit3
             // 
-            this.pictureEdit3.EditValue = global::Cowain_AutoMotion.Properties.Resources.No_login;
+            this.pictureEdit3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(235)))), ((int)(((byte)(237)))));
+            this.pictureEdit3.Image = global::Cowain_AutoMotion.Properties.Resources.No_login;
             this.pictureEdit3.Location = new System.Drawing.Point(1274, 0);
             this.pictureEdit3.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.pictureEdit3.Name = "pictureEdit3";
-            this.pictureEdit3.Properties.Appearance.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(235)))), ((int)(((byte)(237)))));
-            this.pictureEdit3.Properties.Appearance.Options.UseBackColor = true;
-            this.pictureEdit3.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
-            this.pictureEdit3.Properties.ShowCameraMenuItem = DevExpress.XtraEditors.Controls.CameraMenuItemVisibility.Auto;
-            this.pictureEdit3.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Stretch;
             this.pictureEdit3.Size = new System.Drawing.Size(146, 44);
+            this.pictureEdit3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureEdit3.TabIndex = 44;
             this.pictureEdit3.Click += new System.EventHandler(this.pictureEdit3_Click);
             // 
             // labelControl1
             // 
-            this.labelControl1.Appearance.BackColor = System.Drawing.Color.Silver;
-            this.labelControl1.Appearance.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelControl1.Appearance.Options.UseBackColor = true;
-            this.labelControl1.Appearance.Options.UseFont = true;
-            this.labelControl1.Appearance.Options.UseTextOptions = true;
-            this.labelControl1.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.labelControl1.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            this.labelControl1.AutoSize = false;
+            this.labelControl1.BackColor = System.Drawing.Color.Silver;
+            this.labelControl1.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelControl1.Location = new System.Drawing.Point(1274, 51);
             this.labelControl1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.labelControl1.Name = "labelControl1";
             this.labelControl1.Size = new System.Drawing.Size(146, 44);
             this.labelControl1.TabIndex = 43;
             this.labelControl1.Text = "HIVE";
+            this.labelControl1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // frm_Main
             // 
-            this.Appearance.Options.UseTextOptions = true;
-            this.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 18F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1497, 918);
@@ -388,12 +364,9 @@
             this.Controls.Add(this.toolStrip);
             this.Controls.Add(this.statusStrip);
             this.DoubleBuffered = true;
-            this.IconOptions.Icon = ((System.Drawing.Icon)(resources.GetObject("frm_Main.IconOptions.Icon")));
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("frm_Main.IconOptions.Icon")));
             this.IsMdiContainer = true;
-            this.LookAndFeel.SkinName = "DevExpress Style";
-            this.LookAndFeel.UseDefaultLookAndFeel = false;
             this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.MdiChildCaptionFormatString = "{1}";
             this.Name = "frm_Main";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = " ";
@@ -405,10 +378,6 @@
             this.toolStrip.PerformLayout();
             this.statusStrip.ResumeLayout(false);
             this.statusStrip.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureEdit1.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picUser.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureEdit2.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureEdit3.Properties)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -429,17 +398,17 @@
         private System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel2;
         private System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel3;
         private System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel4;
-        private DevExpress.XtraEditors.LabelControl labelMode;
-        private DevExpress.XtraEditors.PictureEdit pictureEdit1;
-        private DevExpress.XtraEditors.PictureEdit picUser;
+        private System.Windows.Forms.Label labelMode;
+        private System.Windows.Forms.PictureBox pictureEdit1;
+        private System.Windows.Forms.PictureBox picUser;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator3;
-        private DevExpress.XtraEditors.PictureEdit pictureEdit2;
+        private System.Windows.Forms.PictureBox pictureEdit2;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
         public System.Windows.Forms.ToolStripButton btnStart;
         public System.Windows.Forms.ToolStripButton btnPause;
         public System.Windows.Forms.ToolStripButton btnStop;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator2;
-        private DevExpress.XtraEditors.PictureEdit pictureEdit3;
-        private DevExpress.XtraEditors.LabelControl labelControl1;
+        private System.Windows.Forms.PictureBox pictureEdit3;
+        private System.Windows.Forms.Label labelControl1;
     }
 }

@@ -7,7 +7,6 @@ using System.Text;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using DevExpress.XtraEditors;
 using Cowain_Machine.Flow;
 using Cowain_AutoMotion.Flow.Hive;
 using Cowain_AutoMotion;
@@ -25,7 +24,7 @@ using Cowain_AutoMotion.Flow.MESAndHIVE.Control;
 
 namespace Cowain_Form.FormView
 {
-    public partial class frm_ModeSelect : DevExpress.XtraEditors.XtraForm
+    public partial class frm_ModeSelect : Form
     {
         public static event Action<bool> hashShowDelegate;
         //初始化HIVE报警信息上传

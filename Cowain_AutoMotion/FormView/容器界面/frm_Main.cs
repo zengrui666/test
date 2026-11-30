@@ -7,7 +7,6 @@ using System.Text;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using DevExpress.XtraEditors;
 using MotionBase;
 using ToolTotal;
 using Cowain_AutoMotion.FormView;
@@ -34,7 +33,7 @@ using static Cowain_Machine.Flow.MErrorDefine;
 
 namespace Cowain_Form.FormView
 {
-    public partial class frm_Main : DevExpress.XtraEditors.XtraForm
+    public partial class frm_Main : Form
     {
         private static frm_Main Instance;
         private static object frm_MainLocker = new object();

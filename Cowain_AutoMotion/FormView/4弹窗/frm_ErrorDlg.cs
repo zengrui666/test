@@ -114,9 +114,9 @@ namespace Cowain_Form.FormView
         {  //EVT三色灯新增
             labCode.Text = m_Error.m_ErrorCode.ToString("0000");
             labCategory.Text = m_Error.m_ErrorType.ToString();
-            labCode.ToolTip = m_Error.m_strCDescript;
+            toolTip1.SetToolTip(labCode, m_Error.m_strCDescript);
             labDetail.Text = m_Error.m_strCDescript;
-            labDetail.ToolTip = m_Error.m_strCDescript;
+            toolTip1.SetToolTip(labDetail, m_Error.m_strCDescript);
             //labUser.Text = MachineDataDefine.m_LoginUserName.Trim();
             //状态开始时间
             // DateTime stime = frm_Main.formData.ChartTime1.StatusTime;

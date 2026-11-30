@@ -41,22 +41,22 @@
             this.btn_BuzzerOff = new System.Windows.Forms.Button();
             this.Btn_help = new System.Windows.Forms.Button();
             this.timer1 = new System.Windows.Forms.Timer(this.components);
-            this.labelControl3 = new DevExpress.XtraEditors.LabelControl();
-            this.labelControl2 = new DevExpress.XtraEditors.LabelControl();
-            this.labCategory = new DevExpress.XtraEditors.LabelControl();
-            this.labCode = new DevExpress.XtraEditors.LabelControl();
-            this.labSTime = new DevExpress.XtraEditors.LabelControl();
-            this.labelControl1 = new DevExpress.XtraEditors.LabelControl();
-            this.labelControl5 = new DevExpress.XtraEditors.LabelControl();
-            this.labDetail = new DevExpress.XtraEditors.MemoEdit();
+            this.labelControl3 = new System.Windows.Forms.Label();
+            this.labelControl2 = new System.Windows.Forms.Label();
+            this.labCategory = new System.Windows.Forms.Label();
+            this.labCode = new System.Windows.Forms.Label();
+            this.labSTime = new System.Windows.Forms.Label();
+            this.labelControl1 = new System.Windows.Forms.Label();
+            this.labelControl5 = new System.Windows.Forms.Label();
+            this.labDetail = new System.Windows.Forms.TextBox();
+            this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.groupBox3.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.labDetail.Properties)).BeginInit();
             this.SuspendLayout();
-            // 
+            //
             // label_Title
-            // 
+            //
             this.label_Title.BackColor = System.Drawing.Color.Red;
             this.label_Title.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.label_Title.Font = new System.Drawing.Font("微軟正黑體", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -67,9 +67,9 @@
             this.label_Title.Text = "Error";
             this.label_Title.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.label_Title.Visible = false;
-            // 
+            //
             // Btn_Ok
-            // 
+            //
             this.Btn_Ok.BackColor = System.Drawing.Color.White;
             this.Btn_Ok.Font = new System.Drawing.Font("微軟正黑體", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.Btn_Ok.Image = global::Cowain_AutoMotion.Properties.Resources.SetOk;
@@ -81,9 +81,9 @@
             this.Btn_Ok.Text = "确认";
             this.Btn_Ok.UseVisualStyleBackColor = false;
             this.Btn_Ok.Click += new System.EventHandler(this.Btn_Ok_Click);
-            // 
+            //
             // comboBox_Sloution
-            // 
+            //
             this.comboBox_Sloution.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBox_Sloution.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.comboBox_Sloution.FormattingEnabled = true;
@@ -92,9 +92,9 @@
             this.comboBox_Sloution.Size = new System.Drawing.Size(445, 28);
             this.comboBox_Sloution.TabIndex = 200;
             this.comboBox_Sloution.SelectedIndexChanged += new System.EventHandler(this.comboBox_Sloution_SelectedIndexChanged);
-            // 
+            //
             // listView_Sloution
-            // 
+            //
             this.listView_Sloution.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.listView_Sloution.HideSelection = false;
             this.listView_Sloution.Location = new System.Drawing.Point(12, 54);
@@ -104,9 +104,9 @@
             this.listView_Sloution.UseCompatibleStateImageBehavior = false;
             this.listView_Sloution.View = System.Windows.Forms.View.List;
             this.listView_Sloution.SelectedIndexChanged += new System.EventHandler(this.listView_Sloution_SelectedIndexChanged);
-            // 
+            //
             // label_station
-            // 
+            //
             this.label_station.BackColor = System.Drawing.Color.Azure;
             this.label_station.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.label_station.Font = new System.Drawing.Font("Arial", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -116,9 +116,9 @@
             this.label_station.TabIndex = 202;
             this.label_station.Text = "Type";
             this.label_station.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
+            //
             // groupBox1
-            // 
+            //
             this.groupBox1.Controls.Add(this.listView_Sloution);
             this.groupBox1.Controls.Add(this.comboBox_Sloution);
             this.groupBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
@@ -128,9 +128,9 @@
             this.groupBox1.TabIndex = 203;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "处理选项";
-            // 
+            //
             // groupBox2
-            // 
+            //
             this.groupBox2.Controls.Add(this.label_station);
             this.groupBox2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.groupBox2.Location = new System.Drawing.Point(557, 57);
@@ -140,9 +140,9 @@
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "机构&&站号";
             this.groupBox2.Visible = false;
-            // 
+            //
             // groupBox3
-            // 
+            //
             this.groupBox3.Controls.Add(this.label_異常說明);
             this.groupBox3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.groupBox3.Location = new System.Drawing.Point(557, 133);
@@ -152,9 +152,9 @@
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "异常说明";
             this.groupBox3.Visible = false;
-            // 
+            //
             // label_異常說明
-            // 
+            //
             this.label_異常說明.BackColor = System.Drawing.Color.Azure;
             this.label_異常說明.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.label_異常說明.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -164,109 +164,94 @@
             this.label_異常說明.TabIndex = 203;
             this.label_異常說明.Text = "Type";
             this.label_異常說明.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-           
-
-
-            // 
+            //
             // labelControl3
-            // 
-            this.labelControl3.Appearance.Font = new System.Drawing.Font("Tahoma", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelControl3.Appearance.Options.UseFont = true;
+            //
+            this.labelControl3.AutoSize = true;
+            this.labelControl3.Font = new System.Drawing.Font("Tahoma", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelControl3.Location = new System.Drawing.Point(50, 137);
             this.labelControl3.Name = "labelControl3";
             this.labelControl3.Size = new System.Drawing.Size(105, 24);
             this.labelControl3.TabIndex = 220;
             this.labelControl3.Text = "Error Msg:";
-            // 
+            //
             // labelControl2
-            // 
-            this.labelControl2.Appearance.Font = new System.Drawing.Font("Tahoma", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelControl2.Appearance.Options.UseFont = true;
+            //
+            this.labelControl2.AutoSize = true;
+            this.labelControl2.Font = new System.Drawing.Font("Tahoma", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelControl2.Location = new System.Drawing.Point(50, 83);
             this.labelControl2.Name = "labelControl2";
             this.labelControl2.Size = new System.Drawing.Size(114, 24);
             this.labelControl2.TabIndex = 221;
             this.labelControl2.Text = "Error Code:";
-            // 
+            //
             // labCategory
-            // 
-            this.labCategory.Appearance.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(225)))), ((int)(((byte)(238)))));
-            this.labCategory.Appearance.Font = new System.Drawing.Font("Tahoma", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labCategory.Appearance.Options.UseBackColor = true;
-            this.labCategory.Appearance.Options.UseFont = true;
-            this.labCategory.Appearance.Options.UseTextOptions = true;
-            this.labCategory.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.labCategory.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            //
+            this.labCategory.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(225)))), ((int)(((byte)(238)))));
+            this.labCategory.Font = new System.Drawing.Font("Tahoma", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labCategory.Location = new System.Drawing.Point(195, 130);
             this.labCategory.Name = "labCategory";
             this.labCategory.Size = new System.Drawing.Size(258, 37);
             this.labCategory.TabIndex = 223;
             this.labCategory.Text = "Material";
-            // 
+            this.labCategory.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            //
             // labCode
-            // 
-            this.labCode.Appearance.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(225)))), ((int)(((byte)(238)))));
-            this.labCode.Appearance.Font = new System.Drawing.Font("Tahoma", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labCode.Appearance.Options.UseBackColor = true;
-            this.labCode.Appearance.Options.UseFont = true;
-            this.labCode.Appearance.Options.UseTextOptions = true;
-            this.labCode.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.labCode.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            //
+            this.labCode.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(225)))), ((int)(((byte)(238)))));
+            this.labCode.Font = new System.Drawing.Font("Tahoma", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labCode.Location = new System.Drawing.Point(195, 76);
             this.labCode.Name = "labCode";
             this.labCode.Size = new System.Drawing.Size(258, 37);
             this.labCode.TabIndex = 224;
             this.labCode.Text = "ERR2002";
-            // 
+            this.labCode.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            //
             // labSTime
-            // 
-            this.labSTime.Appearance.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(225)))), ((int)(((byte)(238)))));
-            this.labSTime.Appearance.Font = new System.Drawing.Font("Tahoma", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labSTime.Appearance.Options.UseBackColor = true;
-            this.labSTime.Appearance.Options.UseFont = true;
-            this.labSTime.Appearance.Options.UseTextOptions = true;
-            this.labSTime.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.labSTime.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            //
+            this.labSTime.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(225)))), ((int)(((byte)(238)))));
+            this.labSTime.Font = new System.Drawing.Font("Tahoma", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labSTime.Location = new System.Drawing.Point(195, 22);
             this.labSTime.Name = "labSTime";
             this.labSTime.Size = new System.Drawing.Size(259, 37);
             this.labSTime.TabIndex = 225;
             this.labSTime.Text = "2022/10/01 10:00:00";
-            // 
+            this.labSTime.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            //
             // labelControl1
-            // 
-            this.labelControl1.Appearance.Font = new System.Drawing.Font("Tahoma", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelControl1.Appearance.Options.UseFont = true;
+            //
+            this.labelControl1.AutoSize = true;
+            this.labelControl1.Font = new System.Drawing.Font("Tahoma", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelControl1.Location = new System.Drawing.Point(50, 29);
             this.labelControl1.Name = "labelControl1";
             this.labelControl1.Size = new System.Drawing.Size(112, 24);
             this.labelControl1.TabIndex = 226;
             this.labelControl1.Text = "Start Time:";
-            // 
+            //
             // labelControl5
-            // 
-            this.labelControl5.Appearance.Font = new System.Drawing.Font("Tahoma", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelControl5.Appearance.Options.UseFont = true;
+            //
+            this.labelControl5.AutoSize = true;
+            this.labelControl5.Font = new System.Drawing.Font("Tahoma", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelControl5.Location = new System.Drawing.Point(50, 193);
             this.labelControl5.Name = "labelControl5";
             this.labelControl5.Size = new System.Drawing.Size(123, 24);
             this.labelControl5.TabIndex = 220;
             this.labelControl5.Text = "Error Detail:";
-            // 
+            //
             // labDetail
-            // 
+            //
+            this.labDetail.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(225)))), ((int)(((byte)(238)))));
+            this.labDetail.Font = new System.Drawing.Font("Tahoma", 15F, System.Drawing.FontStyle.Bold);
             this.labDetail.Location = new System.Drawing.Point(195, 183);
+            this.labDetail.Multiline = true;
             this.labDetail.Name = "labDetail";
-            this.labDetail.Properties.Appearance.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(225)))), ((int)(((byte)(238)))));
-            this.labDetail.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 15F, System.Drawing.FontStyle.Bold);
-            this.labDetail.Properties.Appearance.Options.UseBackColor = true;
-            this.labDetail.Properties.Appearance.Options.UseFont = true;
-            this.labDetail.Properties.ReadOnly = true;
+            this.labDetail.ReadOnly = true;
+            this.labDetail.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.labDetail.Size = new System.Drawing.Size(258, 143);
             this.labDetail.TabIndex = 227;
-            // 
+            //
             // frm_ErrorDlg
-            // 
+            //
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(160)))), ((int)(((byte)(150)))));
@@ -297,7 +282,6 @@
             this.groupBox1.ResumeLayout(false);
             this.groupBox2.ResumeLayout(false);
             this.groupBox3.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.labDetail.Properties)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -317,13 +301,14 @@
         private System.Windows.Forms.Button btn_BuzzerOff;
         private System.Windows.Forms.Button Btn_help;
         private System.Windows.Forms.Timer timer1;
-        private DevExpress.XtraEditors.LabelControl labelControl3;
-        private DevExpress.XtraEditors.LabelControl labelControl2;
-        private DevExpress.XtraEditors.LabelControl labCategory;
-        private DevExpress.XtraEditors.LabelControl labCode;
-        private DevExpress.XtraEditors.LabelControl labSTime;
-        private DevExpress.XtraEditors.LabelControl labelControl1;
-        private DevExpress.XtraEditors.LabelControl labelControl5;
-        private DevExpress.XtraEditors.MemoEdit labDetail;
+        private System.Windows.Forms.Label labelControl3;
+        private System.Windows.Forms.Label labelControl2;
+        private System.Windows.Forms.Label labCategory;
+        private System.Windows.Forms.Label labCode;
+        private System.Windows.Forms.Label labSTime;
+        private System.Windows.Forms.Label labelControl1;
+        private System.Windows.Forms.Label labelControl5;
+        private System.Windows.Forms.TextBox labDetail;
+        private System.Windows.Forms.ToolTip toolTip1;
     }
 }
