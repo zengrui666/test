@@ -419,18 +419,6 @@
     <Compile Include="FormView\2参数界面\frm_TeachValveView.designer.cs">
       <DependentUpon>frm_TeachValveView.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormView\frm_Vision.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormView\frm_Vision.designer.cs">
-      <DependentUpon>frm_Vision.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormView\frm_VisionCCD1.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormView\frm_VisionCCD1.Designer.cs">
-      <DependentUpon>frm_VisionCCD1.cs</DependentUpon>
-    </Compile>
     <Compile Include="FormView\ShowInfo.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -454,18 +442,6 @@
     </Compile>
     <Compile Include="FormView\最新一级界面\SettingForm.Designer.cs">
       <DependentUpon>SettingForm.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormView\最新一级界面\VisionDetail.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormView\最新一级界面\VisionDetail.Designer.cs">
-      <DependentUpon>VisionDetail.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormView\最新一级界面\VisionForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormView\最新一级界面\VisionForm.Designer.cs">
-      <DependentUpon>VisionForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -557,12 +533,6 @@
     <EmbeddedResource Include="FormView\2参数界面\frm_TeachValveView.resx">
       <DependentUpon>frm_TeachValveView.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormView\frm_Vision.resx">
-      <DependentUpon>frm_Vision.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormView\frm_VisionCCD1.resx">
-      <DependentUpon>frm_VisionCCD1.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="FormView\ShowInfo.resx">
       <DependentUpon>ShowInfo.cs</DependentUpon>
     </EmbeddedResource>
@@ -575,12 +545,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FormView\最新一级界面\SettingForm.resx">
       <DependentUpon>SettingForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormView\最新一级界面\VisionDetail.resx">
-      <DependentUpon>VisionDetail.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormView\最新一级界面\VisionForm.resx">
-      <DependentUpon>VisionForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
