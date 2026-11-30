@@ -1,0 +1,6 @@
+﻿http://10.191.250.234/api/autogate
+	{
+	"cmd": 16,
+	"Hwd": "令牌",
+	"Indicator": "ADD_ATTR",
+	"SerializeData":"{\"LineCode\":\"线体\",\"SectionCode\":\"工站\",\"StationCode\":工位,\"OPCategory\":\"BIND_STATION\",\"OPRequestInfo\":{\"MAC\":\"MAC地址\",\"IP\":\"IP地址\"},\"OPResponseInfo\":{}}"

@@ -1,0 +1,40 @@
+# Visual Studio / IDE
+.vs/
+**/.vs/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.opendb
+
+# Build outputs
+[Bb]in/
+[Oo]bj/
+*.exe
+*.pdb
+*.ilk
+*.obj
+*.cache
+
+# NuGet
+packages/
+
+# Runtime logs and transient data
+Cowain_AutoMotion/Record/
+*.ldb
+*.log
+
+# Backups / temp
+*.bak
+*.tmp
+
+# Sensitive local configuration (credentials / user data)
+Cowain_AutoMotion/App.config
+**/MachineConfigClass.json
+**/GluePassword.json
+**/MESLXData.json
+**/MESParamData.json
+**/MESGTKData.json
+DataBaseData/UserData.csv

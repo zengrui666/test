@@ -1,0 +1,23 @@
+﻿http://10.58.25.31/api/machine/collmachinestate
+{
+"uniqueID": "唯一请求ID",
+"terminal_Name": "设备ID",
+"machine_Name": "制程站ID",
+"machine_State": "机台状态",
+"state_Change_Time": "状态改变时间",
+"message": "错误类型",
+"code": "错误代码",
+"serverity": "错误级别",
+"occurrence_Time": "错误开始时间",
+"resolved_Time": "错误结束时间",
+"vendor": "COWAIN",
+"uid": "卡号",
+"pdline_name": "CM线体编码",
+"data": {
+哈希值内容
+"sW_Version": "软件版本号",
+"code": "数据异常代码",
+"error_Detail": "数据异常详情",
+"sequence":"流道编号"
+}
+}

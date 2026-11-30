@@ -1,0 +1,17 @@
+﻿http://10.58.25.31/api/Assy/GetCmdResult
+{
+"empNo": "",
+"terminalName": "设备ID",
+"serial_Number": "产品码",
+"machine": "",
+"toolingNo": "",
+"lotNo": "",
+"kpsn": "",
+"workOrder": "",
+"cavity": "",
+"testdata": "测试数据",
+"results": "哈希值内容",
+"status": "",
+"pcmd": "SAVE_AUDIO_INFO",
+"defectcode": ""
+}

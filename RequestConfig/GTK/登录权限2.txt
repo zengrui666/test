@@ -1,0 +1,7 @@
+﻿http://10.191.246.244/api/gate
+{
+    "cmd": 16,
+    "Hwd": "令牌",
+    "Indicator": "QUERY_RECORD",
+    "SerializeData": "{\"LineCode\":\"线体\",\"SectionCode\":\"工站\",\"StationCode\":\"工位\",\"OPCategory\":\"GET_OP_ACCESS\",\"OPRequestInfo\":{\"empNo\":\"AUTOM02\",\"serial_Number\":\"员工账号,Authorize\"},\"OPResponseInfo\":{}}"
+}

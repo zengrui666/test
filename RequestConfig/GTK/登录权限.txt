@@ -1,0 +1,7 @@
+﻿http://10.191.250.234/api/autogate
+{
+    "cmd": 16,
+    "Hwd": "令牌",
+    "Indicator": "QUERY_RECORD",
+    "SerializeData": "{\"LineCode\":\"线体\",\"SectionCode\":\"工站\",\"StationCode\":\"工位\",\"OPCategory\":\"GET_OP_ACCESS\",\"OPRequestInfo\":{\"empNo\":\"AUTOT05\",\"serial_Number\":\"员工账号\"},\"OPResponseInfo\":{}}"
+}

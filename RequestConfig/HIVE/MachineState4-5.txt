@@ -1,0 +1,18 @@
+﻿http://10.0.0.2:5008/v5/capture/machinestate
+{
+"machine_state":当前状态,
+"state_change_time":"状态改变时间",
+"data":
+{
+"machine_type":"alignment",
+"previous state":以前状态,
+"sequence":流道编号,流道信息
+"sw_version":"软件版本",
+哈希值内容
+"error_message":"错误类型",
+"error_detail":"错误详情",
+"code":"错误代码",
+"u_id":"卡号",
+更换SN信息
+}
+}
