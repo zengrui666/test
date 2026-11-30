@@ -443,18 +443,6 @@
     <Compile Include="FormView\容器界面\frm_Main.Designer.cs">
       <DependentUpon>frm_Main.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormView\最新一级界面\AlarmForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormView\最新一级界面\AlarmForm.Designer.cs">
-      <DependentUpon>AlarmForm.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormView\最新一级界面\ControlForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormView\最新一级界面\ControlForm.Designer.cs">
-      <DependentUpon>ControlForm.cs</DependentUpon>
-    </Compile>
     <Compile Include="FormView\最新一级界面\HomeForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -581,12 +569,6 @@
     <EmbeddedResource Include="FormView\容器界面\frm_Main.resx">
       <DependentUpon>frm_Main.cs</DependentUpon>
       <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormView\最新一级界面\AlarmForm.resx">
-      <DependentUpon>AlarmForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormView\最新一级界面\ControlForm.resx">
-      <DependentUpon>ControlForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormView\最新一级界面\HomeForm.resx">
       <DependentUpon>HomeForm.cs</DependentUpon>

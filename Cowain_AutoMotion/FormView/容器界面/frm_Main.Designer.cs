@@ -34,8 +34,6 @@
             this.imageList30 = new System.Windows.Forms.ImageList(this.components);
             this.toolStrip = new System.Windows.Forms.ToolStrip();
             this.btnHome = new System.Windows.Forms.ToolStripButton();
-            this.btnAlarm = new System.Windows.Forms.ToolStripButton();
-            this.btnControl = new System.Windows.Forms.ToolStripButton();
             this.btnSetting = new System.Windows.Forms.ToolStripButton();
             this.toolStripSeparator3 = new System.Windows.Forms.ToolStripSeparator();
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
@@ -80,8 +78,6 @@
             this.toolStrip.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.toolStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.btnHome,
-            this.btnAlarm,
-            this.btnControl,
             this.btnSetting,
             this.toolStripSeparator3,
             this.toolStripSeparator1,
@@ -109,35 +105,6 @@
             this.btnHome.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
             this.btnHome.ToolTipText = "主界面";
             this.btnHome.Click += new System.EventHandler(this.btnHome_Click);
-            // 
-            // btnAlarm
-            // 
-            this.btnAlarm.BackColor = System.Drawing.Color.Transparent;
-            this.btnAlarm.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnAlarm.Image = global::Cowain_AutoMotion.Properties.Resources.Alarm_De_energized;
-            this.btnAlarm.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
-            this.btnAlarm.ImageTransparentColor = System.Drawing.Color.Transparent;
-            this.btnAlarm.Margin = new System.Windows.Forms.Padding(0, 1, 12, 2);
-            this.btnAlarm.Name = "btnAlarm";
-            this.btnAlarm.Size = new System.Drawing.Size(68, 68);
-            this.btnAlarm.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
-            this.btnAlarm.ToolTipText = "报警";
-            this.btnAlarm.Click += new System.EventHandler(this.btnAlarm_Click);
-            // 
-            // btnControl
-            // 
-            this.btnControl.BackColor = System.Drawing.Color.Transparent;
-            this.btnControl.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnControl.Image = global::Cowain_AutoMotion.Properties.Resources.Config_Disabled;
-            this.btnControl.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
-            this.btnControl.ImageTransparentColor = System.Drawing.Color.Transparent;
-            this.btnControl.Margin = new System.Windows.Forms.Padding(0, 1, 12, 2);
-            this.btnControl.Name = "btnControl";
-            this.btnControl.Size = new System.Drawing.Size(68, 68);
-            this.btnControl.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
-            this.btnControl.ToolTipText = "控制";
-            this.btnControl.Click += new System.EventHandler(this.btnControl_Click);
-            //
             // btnSetting
             // 
             this.btnSetting.BackColor = System.Drawing.Color.Transparent;
@@ -350,8 +317,6 @@
         private System.Windows.Forms.ImageList imageList30;
         private System.Windows.Forms.ToolStrip toolStrip;
         public System.Windows.Forms.ToolStripButton btnHome;
-        public System.Windows.Forms.ToolStripButton btnAlarm;
-        public System.Windows.Forms.ToolStripButton btnControl;
         public System.Windows.Forms.ToolStripButton btnSetting;
         private System.Windows.Forms.StatusStrip statusStrip;
         private System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel;

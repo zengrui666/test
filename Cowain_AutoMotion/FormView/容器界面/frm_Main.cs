@@ -95,8 +95,6 @@ namespace Cowain_Form.FormView
         public enum enformList
         {
             enHomeForm = 0,
-            enAlarmForm,
-            enControlForm,
             enSettingForm,
             enMax,
         };
@@ -155,9 +153,6 @@ namespace Cowain_Form.FormView
         public const int WM_MalPause = 0x1002;//手动按下停止
 
         public const int WM_ChangeToHome = 0x9000;
-        public const int WM_ChangeToAlarm = 0x9001;
-        public const int WM_ChangeToControl = 0x9002;
-        public const int WM_ChangeToAlarming = 0x9004;//将界面切换到报警界面，并切换按钮图片
 
 
         /// <summary>
@@ -913,14 +908,9 @@ namespace Cowain_Form.FormView
             hfm.SensorEvent += ShowSensor;
             pFormView[(int)enformList.enHomeForm] = hfm;
 
-            pFormView[(int)enformList.enAlarmForm] = new AlarmForm();
-            pFormView[(int)enformList.enControlForm] = new ControlForm(ref MachineDataDefine.pMachine);
-
-            //pFormView[(int)enformList.enErrorForm] = formError;
-
             pFormView[(int)enformList.enSettingForm] = new SettingForm(MachineDataDefine.pMachine);
 
-            ToolStripButton[] pToolstrip = {btnHome, btnAlarm, btnControl, btnSetting};
+            ToolStripButton[] pToolstrip = {btnHome, btnSetting};
             for (int i = 0; i < pFormView.Length; i++)
             {
                 FormList.Add((enformList)i, pFormView[i]);
@@ -972,12 +962,6 @@ namespace Cowain_Form.FormView
                 case enformList.enHomeForm:
                     btnHome.Image = Cowain_AutoMotion.Properties.Resources.Home_De_energized;
                     break;
-                case enformList.enAlarmForm:
-                    btnAlarm.Image = Cowain_AutoMotion.Properties.Resources.Alarm_De_energized;
-                    break;
-                case enformList.enControlForm:
-                    btnControl.Image = Cowain_AutoMotion.Properties.Resources.Config_De_energized;
-                    break;
                 case enformList.enSettingForm:
                     btnSetting.Image = Cowain_AutoMotion.Properties.Resources.Setting_De_energized;
                     break;
@@ -990,22 +974,6 @@ namespace Cowain_Form.FormView
                 case enformList.enHomeForm:
                     btnHome.Image = Cowain_AutoMotion.Properties.Resources.Home_Energized;
                     m_LastSelect = enformList.enHomeForm;
-                    break;
-                case enformList.enAlarmForm:
-                    if (m_OnError)
-                    {
-                        btnAlarm.Image = Cowain_AutoMotion.Properties.Resources.Alarm_Alerted;
-                    }
-                    else
-                    {
-                        btnAlarm.Image = Cowain_AutoMotion.Properties.Resources.Alarm_Energized;
-                    }
-
-                    m_LastSelect = enformList.enAlarmForm;
-                    break;
-                case enformList.enControlForm:
-                    btnControl.Image = Cowain_AutoMotion.Properties.Resources.Config_Energized;
-                    m_LastSelect = enformList.enControlForm;
                     break;
                 case enformList.enSettingForm:
                     btnSetting.Image = Cowain_AutoMotion.Properties.Resources.Setting_Energized;
@@ -1124,7 +1092,6 @@ namespace Cowain_Form.FormView
                                     Error pErr = MachineDataDefine.pMachine.myErrorStack.Pop();
                                     frm_ErrorDlg pErrDlg = new frm_ErrorDlg(ref pErr, ref MachineDataDefine.pMachine);
                                     m_OnError = true;
-                                    ChangForm(enformList.enAlarmForm);
                                     pErrDlg.ShowDialog();
                                     MachineDataDefine.IsAlarmShow = true;
                                 }));
@@ -1319,16 +1286,6 @@ namespace Cowain_Form.FormView
                     case WM_ChangeToHome:
                         ChangForm(enformList.enHomeForm);
                         break;
-                    case WM_ChangeToAlarm:
-                        ChangForm(enformList.enAlarmForm);
-                        break;
-                    case WM_ChangeToControl:
-                        ChangForm(enformList.enControlForm);
-                        break;
-                    case WM_ChangeToAlarming:
-                        m_OnError = true;
-                        ChangForm(enformList.enAlarmForm);
-                        break;
                 }
             }
             base.WndProc(ref m);
@@ -1341,10 +1298,6 @@ namespace Cowain_Form.FormView
             {
                 btnHome.Enabled = true;
                 btnHome.Checked = false;
-                btnAlarm.Enabled = true;
-                btnAlarm.Checked = false;
-                btnControl.Enabled = true;
-                btnControl.Checked = false;
                 btnSetting.Enabled = false;
                 btnSetting.Checked = false;
 
@@ -1374,10 +1327,6 @@ namespace Cowain_Form.FormView
                 //toolStrip_LoginBt.Text = "ICTEng";
                 btnHome.Enabled = true;
                 btnHome.Checked = false;
-                btnAlarm.Enabled = true;
-                btnAlarm.Checked = false;
-                btnControl.Enabled = true;
-                btnControl.Checked = false;
                 btnSetting.Enabled = true;
                 btnSetting.Checked = false;
                 m_enLoginType = Sys_Define.enPasswordType.Eng;
@@ -1395,10 +1344,6 @@ namespace Cowain_Form.FormView
 
                 btnHome.Enabled = true;
                 btnHome.Checked = false;
-                btnAlarm.Enabled = true;
-                btnAlarm.Checked = false;
-                btnControl.Enabled = true;
-                btnControl.Checked = false;
 
                 btnSetting.Enabled = true;
                 btnSetting.Checked = false;
@@ -1428,10 +1373,6 @@ namespace Cowain_Form.FormView
                 //toolStrip_LoginBt.Text = "SW";
                 btnHome.Enabled = true;
                 btnHome.Checked = false;
-                btnAlarm.Enabled = true;
-                btnAlarm.Checked = false;
-                btnControl.Enabled = true;
-                btnControl.Checked = false;
                 btnSetting.Enabled = true;
                 btnSetting.Checked = false;
                 m_enLoginType = Sys_Define.enPasswordType.Maker;
@@ -1448,10 +1389,6 @@ namespace Cowain_Form.FormView
             {
                 btnHome.Enabled = true;
                 btnHome.Checked = false;
-                btnAlarm.Enabled = true;
-                btnAlarm.Checked = false;
-                btnControl.Enabled = false;
-                btnControl.Checked = false;
                 btnSetting.Enabled = false;
                 btnSetting.Checked = false;
 
@@ -1491,7 +1428,6 @@ namespace Cowain_Form.FormView
                     {
                         pErrDlg = new frm_ErrorDlg(ref pErr, ref MachineDataDefine.pMachine);
                         m_OnError = true;
-                        ChangForm(enformList.enAlarmForm);
                         pErrDlg.ShowDialog();
                     }
                     catch
@@ -1633,16 +1569,6 @@ namespace Cowain_Form.FormView
             }));
         }
         #endregion
-
-        private void btnAlarm_Click(object sender, EventArgs e)
-        {
-            ChangForm(enformList.enAlarmForm);
-        }
-
-        private void btnControl_Click(object sender, EventArgs e)
-        {
-            ChangForm(enformList.enControlForm);
-        }
 
         private void btnSetting_Click(object sender, EventArgs e)
         {
@@ -2071,7 +1997,6 @@ namespace Cowain_Form.FormView
             if (MachineDataDefine.pMachine.m_LoginUser != Sys_Define.enPasswordType.UnLogin && MachineDataDefine.Authorizeis)
             {
                 MachineDataDefine.Authorizeis = false;
-                btnControl.Image = Cowain_AutoMotion.Properties.Resources.Config_De_energized;
                 btnSetting.Image = Cowain_AutoMotion.Properties.Resources.Setting_De_energized;
                 LogAuto.Notify("登录成功" + ":" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff") + $" User:{MachineDataDefine.Login_Name} Function:{MachineDataDefine.Login_Function} UID:{MachineDataDefine.Login_CardID} Authorize:{MachineDataDefine.Authorize_Name} Function:{MachineDataDefine.Authorize_Function} UID:{MachineDataDefine.Authorize_CardID} ", (int)MachineStation.主监控, LogLevel.Info);
                 // MachineDataDefine.msg = "登录成功" + ":" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff") + $" User:{MachineDataDefine.Login_Name} Function:{MachineDataDefine.Login_Function} UID:{MachineDataDefine.Login_CardID} Authorize:{MachineDataDefine.Authorize_Name} Function:{MachineDataDefine.Authorize_Function} UID:{MachineDataDefine.Authorize_CardID} ";
@@ -2079,7 +2004,6 @@ namespace Cowain_Form.FormView
             }
             else
             {
-                btnControl.Image = Cowain_AutoMotion.Properties.Resources.Config_Disabled;
                 btnSetting.Image = Cowain_AutoMotion.Properties.Resources.Setting_Disabled;
                 LogAuto.Notify("登录失败" + ":" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff") + $" User:{MachineDataDefine.Login_Name} Function:{MachineDataDefine.Login_Function} UID:{MachineDataDefine.Login_CardID} Authorize:{MachineDataDefine.Authorize_Name} Function:{MachineDataDefine.Authorize_Function} UID:{MachineDataDefine.Authorize_CardID} ", (int)MachineStation.主监控, LogLevel.Info);
                 //   MachineDataDefine.msg = "登录失败" + ":" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff") + $" User:{MachineDataDefine.Login_Name} Function:{MachineDataDefine.Login_Function} UID:{MachineDataDefine.Login_CardID} Authorize:{MachineDataDefine.Authorize_Name} Function:{MachineDataDefine.Authorize_Function} UID:{MachineDataDefine.Authorize_CardID} ";
@@ -2217,7 +2141,6 @@ namespace Cowain_Form.FormView
             if (MachineDataDefine.pMachine.m_LoginUser != Sys_Define.enPasswordType.UnLogin && MachineDataDefine.Authorizeis)
             {
                 MachineDataDefine.Authorizeis = false;
-                btnControl.Image = Cowain_AutoMotion.Properties.Resources.Config_De_energized;
                 btnSetting.Image = Cowain_AutoMotion.Properties.Resources.Setting_De_energized;
                 LogAuto.Notify("登录成功" + ":" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff") + $" User:{MachineDataDefine.Login_Name} Function:{MachineDataDefine.Login_Function} UID:{MachineDataDefine.Login_CardID} Authorize:{MachineDataDefine.Authorize_Name} Function:{MachineDataDefine.Authorize_Function} UID:{MachineDataDefine.Authorize_CardID} ", (int)MachineStation.主监控, LogLevel.Info);
                 // MachineDataDefine.msg = "登录成功" + ":" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff") + $" User:{MachineDataDefine.Login_Name} Function:{MachineDataDefine.Login_Function} UID:{MachineDataDefine.Login_CardID} Authorize:{MachineDataDefine.Authorize_Name} Function:{MachineDataDefine.Authorize_Function} UID:{MachineDataDefine.Authorize_CardID} ";
@@ -2225,7 +2148,6 @@ namespace Cowain_Form.FormView
             }
             else
             {
-                btnControl.Image = Cowain_AutoMotion.Properties.Resources.Config_Disabled;
                 btnSetting.Image = Cowain_AutoMotion.Properties.Resources.Setting_Disabled;
                 LogAuto.Notify("登录失败" + ":" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff") + $" User:{MachineDataDefine.Login_Name} Function:{MachineDataDefine.Login_Function} UID:{MachineDataDefine.Login_CardID} Authorize:{MachineDataDefine.Authorize_Name} Function:{MachineDataDefine.Authorize_Function} UID:{MachineDataDefine.Authorize_CardID} ", (int)MachineStation.主监控, LogLevel.Info);
                 //   MachineDataDefine.msg = "登录失败" + ":" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff") + $" User:{MachineDataDefine.Login_Name} Function:{MachineDataDefine.Login_Function} UID:{MachineDataDefine.Login_CardID} Authorize:{MachineDataDefine.Authorize_Name} Function:{MachineDataDefine.Authorize_Function} UID:{MachineDataDefine.Authorize_CardID} ";

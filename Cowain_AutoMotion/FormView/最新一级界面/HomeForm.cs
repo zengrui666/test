@@ -1111,8 +1111,6 @@ namespace Cowain_Form.FormView
             //pError.AddErrSloution("屏蔽报警 ", 0);//Retry，再試一次
             //pError.ErrorHappen(ref pError, Error.ErrorType.錯誤);
 
-            //跳转到ERR TAB
-            PostMessage(pfrmMain.Handle, frm_Main.WM_ChangeToAlarm, 0, 0);
         }
 
         private void panelIO_DoubleClick(object sender, EventArgs e)

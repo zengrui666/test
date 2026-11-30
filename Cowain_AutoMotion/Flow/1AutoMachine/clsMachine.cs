@@ -1056,14 +1056,6 @@ namespace Cowain_Machine.Flow
             m_bPausing = false;
             pfrmMain.ChangeRunPic(enRunstate.enPause);
         }
-        /// <summary>
-        /// 将界面切换到Alarm界面
-        /// </summary>
-        private void ChangeToAlarm()
-        {
-            PostMessage(pfrmMain.Handle, frm_Main.WM_ChangeToAlarming, 0, 0);
-        }
-
         internal bool ResServer()
         {
             if (MachineDataDefine.machineState.Usecache)

@@ -83,46 +83,6 @@ namespace Cowain_AutoMotion.Properties {
         /// <summary>
         ///   查找 System.Drawing.Bitmap 类型的本地化资源。
         /// </summary>
-        internal static System.Drawing.Bitmap Alarm_Alerted {
-            get {
-                object obj = ResourceManager.GetObject("Alarm_Alerted", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   查找 System.Drawing.Bitmap 类型的本地化资源。
-        /// </summary>
-        internal static System.Drawing.Bitmap Alarm_De_energized {
-            get {
-                object obj = ResourceManager.GetObject("Alarm_De_energized", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   查找 System.Drawing.Bitmap 类型的本地化资源。
-        /// </summary>
-        internal static System.Drawing.Bitmap Alarm_Disabled {
-            get {
-                object obj = ResourceManager.GetObject("Alarm_Disabled", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   查找 System.Drawing.Bitmap 类型的本地化资源。
-        /// </summary>
-        internal static System.Drawing.Bitmap Alarm_Energized {
-            get {
-                object obj = ResourceManager.GetObject("Alarm_Energized", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   查找 System.Drawing.Bitmap 类型的本地化资源。
-        /// </summary>
         internal static System.Drawing.Bitmap AlarmReset {
             get {
                 object obj = ResourceManager.GetObject("AlarmReset", resourceCulture);
@@ -207,36 +167,6 @@ namespace Cowain_AutoMotion.Properties {
             get {
                 object obj = ResourceManager.GetObject("Check", resourceCulture);
                 return ((System.Drawing.Icon)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   查找 System.Drawing.Bitmap 类型的本地化资源。
-        /// </summary>
-        internal static System.Drawing.Bitmap Config_De_energized {
-            get {
-                object obj = ResourceManager.GetObject("Config_De_energized", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   查找 System.Drawing.Bitmap 类型的本地化资源。
-        /// </summary>
-        internal static System.Drawing.Bitmap Config_Disabled {
-            get {
-                object obj = ResourceManager.GetObject("Config_Disabled", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   查找 System.Drawing.Bitmap 类型的本地化资源。
-        /// </summary>
-        internal static System.Drawing.Bitmap Config_Energized {
-            get {
-                object obj = ResourceManager.GetObject("Config_Energized", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
             }
         }
         
