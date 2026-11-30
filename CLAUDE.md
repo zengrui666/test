@@ -17,12 +17,12 @@ Visual Studio 2022 Community is installed; `msbuild` is not on PATH. From a Deve
 ```
 
 - Build **Debug|x64** (or Release|x64). The code is x64-only: `MotionBase.ImcApi` P/Invokes `IMC_API_x64.dll`. Some projects map the `x64` solution platform to Any CPU internally, which is fine; do not produce 32-bit builds.
-- Output: `Cowain_AutoMotion\bin\x64\Debug\Cowain_AutoMotion.exe`. Most third-party DLLs (DevExpress 21.2, HslCommunication, SqlSugar, NPOI, DotNetty, IMC API, etc.) are checked into this `bin` folder.
+- Output: `Cowain_AutoMotion\bin\x64\Debug\Cowain_AutoMotion.exe`. Most third-party DLLs (HslCommunication, SqlSugar, NPOI, DotNetty, IMC API, etc.) are checked into this `bin` folder. Charts use the built-in `System.Windows.Forms.DataVisualization` assembly.
 - Three NuGet `HintPath`s in `Cowain_AutoMotion.csproj` point to a `..\packages` folder that is **not present** in the repo. The same DLLs exist in `bin\x64\Debug`; a clean build may require restoring those packages or fixing the reference paths.
 - Run the EXE **in place** from `Cowain_AutoMotion\bin\x64\Debug`. Startup derives the repo root by literally replacing `\Cowain_AutoMotion\bin\x64\Debug` in `Directory.GetCurrentDirectory()`; moving/renaming the output folder breaks all data/config paths.
 - For a clean verification use `/t:Rebuild`. A full rebuild currently succeeds with **0 errors** (legacy code emits ~450 warnings; they are pre-existing).
 
-Runtime prerequisites (beyond normal Windows/VS): 64-bit **Microsoft ACE OLEDB 12.0** provider (Access `.mdb`), a configured **MySQL** server, the Inovance motion-card driver plus `IMC_API_x64.dll`, DevExpress 21.2 assemblies, serial ports for scanners, and network access to MES/PDCA/HIVE. The app also reads/writes `C:\Hive\LatestHiveState.ini` (see `HIVE放C盘`) and logs HIVE traffic under `D:\DATA\HIVE Log\` and `D:\DATA\HIVE记录\`; these directories matter for machine-state reporting.
+Runtime prerequisites (beyond normal Windows/VS): 64-bit **Microsoft ACE OLEDB 12.0** provider (Access `.mdb`), a configured **MySQL** server, the Inovance motion-card driver plus `IMC_API_x64.dll`, serial ports for scanners, and network access to MES/PDCA/HIVE. The app also reads/writes `C:\Hive\LatestHiveState.ini` (see `HIVE放C盘`) and logs HIVE traffic under `D:\DATA\HIVE Log\` and `D:\DATA\HIVE记录\`; these directories matter for machine-state reporting.
 
 There is no lint or test command.
 
@@ -73,7 +73,7 @@ This is the core pattern to understand before touching machine logic:
 
 ### UI conventions
 
-`frm_Main.cs` is ~2,300 lines and central. Cross-thread UI access is explicitly allowed (`Form.CheckForIllegalCrossThreadCalls = false`). Machine code posts `public const int WM_*` messages to the main form's handle via `PostMessage` (e.g. `WM_ShowErrorDlg`, `WM_HomeCompleted`, `WM_DoorisNotClosed`) instead of raising events. A background refresh thread and several timers update status. Three-language text lives in `Cowain_AutoMotion\configuration.xml` (`Paramter/Language`: 1=CN, 2=UK, 3=VN); wrap user-visible strings in `JudgeLanguage.JudgeLag(...)` / `GetLanguage.getLanguage(...)` to keep localization working.
+`frm_Main.cs` is ~2,300 lines and central. All screens now use standard WinForms controls (no third-party UI suite). Chart code goes through the thin `Cowain_Charts` adapter (`Flow\Common\CowainCharts.cs`, built on `System.Windows.Forms.DataVisualization`); date pickers that still expose `EditValue`/`Properties.MinValue` use `Cowain_UI.DateTimePickerEx` (`Flow\Common\CowainControls.cs`). Cross-thread UI access is explicitly allowed (`Form.CheckForIllegalCrossThreadCalls = false`). Machine code posts `public const int WM_*` messages to the main form's handle via `PostMessage` (e.g. `WM_ShowErrorDlg`, `WM_HomeCompleted`, `WM_DoorisNotClosed`) instead of raising events. A background refresh thread and several timers update status. Three-language text lives in `Cowain_AutoMotion\configuration.xml` (`Paramter/Language`: 1=CN, 2=UK, 3=VN); wrap user-visible strings in `JudgeLanguage.JudgeLag(...)` / `GetLanguage.getLanguage(...)` to keep localization working.
 
 ### MES / PDCA / HIVE integration
 

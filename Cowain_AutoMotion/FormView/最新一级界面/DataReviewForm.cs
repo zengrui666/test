@@ -7,25 +7,49 @@ using System.Text;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using DevExpress.XtraEditors;
+using Cowain_Charts;
 using Chart;
 using Cowain_AutoDispenser;
 using System.IO;
 using System.Threading;
-using DevExpress.XtraCharts;
-using DevExpress.Utils;
 using System.Reflection;
 using Cowain_AutoMotion;
+using Charting = System.Windows.Forms.DataVisualization.Charting;
 using DataTable = System.Data.DataTable;
 
 namespace Cowain_Form.FormView
 {
-    public partial class DataReviewForm : DevExpress.XtraEditors.XtraForm
+    public partial class DataReviewForm : Form
     {
         public DataReviewForm()
         {
             InitializeComponent();
+            InitCharts();
+        }
 
+        private void InitCharts()
+        {
+            chartControl_dayDiagram.AddSeries("Day", Charting.SeriesChartType.Column);
+            chartControl_dayDiagram.AddSeries("Night", Charting.SeriesChartType.Column);
+            chartControl_dayDiagram.ChartAreas[0].AxisX.LabelStyle.Angle = -45;
+            chartControl_dayDiagram.Titles.Add(new Charting.Title("Daily Output"));
+
+            Charting.Series lineDay = chartControl_lineDiagram.AddSeries("Day", Charting.SeriesChartType.Line);
+            Charting.Series lineNight = chartControl_lineDiagram.AddSeries("Night", Charting.SeriesChartType.Line);
+            CowainChart.SeedPoints(lineDay, 12);
+            CowainChart.SeedPoints(lineNight, 12);
+            chartControl_lineDiagram.ChartAreas[0].AxisX.LabelStyle.Angle = -45;
+            chartControl_lineDiagram.Titles.Add(new Charting.Title("CT / Hour"));
+
+            chartControl1.AddSeries("Day", Charting.SeriesChartType.Line);
+            chartControl1.AddSeries("Night", Charting.SeriesChartType.Line);
+            chartControl1.ChartAreas[0].AxisX.LabelStyle.Angle = -45;
+            chartControl1.Titles.Add(new Charting.Title("Yield / Day"));
+
+            chartControl2.AddSeries("Day", Charting.SeriesChartType.Line);
+            chartControl2.AddSeries("Night", Charting.SeriesChartType.Line);
+            chartControl2.ChartAreas[0].AxisX.LabelStyle.Angle = -45;
+            chartControl2.Titles.Add(new Charting.Title("Yield / Hour"));
         }
 
         #region 自定义变量
@@ -123,7 +147,7 @@ namespace Cowain_Form.FormView
         {
             get
             {
-                return !ConvertHelper.GetDef_Bool(SwitchDayHour.EditValue, false);
+                return !SwitchDayHour.Checked;
             }
             set
             {
@@ -467,7 +491,7 @@ namespace Cowain_Form.FormView
         /// <param name="e"></param>
         private void lab0_Click(object sender, EventArgs e)
         {
-            string strTemp = (((LabelControl)sender).Name.Substring(3)).ToString();
+            string strTemp = (((Label)sender).Name.Substring(3)).ToString();
             switch (strTemp)
             {
                 case "0":
@@ -716,22 +740,22 @@ namespace Cowain_Form.FormView
                     //白班
                     SeriesPoint seriesPointD = new SeriesPoint(name, new object[] { ((object)(num)) });
                     seriesPointD.ColorSerializable = "#0080FF";
-                    series[0].Points.AddRange(new DevExpress.XtraCharts.SeriesPoint[] { seriesPointD });
+                    series[0].Points.AddRange(new SeriesPoint[] { seriesPointD });
                     //夜班
                     SeriesPoint seriesPointN = new SeriesPoint(name, new object[] { ((object)(0)) });
                     seriesPointN.ColorSerializable = "Black";
-                    series[1].Points.AddRange(new DevExpress.XtraCharts.SeriesPoint[] { seriesPointN });
+                    series[1].Points.AddRange(new SeriesPoint[] { seriesPointN });
                 }
                 else
                 {
                     //白班
                     SeriesPoint seriesPointD = new SeriesPoint(name, new object[] { ((object)(0)) });
                     seriesPointD.ColorSerializable = "#0080FF";
-                    series[0].Points.AddRange(new DevExpress.XtraCharts.SeriesPoint[] { seriesPointD });
+                    series[0].Points.AddRange(new SeriesPoint[] { seriesPointD });
                     //夜班
                     SeriesPoint seriesPointN = new SeriesPoint(name, new object[] { ((object)(num)) });
                     seriesPointN.ColorSerializable = "Black";
-                    series[1].Points.AddRange(new DevExpress.XtraCharts.SeriesPoint[] { seriesPointN });
+                    series[1].Points.AddRange(new SeriesPoint[] { seriesPointN });
                 }
             }
 
@@ -842,7 +866,7 @@ namespace Cowain_Form.FormView
                             //白班数据
                             SeriesPoint seriesPoint = new SeriesPoint(name, new object[] { ((object)(num)) });
                             seriesPoint.ColorSerializable = "#0080FF";
-                            series[i].Points.AddRange(new DevExpress.XtraCharts.SeriesPoint[] { seriesPoint });
+                            series[i].Points.AddRange(new SeriesPoint[] { seriesPoint });
                         }
                     }
                 }
@@ -903,7 +927,7 @@ namespace Cowain_Form.FormView
                             //夜班数据
                             SeriesPoint seriesPoint = new SeriesPoint(name, new object[] { ((object)(num)) });
                             seriesPoint.ColorSerializable = "Gray";
-                            series[i].Points.AddRange(new DevExpress.XtraCharts.SeriesPoint[] { seriesPoint });
+                            series[i].Points.AddRange(new SeriesPoint[] { seriesPoint });
                         }
                     }
                 }
@@ -1068,7 +1092,7 @@ namespace Cowain_Form.FormView
 
                         SeriesPoint seriesPoint = new SeriesPoint(name, new object[] { ((object)(val)) });
                         seriesPoint.ColorSerializable = "#0080FF";
-                        series[i].Points.AddRange(new DevExpress.XtraCharts.SeriesPoint[] { seriesPoint });
+                        series[i].Points.AddRange(new SeriesPoint[] { seriesPoint });
                     }
                 }
                 else if (i == 1)
@@ -1080,7 +1104,7 @@ namespace Cowain_Form.FormView
 
                         SeriesPoint seriesPoint = new SeriesPoint(name, new object[] { ((object)(val)) });
                         seriesPoint.ColorSerializable = "Gray";
-                        series[i].Points.AddRange(new DevExpress.XtraCharts.SeriesPoint[] { seriesPoint });
+                        series[i].Points.AddRange(new SeriesPoint[] { seriesPoint });
                     }
                 }
             }
@@ -1393,22 +1417,22 @@ namespace Cowain_Form.FormView
                     //白班
                     SeriesPoint seriesPointD = new SeriesPoint(name, new object[] { ((object)(num)) });
                     seriesPointD.ColorSerializable = "#0080FF";
-                    series[0].Points.AddRange(new DevExpress.XtraCharts.SeriesPoint[] { seriesPointD });
+                    series[0].Points.AddRange(new SeriesPoint[] { seriesPointD });
                     //夜班
                     SeriesPoint seriesPointN = new SeriesPoint(name, new object[] { ((object)(0)) });
                     seriesPointN.ColorSerializable = "Black";
-                    series[1].Points.AddRange(new DevExpress.XtraCharts.SeriesPoint[] { seriesPointN });
+                    series[1].Points.AddRange(new SeriesPoint[] { seriesPointN });
                 }
                 else
                 {
                     //白班
                     SeriesPoint seriesPointD = new SeriesPoint(name, new object[] { ((object)(0)) });
                     seriesPointD.ColorSerializable = "#0080FF";
-                    series[0].Points.AddRange(new DevExpress.XtraCharts.SeriesPoint[] { seriesPointD });
+                    series[0].Points.AddRange(new SeriesPoint[] { seriesPointD });
                     //夜班
                     SeriesPoint seriesPointN = new SeriesPoint(name, new object[] { ((object)(num)) });
                     seriesPointN.ColorSerializable = "Black";
-                    series[1].Points.AddRange(new DevExpress.XtraCharts.SeriesPoint[] { seriesPointN });
+                    series[1].Points.AddRange(new SeriesPoint[] { seriesPointN });
                 }
             }
 
@@ -1555,14 +1579,14 @@ namespace Cowain_Form.FormView
                         //白班
                         SeriesPoint seriesPointD = new SeriesPoint(name, new object[] { ((object)(num)) });
                         seriesPointD.ColorSerializable = "#0080FF";
-                        series[0].Points.AddRange(new DevExpress.XtraCharts.SeriesPoint[] { seriesPointD });
+                        series[0].Points.AddRange(new SeriesPoint[] { seriesPointD });
                     }
                     else
                     {
                         //夜班
                         SeriesPoint seriesPointN = new SeriesPoint(name, new object[] { ((object)(num)) });
                         seriesPointN.ColorSerializable = "Black";
-                        series[1].Points.AddRange(new DevExpress.XtraCharts.SeriesPoint[] { seriesPointN });
+                        series[1].Points.AddRange(new SeriesPoint[] { seriesPointN });
                     }
                 }
             }
@@ -1698,7 +1722,7 @@ namespace Cowain_Form.FormView
 
                     SeriesPoint seriesPointD = new SeriesPoint(name, new object[] { ((object)(num)) });
                     seriesPointD.ColorSerializable = "#0080FF";
-                    series[0].Points.AddRange(new DevExpress.XtraCharts.SeriesPoint[] { seriesPointD });
+                    series[0].Points.AddRange(new SeriesPoint[] { seriesPointD });
                 }
             }
             catch
@@ -1883,22 +1907,22 @@ namespace Cowain_Form.FormView
                     //白班
                     SeriesPoint seriesPointD = new SeriesPoint(name, new object[] { ((object)(num)) });
                     seriesPointD.ColorSerializable = "#0080FF";
-                    series[0].Points.AddRange(new DevExpress.XtraCharts.SeriesPoint[] { seriesPointD });
+                    series[0].Points.AddRange(new SeriesPoint[] { seriesPointD });
                     //夜班
                     //SeriesPoint seriesPointN = new SeriesPoint(name, new object[] { ((object)(0)) });
                     //seriesPointN.ColorSerializable = "Black";
-                    //series[1].Points.AddRange(new DevExpress.XtraCharts.SeriesPoint[] { seriesPointN });
+                    //series[1].Points.AddRange(new SeriesPoint[] { seriesPointN });
                 }
                 else
                 {
                     //白班
                     //SeriesPoint seriesPointD = new SeriesPoint(name, new object[] { ((object)(0)) });
                     //seriesPointD.ColorSerializable = "#0080FF";
-                    //series[0].Points.AddRange(new DevExpress.XtraCharts.SeriesPoint[] { seriesPointD });
+                    //series[0].Points.AddRange(new SeriesPoint[] { seriesPointD });
                     //夜班
                     SeriesPoint seriesPointN = new SeriesPoint(name, new object[] { ((object)(num)) });
                     seriesPointN.ColorSerializable = "Black";
-                    series[1].Points.AddRange(new DevExpress.XtraCharts.SeriesPoint[] { seriesPointN });
+                    series[1].Points.AddRange(new SeriesPoint[] { seriesPointN });
                 }
             }
 
@@ -2032,12 +2056,15 @@ namespace Cowain_Form.FormView
         /// </summary>
         private void ClearAllRows()
         {
-            bool _mutilSelected = gridView.OptionsSelection.MultiSelect;//获取当前是否可以多选
+            bool _mutilSelected = gridControl_productRecord.MultiSelect;//获取当前是否可以多选
             if (!_mutilSelected)
-                gridView.OptionsSelection.MultiSelect = true;
-            gridView.SelectAll();
-            gridView.DeleteSelectedRows();
-            gridView.OptionsSelection.MultiSelect = _mutilSelected;//还原之前是否可以多选状态
+                gridControl_productRecord.MultiSelect = true;
+            gridControl_productRecord.SelectAll();
+            for (int i = gridControl_productRecord.SelectedRows.Count - 1; i >= 0; i--)
+            {
+                gridControl_productRecord.Rows.Remove(gridControl_productRecord.SelectedRows[i]);
+            }
+            gridControl_productRecord.MultiSelect = _mutilSelected;//还原之前是否可以多选状态
         }
 
         /// <summary>

@@ -7,20 +7,36 @@ using System.Text;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using DevExpress.XtraEditors;
 using Cowain_AutoMotion;
-using DevExpress.XtraCharts;
+using Cowain_Charts;
 using System.IO;
 using Chart;
 using Cowain;
+using Charting = System.Windows.Forms.DataVisualization.Charting;
 
 namespace Cowain_Form.FormView
 {
-    public partial class AlarmForm : DevExpress.XtraEditors.XtraForm
+    public partial class AlarmForm : Form
     {
         public AlarmForm()
         {
             InitializeComponent();
+            InitCharts();
+        }
+
+        private void InitCharts()
+        {
+            Charting.Series alarmSeries = chartAlarm.AddSeries("Alarm", Charting.SeriesChartType.Pie);
+            alarmSeries.IsValueShownAsLabel = true;
+            CowainChart.SeedPoints(alarmSeries, 10);
+            chartAlarm.ChartAreas[0].Area3DStyle.Enable3D = false;
+            chartAlarm.Titles.Add(new Charting.Title("Alarm Top10"));
+
+            Charting.Series downSeries = chartDown.AddSeries("Down", Charting.SeriesChartType.Column);
+            downSeries.IsValueShownAsLabel = true;
+            chartDown.ChartAreas[0].AxisX.LabelStyle.Angle = -45;
+            chartDown.Legends[0].Enabled = false;
+            chartDown.Titles.Add(new Charting.Title("Down Time"));
         }
 
         #region 自定义变量
@@ -94,7 +110,7 @@ namespace Cowain_Form.FormView
                         break;
                     SeriesPoint seriesPoint = new SeriesPoint(key, new object[] { ((object)(dic[key])) });
                     seriesPoint.Color = SetPieDiagramBackColor(index);
-                    series[0].Points.AddRange(new DevExpress.XtraCharts.SeriesPoint[] { seriesPoint });
+                    series[0].Points.AddRange(new SeriesPoint[] { seriesPoint });
                     index++;
                 }
             }
@@ -423,8 +439,8 @@ namespace Cowain_Form.FormView
         public static List<Control> control = new List<Control>(); //Login中所有控件
         private void AlarmForm_Load(object sender, EventArgs e)
         {
-            dateEditS.EditValue = DateTime.Now.Date.AddDays(-1);
-            dateEditE.EditValue = DateTime.Now.Date;
+            dateEditS.Value = DateTime.Now.Date.AddDays(-1);
+            dateEditE.Value = DateTime.Now.Date;
             InitTable();
             getControl(this.Controls);
             for (int i = 0; i < control.Count; i++)
@@ -456,20 +472,8 @@ namespace Cowain_Form.FormView
             {
                 m_HandleWait.ShowWait();
                 
-                if (dateEditS.EditValue == null ||
-                dateEditS.EditValue.ToString() == "")
-                {
-                    MsgBoxHelper.DxMsgShowErr("请选择开始时间！");
-                    return;
-                }
-                if (dateEditE.EditValue == null ||
-                    dateEditE.EditValue.ToString() == "")
-                {
-                    MsgBoxHelper.DxMsgShowErr("请选择结束时间！");
-                    return;
-                }
-                DateTime stime = ConvertHelper.GetDef_DateTime(dateEditS.EditValue).Date;
-                DateTime etime = ConvertHelper.GetDef_DateTime(dateEditE.EditValue).Date;
+                DateTime stime = ConvertHelper.GetDef_DateTime(dateEditS.Value).Date;
+                DateTime etime = ConvertHelper.GetDef_DateTime(dateEditE.Value).Date;
 
                 if (Chart.Common.ErrorBase == null)
                     Chart.Common.GetErrorBase();

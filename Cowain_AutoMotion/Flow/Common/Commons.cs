@@ -1,6 +1,6 @@
-﻿using Cowain_Form.FormView;
+﻿using Cowain_Charts;
+using Cowain_Form.FormView;
 using Cowain_Machine.Flow;
-using DevExpress.XtraCharts; // TODO: remove together with the HomeForm chart migration
 using MotionBase;
 using System;
 using System.Collections.Generic;
@@ -233,7 +233,7 @@ namespace Cowain_AutoMotion
         /// <param name="dic">数据</param>
         /// <param name="chart">显示容器</param>
         /// <param name="max">最大显示数量</param>
-        public static void ShowDataByDic(Dictionary<string, decimal> dic, ChartControl chart,int max)
+        public static void ShowDataByDic(Dictionary<string, decimal> dic, CowainChart chart,int max)
         {
             try
             {
@@ -250,24 +250,16 @@ namespace Cowain_AutoMotion
                         if (index >= max)
                             break;
                         SeriesPoint seriesPoint = new SeriesPoint(key, new object[] { ((object)(dic[key])) });
-                        series[0].Points.AddRange(new DevExpress.XtraCharts.SeriesPoint[] { seriesPoint });
+                        series[0].Points.AddRange(new SeriesPoint[] { seriesPoint });
                         index++;
                     }
-
-                    //补满max数量
-                    //int empitynum = max - dic.Keys.Count;
-                    //for (int i = 0; i < empitynum; i++)
-                    //{
-                    //    SeriesPoint seriesPoint = new SeriesPoint("", new object[] { ((object)(0)) });
-                    //    series[0].Points.AddRange(new DevExpress.XtraCharts.SeriesPoint[] { seriesPoint });
-                    //}
                 }
             }
             catch (Exception err)
             {
                 MsgBoxHelper.DxMsgShowErr(err.Message);
             }
-                       
+
         }
     }
 }

@@ -140,7 +140,7 @@ namespace Cowain_AutoMotion
     {
         /// <summary>
         /// 显示操作等待。
-        /// 原 DevExpress 等待窗从未初始化，实际不显示；此处保留接口以维持现有行为。
+        /// 原等待窗从未初始化，实际不显示；此处保留接口以维持现有行为。
         /// </summary>
         public void ShowWait()
         {

@@ -7,12 +7,12 @@ using System.Text;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using DevExpress.XtraEditors;
 using System.IO;
 using System.Diagnostics;
 using Cowain;
+using Cowain_Charts;
 using static Chart.ChartTime;
-using DevExpress.XtraCharts;
+using Charting = System.Windows.Forms.DataVisualization.Charting;
 using System.Threading;
 using Cowain_Machine.Flow;
 using System.Net.NetworkInformation;
@@ -24,19 +24,46 @@ using Cowain_Machine;
 using Cowain_AutoMotion.Flow.Hive;
 using Post;
 using Cowain_AutoDispenser.MESAndHIVE;
-using DevExpress.Export.Xl;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 using MySqlX.XDevAPI.Common;
 using static Cowain_AutoDispenser.MESAndHIVE.MESAndHIVEType;
 
 namespace Cowain_Form.FormView
 {
-    public partial class HomeForm : DevExpress.XtraEditors.XtraForm
+    public partial class HomeForm : Form
     {
         public HomeForm(ref clsMachine pM)
         {
             InitializeComponent();
+            InitCharts();
             pMachine = pM;
+        }
+
+        private void InitCharts()
+        {
+            Charting.Series errorSeries = chartError.AddSeries("Series 1", Charting.SeriesChartType.Column);
+            errorSeries.IsValueShownAsLabel = true;
+            chartError.ChartAreas[0].AxisX.LabelStyle.Angle = -45;
+            chartError.Legends[0].Enabled = false;
+            chartError.Titles.Add(new Charting.Title("Machine Error Statistics(TOP10)"));
+
+            string[] stateNames = new string[] { "Running", "IDLE", "Engineering", "Planned", "Down" };
+            Color[] stateColors = new Color[] {
+                Color.FromArgb(211, 235, 115),
+                Color.FromArgb(235, 255, 254),
+                Color.FromArgb(204, 171, 216),
+                Color.FromArgb(255, 215, 212),
+                Color.FromArgb(235, 115, 115)
+            };
+            for (int i = 0; i < stateNames.Length; i++)
+            {
+                Charting.Series series = chartState.AddSeries(stateNames[i], Charting.SeriesChartType.StackedColumn);
+                series.Color = stateColors[i];
+                series.IsValueShownAsLabel = true;
+                CowainChart.SeedPoints(series, 7);
+            }
+            chartState.ChartAreas[0].AxisX.LabelStyle.Format = "MM-dd";
+            chartState.Titles.Add(new Charting.Title("Machine State Changes(7D)"));
         }
         #region 自定义变量
         public frm_Main pfrmMain;
@@ -255,7 +282,7 @@ namespace Cowain_Form.FormView
                     if (index > 9)
                         break;
                     SeriesPoint seriesPoint = new SeriesPoint(key, new object[] { ((object)(dic[key])) });
-                    series[0].Points.AddRange(new DevExpress.XtraCharts.SeriesPoint[] { seriesPoint });
+                    series[0].Points.AddRange(new SeriesPoint[] { seriesPoint });
                     index++;
                 }
             }
@@ -431,12 +458,12 @@ namespace Cowain_Form.FormView
             #region Error TOP10
             if (refresh)
             {
-                dateEditS.EditValue = string.Format("{0:yyyy/MM/dd 8:00}", selStime);
-                dateEditE.EditValue = string.Format("{0:yyyy/MM/dd 8:00}", selStime.AddDays(1));
+                dateEditS.Value = ConvertHelper.GetDef_DateTime(string.Format("{0:yyyy/MM/dd 8:00}", selStime));
+                dateEditE.Value = ConvertHelper.GetDef_DateTime(string.Format("{0:yyyy/MM/dd 8:00}", selStime.AddDays(1)));
             }
 
-            DateTime stime = ConvertHelper.GetDef_DateTime(dateEditS.EditValue);
-            DateTime etime = ConvertHelper.GetDef_DateTime(dateEditE.EditValue);
+            DateTime stime = ConvertHelper.GetDef_DateTime(dateEditS.Value);
+            DateTime etime = ConvertHelper.GetDef_DateTime(dateEditE.Value);
             //计算间隔时间
             DateTime curStime = stime.Hour < 8 ? stime.AddDays(-1).Date : stime.Date;
             DateTime curEtime = etime.Hour <= 8 ? etime.AddDays(-1).Date : etime.Date;
@@ -573,10 +600,10 @@ namespace Cowain_Form.FormView
                 }
             }
 
-            dateEditS.Properties.MinValue = ConvertHelper.GetDef_DateTime(DateTime.Now.AddDays(-6).ToString("yyyy/MM/dd 08:00"));
-            dateEditS.Properties.MaxValue = DateTime.Now.Hour < 8 ? ConvertHelper.GetDef_DateTime(DateTime.Now.ToString("yyyy/MM/dd 08:00")) : ConvertHelper.GetDef_DateTime(DateTime.Now.AddDays(1).ToString("yyyy/MM/dd 08:00"));
-            dateEditE.Properties.MinValue = ConvertHelper.GetDef_DateTime(DateTime.Now.AddDays(-6).ToString("yyyy/MM/dd 08:00"));
-            dateEditE.Properties.MaxValue = DateTime.Now.Hour < 8 ? ConvertHelper.GetDef_DateTime(DateTime.Now.ToString("yyyy/MM/dd 08:00")) : ConvertHelper.GetDef_DateTime(DateTime.Now.AddDays(1).ToString("yyyy/MM/dd 08:00"));
+            dateEditS.MinDate = ConvertHelper.GetDef_DateTime(DateTime.Now.AddDays(-6).ToString("yyyy/MM/dd 08:00"));
+            dateEditS.MaxDate = DateTime.Now.Hour < 8 ? ConvertHelper.GetDef_DateTime(DateTime.Now.ToString("yyyy/MM/dd 08:00")) : ConvertHelper.GetDef_DateTime(DateTime.Now.AddDays(1).ToString("yyyy/MM/dd 08:00"));
+            dateEditE.MinDate = ConvertHelper.GetDef_DateTime(DateTime.Now.AddDays(-6).ToString("yyyy/MM/dd 08:00"));
+            dateEditE.MaxDate = DateTime.Now.Hour < 8 ? ConvertHelper.GetDef_DateTime(DateTime.Now.ToString("yyyy/MM/dd 08:00")) : ConvertHelper.GetDef_DateTime(DateTime.Now.AddDays(1).ToString("yyyy/MM/dd 08:00"));
 
             #region Input Summary
 
@@ -617,11 +644,9 @@ namespace Cowain_Form.FormView
             labStationID.Text = MachineDataDefine.settingData.Site;
               labVersion.Text = MESDataDefine.MESLXData.SW_Version;
             labMSHash.Text = HIVEDataDefine.HIVE_sha1_Data.Main_SW_SHA1_Name;
-            labMSHash.ToolTip = HIVEDataDefine.HIVE_sha1_Data.Main_SW_SHA1_Name;
            // DateTime changeTime = frm_Main.formData.ChartTime1.StatusTime;
             //labSTime.Text = changeTime.ToString("yyyy-MM-dd HH:mm:ss");
             labPath.Text = HIVEDataDefine.HIVE_sha1_Data.Main_SW_Path;
-            labPath.ToolTip = HIVEDataDefine.HIVE_sha1_Data.Main_SW_Path;
             labSN.Text = Cowain_AutoMotion.Alignment.product.SN;
             if (Cowain_AutoMotion.Alignment.b_Result)
             {
@@ -636,12 +661,12 @@ namespace Cowain_Form.FormView
             #region StationCard
             if (MachineDataDefine.machineState.b_UseRemoteQualification)
             {
-                panelState.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+                panelState.BorderStyle = BorderStyle.None;
                 panelState.BackColor = Color.FromArgb(255, 143, 0);
             }
             else
             {
-                panelState.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.Default;
+                panelState.BorderStyle = BorderStyle.FixedSingle;
             }
 
             #endregion
@@ -1044,7 +1069,7 @@ namespace Cowain_Form.FormView
 
         private void lab0_Click(object sender, EventArgs e)
         {
-            string strTemp = (((LabelControl)sender).Name.Substring(3)).ToString();
+            string strTemp = (((Label)sender).Name.Substring(3)).ToString();
             switch (strTemp)
             {
                 case "0":
@@ -1113,7 +1138,7 @@ namespace Cowain_Form.FormView
         {
             if (!m_OnRefresh)
             {
-                SearchErrorTop(ConvertHelper.GetDef_DateTime(dateEditS.EditValue), false);
+                SearchErrorTop(ConvertHelper.GetDef_DateTime(dateEditS.Value), false);
             }
         }
         private void btnMachineLog_Click(object sender, EventArgs e)
