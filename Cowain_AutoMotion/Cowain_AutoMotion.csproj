@@ -83,7 +83,7 @@
     <Reference Include="clsL_OpenOffice, Version=1.0.0.0, Culture=neutral, processorArchitecture=AMD64">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>bin\x64\Debug\clsL_OpenOffice.dll</HintPath>
-    </Reference>
+    </Reference>
     <Reference Include="DotNetty.Buffers, Version=0.6.0.0, Culture=neutral, PublicKeyToken=bc13ca065fa06c29, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>bin\x64\Debug\DotNetty.Buffers.dll</HintPath>
@@ -211,7 +211,9 @@
     <Compile Include="Flow\3MESAndPDCA\POSTClass.cs" />
     <Compile Include="Flow\Common\Commons.cs" />
     <Compile Include="Flow\Common\CowainCharts.cs" />
-    <Compile Include="Flow\Common\CowainControls.cs" />
+    <Compile Include="Flow\Common\CowainControls.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Flow\Common\ConvertHelper.cs" />
     <Compile Include="Flow\Common\JsonHelper.cs" />
     <Compile Include="Flow\Common\MessageBoxHelper.cs" />
@@ -453,12 +455,6 @@
     <Compile Include="FormView\最新一级界面\ControlForm.Designer.cs">
       <DependentUpon>ControlForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormView\最新一级界面\DataReviewForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormView\最新一级界面\DataReviewForm.Designer.cs">
-      <DependentUpon>DataReviewForm.cs</DependentUpon>
-    </Compile>
     <Compile Include="FormView\最新一级界面\HomeForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -591,9 +587,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FormView\最新一级界面\ControlForm.resx">
       <DependentUpon>ControlForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormView\最新一级界面\DataReviewForm.resx">
-      <DependentUpon>DataReviewForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormView\最新一级界面\HomeForm.resx">
       <DependentUpon>HomeForm.cs</DependentUpon>

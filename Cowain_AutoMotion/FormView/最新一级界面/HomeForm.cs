@@ -1122,8 +1122,6 @@ namespace Cowain_Form.FormView
                 //权限不够直接退出
                 return;
             }
-            //跳转到DATA TAB
-            PostMessage(pfrmMain.Handle, frm_Main.WM_ChangeToData, 0, 0);
         }
 
         private void hScrollBar_ValueChanged(object sender, EventArgs e)

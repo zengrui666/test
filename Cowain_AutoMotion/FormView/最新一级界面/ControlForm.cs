@@ -37,7 +37,6 @@ namespace Cowain_Form.FormView
             enManulForm,
             enConveyorForm,
             enErrorForm,
-            enDataForm,
             enMax,
         };
 
