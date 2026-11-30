@@ -342,7 +342,6 @@ namespace Cowain_Form.FormView
 
             m_tmDelay = new System.Timers.Timer(1000);
             m_tmDelay.Elapsed += new System.Timers.ElapsedEventHandler(OnTimedEvent_DelayTimeOut);
-            MachineDataDefine.pMachine.workProcess_AlignmentMode.SNShowEvent += ShowSN;
 
             //if ((/*MachineDataDefine.machineState.UpLoadError == 1 ||*/ frm_Main.formData.ChartTime1.RunStatus == ChartTime.MachineStatus.idle || oldstatus == ChartTime.MachineStatus.idle))
             //{
@@ -897,8 +896,6 @@ namespace Cowain_Form.FormView
             #endregion
             //---------------------
             HomeForm hfm = new HomeForm(ref MachineDataDefine.pMachine);
-            hfm.pfrmMain = this;
-            hfm.SensorEvent += ShowSensor;
             pFormView[(int)enformList.enHomeForm] = hfm;
 
             pFormView[(int)enformList.enSettingForm] = new SettingForm(MachineDataDefine.pMachine);
@@ -1035,25 +1032,6 @@ namespace Cowain_Form.FormView
         }
 
 
-
-        /// <summary>
-        /// 显示Sensor窗体
-        /// </summary>
-        private void ShowSensor()
-        {
-            int iMax = Convert.ToInt16(enformList.enMax);
-            for (int i = 0; i < iMax; i++)
-            {
-                FormList[(enformList)i].Hide();
-                FormButtonList[(enformList)i].Checked = false;
-            }
-            if (ShowList.Count > 0)
-            {
-                ShowList[0].Close();
-            }
-
-            ShowList.Clear();
-        }
 
         public void DelayMS(int milliSecond)
         {
@@ -1553,14 +1531,6 @@ namespace Cowain_Form.FormView
         /// </summary>
         /// <param name="sn"></param>
         /// <param name="ok"></param>
-        private void ShowSN(string sn, bool ok)
-        {
-            this.BeginInvoke(new Action(() =>
-            {
-                HomeForm fm = (HomeForm)FormList[enformList.enHomeForm];
-                fm.ShowSN(sn, ok);
-            }));
-        }
         #endregion
 
         private void btnSetting_Click(object sender, EventArgs e)
