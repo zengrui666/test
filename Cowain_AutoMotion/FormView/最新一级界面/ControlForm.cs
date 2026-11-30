@@ -7,7 +7,6 @@ using System.Text;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using DevExpress.XtraEditors;
 using Cowain_Machine.Flow;
 using MotionBase;
 using Cowain_AutoMotion.Flow;
@@ -17,7 +16,7 @@ using Cowain_Machine;
 
 namespace Cowain_Form.FormView
 {
-    public partial class ControlForm : DevExpress.XtraEditors.XtraForm
+    public partial class ControlForm : Form
     {
         public ControlForm(ref clsMachine pM)
         {
@@ -57,7 +56,7 @@ namespace Cowain_Form.FormView
         {
             //LoadForm();
             InitailDataTable();
-            this.gridView.OptionsBehavior.Editable = false;
+            this.gridControl.ReadOnly = true;
             
         }
 
@@ -212,19 +211,17 @@ namespace Cowain_Form.FormView
         {
             if (pMachine.m_LoginUser != Sys_Define.enPasswordType.Maker)
                 return;
-            if (this.gridView.OptionsBehavior.Editable == false)
+            if (this.gridControl.ReadOnly)
             {
-                this.gridView.OptionsBehavior.Editable = true;
+                this.gridControl.ReadOnly = false;
 
                 //设置某列不可以编辑
-                int index = 0;
-                foreach (var item in gridView.Columns)
+                foreach (DataGridViewColumn column in this.gridControl.Columns)
                 {
-                    if (gridView.Columns[index].FieldName == "Key Name")
+                    if (column.DataPropertyName == "Key Name")
                     {
-                        gridView.Columns[index].OptionsColumn.AllowEdit = false;
+                        column.ReadOnly = true;
                     }
-                    index++;
                 }
             }
             //else
@@ -250,9 +247,9 @@ namespace Cowain_Form.FormView
             //    list.Add(spec);
             //}
 
-            if (this.gridView.OptionsBehavior.Editable == true)
+            if (!this.gridControl.ReadOnly)
             {
-                int rowCount = this.gridView.RowCount;
+                int rowCount = this.m_ParamTable.Rows.Count;
                 DataRow dataRow;
                 string firstCellName = "";
                 string lslValue = "";
@@ -262,7 +259,7 @@ namespace Cowain_Form.FormView
                 //判断keyName是否存在以及
                 for (int i = 0; i < rowCount; i++)
                 {
-                    dataRow = gridView.GetDataRow(i);
+                    dataRow = this.m_ParamTable.Rows[i];
                     firstCellName = dataRow["Key Name"].ToString();
                     if (firstCellName != null && firstCellName != string.Empty)
                     {
@@ -389,7 +386,7 @@ namespace Cowain_Form.FormView
                 //  MESDataDefine.MESParamDatas.WriteParams(MESDataDefine.MESParamDatas);
 
                 //将gridView编辑属性置为false
-                this.gridView.OptionsBehavior.Editable = false;
+                this.gridControl.ReadOnly = true;
             }
             MachineDataDefine.MachineCfgS.WriteParams(MachineDataDefine.MachineCfgS);
             RefreshData();
@@ -402,7 +399,7 @@ namespace Cowain_Form.FormView
         /// <param name="e"></param>
         private void gridView_DoubleClick(object sender, EventArgs e)
         {
-            if (this.gridView.OptionsBehavior.Editable == false)
+            if (this.gridControl.ReadOnly)
             {
                 MsgBoxHelper.DxMsgShowErr("如需编辑，请点击一下 Edit 按钮！");
             }
