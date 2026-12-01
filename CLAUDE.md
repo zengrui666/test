@@ -18,7 +18,7 @@ Visual Studio 2022 Community is installed; `msbuild` is not on PATH. From a Deve
 
 - Build **Debug|x64** (or Release|x64). The code is x64-only: `MotionBase.ImcApi` P/Invokes `IMC_API_x64.dll`. Some projects map the `x64` solution platform to Any CPU internally, which is fine; do not produce 32-bit builds.
 - Output: `Cowain_AutoMotion\bin\x64\Debug\Cowain_AutoMotion.exe`. Most third-party DLLs (HslCommunication, SqlSugar, NPOI, DotNetty, IMC API, etc.) are checked into this `bin` folder. Charts use the built-in `System.Windows.Forms.DataVisualization` assembly.
-- Three NuGet `HintPath`s in `Cowain_AutoMotion.csproj` point to a `..\packages` folder that is **not present** in the repo. The same DLLs exist in `bin\x64\Debug`; a clean build may require restoring those packages or fixing the reference paths.
+- Third-party references resolve from `bin\x64\Debug`; the three former `..\packages` HintPaths (`Microsoft.Bcl.HashCode`, `System.IO.FileSystem.Primitives`, `System.Runtime.CompilerServices.Unsafe`) now also point there. `lixun_upload_HIVE` resolves Newtonsoft.Json/RestSharp from its own `bin\Debug`. A clean checkout still needs those `bin` folders (or a NuGet restore) to compile.
 - Run the EXE **in place** from `Cowain_AutoMotion\bin\x64\Debug`. Startup derives the repo root by literally replacing `\Cowain_AutoMotion\bin\x64\Debug` in `Directory.GetCurrentDirectory()`; moving/renaming the output folder breaks all data/config paths.
 - For a clean verification use `/t:Rebuild`. A full rebuild currently succeeds with **0 errors** (legacy code emits ~450 warnings; they are pre-existing).
 
@@ -88,7 +88,7 @@ This is the core pattern to understand before touching machine logic:
 
 - `2297\2297\MotionBase\MotionBase\` — `MotionBase` class library: base flow engine, EtherCAT/IO/motor/valve drivers (`Drv*.cs`), `ImcApi.cs`, Access DB helpers. Included in the root solution.
 - `Cowain_AutoMotion\Chart\Chart\` — `Chart` project (`OutputType=WinExe`, Any CPU, but consumed as a referenced assembly): CT charts, status tracking, `LogExcel`. Included in the root solution.
-- `Cowain_AutoMotion\lixun_upload_HIVE\` — helper library for HIVE file upload (RestSharp/HTTP). Referenced from `bin`, not in the root solution.
+- `Cowain_AutoMotion\lixun_upload_HIVE\` — helper library for HIVE file upload (RestSharp/HTTP). Now included in the root solution, retargeted to .NET Framework 4.8 with an explicit RestSharp reference. Its own `bin\Debug` supplies Newtonsoft.Json/RestSharp; the main app still references `bin\x64\Debug\lixun_upload_HIVE.dll`, so copy the rebuilt DLL there after changing the library.
 - `2297\2297\clsL_OpenOffice\` — prebuilt Excel/OpenOffice helper DLL; separate solution, not in the root solution.
 
 ## Repo conventions and gotchas
