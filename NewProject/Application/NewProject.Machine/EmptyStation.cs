@@ -1,4 +1,3 @@
-using System;
 using Cowain.Framework;
 using MotionBase;
 
@@ -45,8 +44,11 @@ namespace NewProject.Machine
         /// <summary>仿真硬件；真实项目改为 IHardwareService 或更细的接口。</summary>
         private readonly SimulationHardwareService _sim;
 
-        /// <summary>本次动作开始时间，用于计算 500ms 延时。</summary>
-        private DateTime _actionStartedAt;
+        /// <summary>
+        /// 非阻塞等待，替代旧项目的 timerDelay。
+        /// 这里用它表达“动作保持 500ms”。
+        /// </summary>
+        private readonly FlowWait _wait = new FlowWait();
 
         /// <summary>
         /// 创建工位。
@@ -80,13 +82,15 @@ namespace NewProject.Machine
 
                     _ctx.Ui.Log("空工位：开始动作");
                     _sim.SetOutput("动作输出", true);
-                    _actionStartedAt = DateTime.Now;
+
+                    // 开始 500ms 非阻塞等待；后续 tick 通过 IsWaiting 判断。
+                    _wait.Start(500);
                     m_nStep = (int)Step.动作中;
                     break;
 
                 case Step.动作中:
-                    // 模拟 500ms 的动作时间。
-                    if ((DateTime.Now - _actionStartedAt).TotalMilliseconds < 500)
+                    // 500ms 未到：本次 tick 直接结束，不阻塞调度线程。
+                    if (_wait.IsWaiting)
                     {
                         return;
                     }
@@ -110,6 +114,7 @@ namespace NewProject.Machine
         /// </summary>
         public override void HomeCycle(ref double dbTime)
         {
+            _wait.Cancel();
             _sim.SetOutput("动作输出", false);
             m_nStep = (int)Step.等待允许启动;
             m_bHomeCompleted = true;

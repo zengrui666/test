@@ -149,6 +149,47 @@ Release：
 
 ---
 
+## 5.1 非阻塞等待（FlowWait）
+
+旧项目常用 `timerDelay.Enabled` 表示“还在等待”。新骨架提供 `FlowWait`，语义更直观：
+
+```csharp
+private readonly FlowWait _wait = new FlowWait();
+
+private enum Step { Start = 0, 等待1秒, 完成 }
+
+public override void StepCycle(ref double dbTime)
+{
+    switch ((Step)m_nStep)
+    {
+        case Step.Start:
+            _wait.Start(1000);          // 开始等待 1 秒
+            m_nStep = (int)Step.等待1秒;
+            break;
+
+        case Step.等待1秒:
+            if (_wait.IsWaiting)
+            {
+                return;                 // 未到时间，本次 tick 结束
+            }
+            m_nStep = (int)Step.完成;
+            break;
+
+        case Step.完成:
+            m_nStep = (int)Step.Start;
+            break;
+    }
+}
+```
+
+规则：
+- 进入等待步骤时调用 `Start(ms)`；
+- 每个 tick 用 `IsWaiting` 判断；
+- `Stop()` / `HomeCycle()` 时调用 `Cancel()`，避免残留等待；
+- 不要在 `StepCycle` 里 `Thread.Sleep`。
+
+`EmptyStation` 已经用它实现“动作保持 500ms”。
+
 ## 6. 接入真实硬件的下一步
 
 1. **实现 `MotionHardwareService : IHardwareService`**
