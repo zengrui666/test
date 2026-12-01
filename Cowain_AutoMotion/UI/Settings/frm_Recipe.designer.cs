@@ -113,7 +113,6 @@ namespace Cowain_AutoMotion.UI
             this.checkBox1_hummer = new System.Windows.Forms.CheckBox();
             this.checkBox_UseRobot = new System.Windows.Forms.CheckBox();
             this.checkBox_UseHive = new System.Windows.Forms.CheckBox();
-            this.cBox_UsePDCA = new System.Windows.Forms.CheckBox();
             this.cBoxUseCCD = new System.Windows.Forms.CheckBox();
             this.checkBox_CheckDoorSR = new System.Windows.Forms.CheckBox();
             this.checkBox_UseScan = new System.Windows.Forms.CheckBox();
@@ -1002,7 +1001,6 @@ namespace Cowain_AutoMotion.UI
             this.groupBox17.Controls.Add(this.checkBox1_hummer);
             this.groupBox17.Controls.Add(this.checkBox_UseRobot);
             this.groupBox17.Controls.Add(this.checkBox_UseHive);
-            this.groupBox17.Controls.Add(this.cBox_UsePDCA);
             this.groupBox17.Controls.Add(this.cBoxUseCCD);
             this.groupBox17.Controls.Add(this.checkBox_CheckDoorSR);
             this.groupBox17.Controls.Add(this.checkBox_UseScan);
@@ -1105,17 +1103,6 @@ namespace Cowain_AutoMotion.UI
             this.checkBox_UseHive.Text = "启用Hive";
             this.checkBox_UseHive.UseVisualStyleBackColor = true;
             // 
-            // cBox_UsePDCA
-            // 
-            this.cBox_UsePDCA.AutoSize = true;
-            this.cBox_UsePDCA.Font = new System.Drawing.Font("宋体", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.cBox_UsePDCA.Location = new System.Drawing.Point(18, 111);
-            this.cBox_UsePDCA.Name = "cBox_UsePDCA";
-            this.cBox_UsePDCA.Size = new System.Drawing.Size(72, 16);
-            this.cBox_UsePDCA.TabIndex = 298;
-            this.cBox_UsePDCA.Text = "启用PDCA";
-            this.cBox_UsePDCA.UseVisualStyleBackColor = true;
-            this.cBox_UsePDCA.Visible = false;
             // 
             // cBoxUseCCD
             // 
@@ -1850,7 +1837,6 @@ namespace Cowain_AutoMotion.UI
         private System.Windows.Forms.GroupBox groupBox9;
         private System.Windows.Forms.GroupBox groupBox17;
         private System.Windows.Forms.GroupBox groupBox16;
-        private System.Windows.Forms.CheckBox cBox_UsePDCA;
         private System.Windows.Forms.Timer timer2;
         private System.Windows.Forms.CheckBox checkBox_UseHive;
         private System.Windows.Forms.Panel panel13;

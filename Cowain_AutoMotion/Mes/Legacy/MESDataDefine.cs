@@ -103,8 +103,6 @@ namespace Cowain_AutoMotion.Mes
             {
 
             }
-            //实例化上传的类
-            POSTClass pOSTClass = POSTClass.CreateInstance();
         }
         public static void ReadParams()
         {
@@ -129,8 +127,6 @@ namespace Cowain_AutoMotion.Mes
         [Category("1 MES相关参数"), DisplayName("MESIP 地址"),  Description("MESIP 地址,用于ping，测试通断")]
         public string StrMesIP { get; set; } = "10.32.16.97";
 
-        [Category("1 MES相关参数"), DisplayName("PDCA IP 地址"), Description("PDCA 地址,用于ping，测试通断")]
-        public string StrPDCAIP { get; set; } = "169.254.1.10";
 
         [Category("1 MES相关参数"), DisplayName("HIVE IP 地址"), Description("HIVE 地址,用于ping，测试通断")]
         public string StrHIVEIP { get; set; } = "10.0.0.2";
@@ -145,8 +141,6 @@ namespace Cowain_AutoMotion.Mes
         [Category("1 MES相关参数"), DisplayName("UC获取SN的URL"), Description("UC获取SN的URL")]
         public string GetCmdResURL { get; set; } = "http://10.32.16.97/api/Assy/GetCmdResult";
 
-        [Category("1 MES相关参数"), DisplayName("上传机台状态的URL"), Description("UC获取SN的URL")]
-        public string UploadMachineStateURL { get; set; } = "http://10.32.16.97/api/machine/collmachinestate";
 
 
         [Category("1 MES相关参数"), DisplayName("上传测试数据的URL"), Description("上传测试数据的URL")]
@@ -242,27 +236,12 @@ namespace Cowain_AutoMotion.Mes
         public string StrCopyRePath { get; set; } = "Y:";
 
 
-        [Category("2 上传图片相关"), DisplayName("StrPDCAImagePath"), Description("StrPDCAImagePath")]
-        public string StrPDCAImagePath { get; set; } = @"smb://169.254.1.11/";
 
 
         [Category("2 上传图片相关"), DisplayName("StrImagetimeDelayS"), Description("StrImagetimeDelayS")]
         public string StrImagetimeDelayS { get; set; } = "";
 
 
-        [Category("3 MacMini相关参数"), DisplayName("MacMini 地址"), Description("MacMini 地址")]
-        public string StrMiniIP { get; set; } = "169.254.1.10";
-
-        [Category("3 MacMini相关参数"), DisplayName("MacMini 端口号"), Description("MacMini 端口号")]
-        public string StrMiniPort { get; set; } = "1111";
-
-
-        [Category("3 MacMini相关参数"), DisplayName("电脑的账号"), Description("电脑的账号")]
-        public string StrUser { get; set; } = "user";
-
-
-        [Category("3 MacMini相关参数"), DisplayName("电脑的密码"), Description("电脑的密码")]
-        public string StrPassWord { get; set; } = "123";
 
         [Category("4 Hive相关参数"), DisplayName("machinedataURL"), Description("machinedataURL")]
         public string machineDataURL { get; set; } = "http://10.0.0.2:5008/v5/capture/machinedata";

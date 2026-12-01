@@ -54,13 +54,6 @@ namespace Cowain_AutoMotion.Mes
 
                 tempList = FileTool.LoadRequestConfig("\\RequestConfig\\HIVE");
             }
-            else if (LoadMESType == "PDCA")
-            {
-                //加载文件夹内的所有接口
-                //tempList = FileTool.LoadRequestConfig("\\DataBaseData\\RequestConfig\\PDCA");
-
-                tempList = FileTool.LoadRequestConfig("\\RequestConfig\\PDCA");
-            }
 
             //将接口转换到请求信息字典中
             foreach (RequestInfo info in tempList)

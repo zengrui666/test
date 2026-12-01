@@ -696,46 +696,6 @@ namespace Cowain_AutoMotion.Mes
         }
 
         /// <summary>
-        /// 写PDCA日志
-        /// </summary>
-        /// <param name="mes"></param>
-        public static void SaveDatePDCA(string result)
-        {
-            try
-            {
-                string fileName;
-                fileName = string.Format("{0}.txt", DateTime.Now.ToString("yyyy_MM_dd"));
-                string outputPath = @"D:\DATA\PDCA Log";
-                if (!Directory.Exists(outputPath))
-                {
-                    Directory.CreateDirectory(outputPath);
-                }
-                string fullFileName = Path.Combine(outputPath, fileName);
-                System.IO.FileStream fs;
-                StreamWriter sw;
-                if (!File.Exists(fullFileName))
-                {
-                    fs = new System.IO.FileStream(fullFileName, System.IO.FileMode.Append, System.IO.FileAccess.Write, FileShare.Read);
-                    sw = new StreamWriter(fs, System.Text.Encoding.Default);
-                    sw.WriteLine(DateTime.Now.ToString("HH:mm:ss:fff") + "__" + result);
-                    sw.Close();
-                    fs.Close();
-                }
-                else
-                {
-                    fs = new System.IO.FileStream(fullFileName, System.IO.FileMode.Append, System.IO.FileAccess.Write, FileShare.Read);
-                    sw = new StreamWriter(fs, System.Text.Encoding.Default);
-                    sw.WriteLine(DateTime.Now.ToString("HH:mm:ss:fff") + "__" + result);
-                    sw.Close();
-                    fs.Close();
-                }
-            }
-            catch
-            {
-            }
-        }
-
-        /// <summary>
         /// GTK解析数据
         /// </summary>
         /// <param name="data">MES返回的数据</param>

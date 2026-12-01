@@ -2159,13 +2159,6 @@ namespace Cowain_AutoMotion.Machine
                                     m_nStep = (int)AlignmentMode_WorkStep.压缩图片;
                                 }
 
-                                #region Cancel
-                                //else if (MachineDataDefine.machineState.b_UsePDCA)
-                                //{
-                                //    m_nStep = (int)AlignmentMode_WorkStep.上传PDCA;
-                                //}
-
-                                #endregion
                             }
                         }
                         break;
@@ -2902,14 +2895,6 @@ namespace Cowain_AutoMotion.Machine
                         }
                         #endregion
 
-                        #region 取消PDCA上传数据，直接重回start
-                        //if (MachineDataDefine.machineState.b_UsePDCA)
-                        //{
-                        //    m_nStep = (int)AlignmentMode_WorkStep.上传PDCA;
-                        //}
-                        //else
-                        //{
-                        #endregion
 
                         #endregion
 
@@ -3038,94 +3023,6 @@ namespace Cowain_AutoMotion.Machine
                                 }
                                 m_nStep = (int)AlignmentMode_WorkStep.Start;
                             }
-                        }
-                        break;
-                    case AlignmentMode_WorkStep.上传PDCA:
-                        if (true)
-                        {
-                            LogAuto.Notify("上传PDCA！", (int)MachineStation.主监控, LogLevel.Info);
-                            Dictionary<string, string> datas11 = new Dictionary<string, string>();
-                            datas11.Add("产品SN", Alignment.product.SN);
-                            datas11.Add("开始时间", Alignment.product.startTime.ToString("yyyy-MM-dd HH:mm:ss"));//TimeManages.getTimeManage(Alignment.SN).alignmentStartTime.timeForStr);
-                            datas11.Add("结束时间", Alignment.product.endTime.ToString("yyyy-MM-dd HH:mm:ss"));//TimeManages.getTimeManage(Alignment.SN).alignmentEndTime.timeForStraddTime);
-                            datas11.Add("软件版本", MESDataDefine.MESLXData.SW_Version);
-                            datas11.Add("载具号", Alignment.product.UC);// Alignment.holderSN);
-                            datas11.Add("OffsetX值", datas1["OffsetX"]);
-                            datas11.Add("OffsetY值", datas1["OffsetY"]);
-                            datas11.Add("OffsetR值", datas1["OffsetR"]);
-                            datas11.Add("P1值", datas1["P1"]);
-                            datas11.Add("P2值", datas1["P2"]);
-                            datas11.Add("P3值", datas1["P3"]);
-                            datas11.Add("P4值", datas1["P4"]);
-                            datas11.Add("P5值", datas1["P5"]);
-                            datas11.Add("P6值", datas1["P6"]);
-                            datas11.Add("P7值", datas1["P7"]);
-                            datas11.Add("P8值", datas1["P8"]);
-                            datas11.Add("Shift1值", datas1["ShiftP1P5"]);
-                            datas11.Add("Shift2值", datas1["ShiftP2P6"]);
-                            datas11.Add("Shift3值", datas1["ShiftP3P7"]);
-                            datas11.Add("Shift4值", datas1["ShiftP4P8"]);
-                            datas11.Add("最优解值", datas1["最优解"]);
-                            datas11.Add("OffsetX_1值", datas["OffsetX"]);
-                            datas11.Add("OffsetY_1值", datas["OffsetY"]);
-                            datas11.Add("OffsetR_1值", datas["OffsetR"]);
-                            datas11.Add("P1_1值", datas["P1"]);
-                            datas11.Add("P2_1值", datas["P2"]);
-                            datas11.Add("P3_1值", datas["P3"]);
-                            datas11.Add("P4_1值", datas["P4"]);
-                            datas11.Add("P5_1值", datas["P5"]);
-                            datas11.Add("P6_1值", datas["P6"]);
-                            datas11.Add("P7_1值", datas["P7"]);
-                            datas11.Add("P8_1值", datas["P8"]);
-                            datas11.Add("Shift1_1值", datas["ShiftP1P5"]);
-                            datas11.Add("Shift2_1值", datas["ShiftP2P6"]);
-                            datas11.Add("Shift3_1值", datas["ShiftP3P7"]);
-                            datas11.Add("Shift4_1值", datas["ShiftP4P8"]);
-                            datas11.Add("最优解3", datas["最优解"]);
-                            datas11.Add("调整次数", index.ToString());
-                           // string ctpdca = (Convert.ToDateTime(TimeManages.getTimeManage(Alignment.SN).alignmentEndTime.timeForStradd) - Convert.ToDateTime(TimeManages.getTimeManage(Alignment.SN).alignmentStartTime.timeForStr)).TotalSeconds.ToString();
-                            datas11.Add("设备CT", Alignment.product.ct.ToString("0.000"));// ctpdca);
-                            datas11.Add("压缩图片路径", MESDataDefine.MESLXData.StrPDCAImagePath + MachineDataDefine.ZipFilePath);
-                            datas11.Add("电脑名称", MESDataDefine.MESLXData.StrUser);
-                            datas11.Add("电脑密码", MESDataDefine.MESLXData.StrPassWord);
-
-                            Cowain_AutoMotion.Mes.POSTClass.AddCMD(0, Cowain_AutoMotion.Mes.CMDStep.上传PDCA, datas11);
-                            timerDelay.Enabled = false;
-                            timerDelay.Interval = 8000;
-                            timerDelay.Start();
-                            m_nStep = (int)AlignmentMode_WorkStep.等待PDCA上传完成;
-
-                        }
-                        break;
-                    case AlignmentMode_WorkStep.等待PDCA上传完成:
-                        if (Cowain_AutoMotion.Mes.POSTClass.getResult(0, CMDStep.上传PDCA).Result == "OK")
-                        {
-                            LogAuto.Notify("上传PDCA OK！", (int)MachineStation.主监控, LogLevel.Info);
-                            //string ct = (Convert.ToDateTime(TimeManages.getTimeManage(Alignment.SN).alignmentEndTime.timeForStradd) - Convert.ToDateTime(TimeManages.getTimeManage(Alignment.SN).alignmentStartTime.timeForStr)).ToString("0.00");
-                            MachineDataDefine.MachineControlS.gross_COF_result = true;
-                            MachineDataDefine.MachineControlS.continueNG_three.Clear();
-                            m_nStep = (int)AlignmentMode_WorkStep.Start;
-                        }
-                        else if (timerDelay.Enabled == false)
-                        {
-                            LogAuto.Notify("上传数据给PDCA反馈超时！", (int)MachineStation.主监控, LogLevel.Info);
-                            string str = Alignment.product.SN + "," + Alignment.product.UC + "," + "上传数据给PDCA反馈超时！";
-                            LogAuto.SaveNGData(str);
-                            ShowshowHealth("PDCA反馈超时");
-                            //Error pError = new Error(ref this.m_NowAddress, "上传数据给PDCA反馈超时！", "", (int)MErrorCode.MES上传参数信息失败);
-                            //pError.AddErrSloution("Retry", (int)AlignmentMode_WorkStep.上传PDCA);
-                            //pError.AddErrSloution("下料", (int)AlignmentMode_WorkStep.上传失败下料);
-                            //pError.ErrorHappen(ref pError, Error.ErrorType.錯誤);
-                            m_nStep = (int)AlignmentMode_WorkStep.连三不连五变量;
-
-                        }
-                        else if (Cowain_AutoMotion.Mes.POSTClass.getResult(0, CMDStep.上传PDCA).Result == "NG")
-                        {
-                            LogAuto.Notify("上传数据给PDCA失败！", (int)MachineStation.主监控, LogLevel.Info);
-                            string str = Alignment.product.SN + "," + Alignment.product.UC + "," + "上传数据给PDCA失败！";
-                            LogAuto.SaveNGData(str);
-                            ShowshowHealth("上传PDCA失败");
-                            m_nStep = (int)AlignmentMode_WorkStep.连三不连五变量;
                         }
                         break;
                     case AlignmentMode_WorkStep.上传失败下料:

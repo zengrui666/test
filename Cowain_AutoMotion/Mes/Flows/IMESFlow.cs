@@ -65,8 +65,6 @@ namespace Cowain_AutoMotion.Mes
             生产后MES流程,
             HIVEState上传MES流程,
 
-            PDCA_上传图片流程,
-            PDCA_读内码流程,
 
             HIVE_上传MachineData,
             HIVE_上传MachineData_LAD,
@@ -160,14 +158,6 @@ namespace Cowain_AutoMotion.Mes
             }
         }
 
-        public struct PDCA
-        {
-            public struct 流程
-            {
-                public const 运行阶段 上传图片 = 运行阶段.PDCA_上传图片流程;
-                public const 运行阶段 读内码流程 = 运行阶段.PDCA_读内码流程;
-            }
-        }
 
         public struct HIVE
         {

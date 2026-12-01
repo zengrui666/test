@@ -920,13 +920,11 @@ namespace Cowain_AutoMotion.Machine
                     if (MachineDataDefine.LADModel == 2)
                     {
                         MachineDataDefine.machineState.b_UseMes = false;
-                        MachineDataDefine.machineState.b_UsePDCA = false;
                         MachineDataDefine.machineState.b_UseHive = true;
                     }
                     else
                     {
                         MachineDataDefine.machineState.b_UseMes = true;
-                        MachineDataDefine.machineState.b_UsePDCA = true;
                         MachineDataDefine.machineState.b_UseHive = true;
                     }
                 }
@@ -941,7 +939,6 @@ namespace Cowain_AutoMotion.Machine
             //当读胶路速度时不获取行数
             HIVE.HIVEInstance.CanReadGluePathCount = true;
             HIVE.HIVEInstance.last_one_time = DateTime.Now;
-            //如果是正常作料，判断CCD与PDCA是否连上，
             MachineDataDefine.MachineLightEumn = MachineLightEumn.程序启动中;
             LogAuto.Notify("自动运行----开启", (int)MachineStation.主监控, LogLevel.Hint);
             Stop();

@@ -168,14 +168,12 @@ namespace Cowain_AutoMotion.UI
                     checkBox_UseScan.Checked = false;
                     checkBox_UseMES.Checked = false;
                     //checkBox_CheckDoorSR.Checked = false;
-                    //cBox_UsePDCA.Checked = false;
                     cBoxUseCCD.Checked = false;
                     checkBox_UseHive.Checked = false;
                     checkBox_UseHive.Enabled = true;
                     //checkBoxTestMode.Checked = false;
                     //cBoxNolmalWork.Checked = false;;
                     checkBox_UseMES.Enabled = false;
-                    //cBox_UsePDCA.Enabled = false;
                     cBox_LoadMesErr.Enabled = true;
                     //checkBox_UseHummer.Checked = false;
 
@@ -193,7 +191,6 @@ namespace Cowain_AutoMotion.UI
                     checkBox_UseScan.Checked = true;
                     checkBox_UseMES.Checked = false;
                     //checkBox_CheckDoorSR.Checked = false;
-                    //cBox_UsePDCA.Checked = false;
                     checkBox_CheckDoorSR.Enabled = true;
 
                     checkBox_UseHive.Checked = false;
@@ -202,7 +199,6 @@ namespace Cowain_AutoMotion.UI
                     cBoxNullRun.Checked = false;
                     checkBox_UseRobot.Checked = true;
                     checkBox_UseHive.Checked = true;
-                    //cBox_UsePDCA.Enabled = true;
                     cBox_LoadMesErr.Enabled = true;
                     // checkBox_UseHummer.Checked = false;
 
@@ -220,7 +216,6 @@ namespace Cowain_AutoMotion.UI
                     checkBox_UseScan.Checked = false;
                     checkBox_UseMES.Checked = false;
                     //checkBox_CheckDoorSR.Checked = false;
-                    //cBox_UsePDCA.Checked = false;
 
                     checkBox_UseHive.Checked = false;
                     checkBox_UseHive.Enabled = true;
@@ -228,7 +223,6 @@ namespace Cowain_AutoMotion.UI
                     //cBoxNolmalWork.Checked = false;
                     //cBoxUseCCD.Enabled = false;
                     checkBox_UseMES.Enabled = false;
-                    //cBox_UsePDCA.Enabled = false;
                     cBox_LoadMesErr.Enabled = true;
                     //checkBox_UseHummer.Checked = false;
 
@@ -255,8 +249,6 @@ namespace Cowain_AutoMotion.UI
                     checkBox_UseScan.Checked = true;
                     
                     //checkBox_CheckDoorSR.Checked = true;
-                    //cBox_UsePDCA.Checked = true;
-                    //cBox_UsePDCA.Enabled = false;
                     checkBox_CheckDoorSR.Enabled = true;
                     checkBox_UseHive.Checked = true;
                     checkBox_UseHive.Enabled = false;
@@ -626,15 +618,6 @@ namespace Cowain_AutoMotion.UI
             {
                 MachineDataDefine.IsFormOpen = false;
             }
-            MachineDataDefine.machineState.b_UsePDCA = false;
-            if (MachineDataDefine.machineState.b_UsePDCA)
-            {
-                LogAuto.Notify("启用PDCA", (int)MachineStation.主监控, LogLevel.Info);
-            }
-            else
-            {
-                LogAuto.Notify("[Error/Alert],关闭PDCA", (int)MachineStation.主监控, LogLevel.Info);
-            }
             MachineDataDefine.machineState.b_UseIO = checkBox_UseIO.Checked;
             MachineDataDefine.machineState.b_UseHive = checkBox_UseHive.Checked;
             if (MachineDataDefine.machineState.b_UseHive)
@@ -759,7 +742,6 @@ namespace Cowain_AutoMotion.UI
             checkBox_UseScan.Checked = MachineDataDefine.machineState.b_UseScaner;
             checkBox_UseMES.Checked = MachineDataDefine.machineState.b_UseMes;
             checkBox_CheckDoorSR.Checked = MachineDataDefine.machineState.b_UseDoorCheck;
-            cBox_UsePDCA.Checked = MachineDataDefine.machineState.b_UsePDCA;
             checkBox_UseIO.Checked = MachineDataDefine.machineState.b_UseIO;
             checkBox_UseHive.Checked = MachineDataDefine.machineState.b_UseHive;
             //  cBoxRemote.Checked = MachineDataDefine.machineState.b_UseRemoteQualification;

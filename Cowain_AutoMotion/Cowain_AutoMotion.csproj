@@ -203,7 +203,6 @@
     <Compile Include="Machine\Runners\MachineOneRunner\RunnerOut.cs" />
     <Compile Include="Machine\Process\RunnerManager.cs" />
     <Compile Include="Mes\Legacy\MESDataDefine.cs" />
-    <Compile Include="Mes\Legacy\POSTClass.cs" />
     <Compile Include="Shared\Commons.cs" />
     <Compile Include="Shared\CowainCharts.cs" />
     <Compile Include="Shared\ConvertHelper.cs" />
@@ -233,9 +232,6 @@
     <Compile Include="Mes\Flows\ICT\ICTMESFlow_Merge.cs" />
     <Compile Include="Mes\Flows\IMESFlow.cs" />
     <Compile Include="Mes\Flows\MESFlowBase.cs" />
-    <Compile Include="Mes\Flows\PDCA\PDCAFlow.cs" />
-    <Compile Include="Mes\Flows\PDCA\PDCAFlow_PDCAReadCode.cs" />
-    <Compile Include="Mes\Flows\PDCA\PDCAFlow_PDCAUploadImg.cs" />
     <Compile Include="Mes\Core\HashkeyGetSHA1.cs" />
     <Compile Include="Mes\Core\HTTPRequest.cs" />
     <Compile Include="Mes\Tool\BaseNettyTCPClient.cs" />
@@ -255,7 +251,6 @@
     <Compile Include="Machine\Core\MachineDataDefine.cs" />
     <Compile Include="Machine\Core\MErrorDefine.cs" />
     <Compile Include="Machine\Core\clsMSignalTower.cs" />
-    <Compile Include="Infrastructure\Communication\NetClient.cs" />
     <Compile Include="Infrastructure\Configuration\ReadAndWriteConfig.cs" />
     <Compile Include="Infrastructure\Communication\RS232.cs" />
     <Compile Include="UI\Manual\frm_PointsManage.cs">

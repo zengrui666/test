@@ -37,7 +37,6 @@ namespace Cowain_AutoMotion.Machine
         public static string PhotoMSG = "";
         public static string loginstr = "";//存储mes收发信息
         public static string str1 = "";
-        public static string pdcastr = "";
         public static string str = "";
         public static bool 是否感应 = false;
         public static bool NGmac = false;
@@ -633,10 +632,6 @@ namespace Cowain_AutoMotion.Machine
         /// 使用Hive
         /// </summary>
         public bool b_UseHive = false;
-        /// <summary>
-        ///  使用PDCA上传
-        /// </summary>
-        public bool b_UsePDCA = false;
         /// <summary>
         ///  使用IO触发相机
         /// </summary>
