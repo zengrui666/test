@@ -72,23 +72,6 @@ namespace Cowain_Form.FormView
             }
         }
 
-        private void cBox_ErrorDown_CheckedChanged(object sender, EventArgs e)
-        {
-            //if (cBox_ErrorDown.Checked)
-            //{
-            //    if (MachineDataDefine.machineState.b_UseHive!=true)
-            //    {
-            //        MessageBox.Show("禁用HIVE状态无法进入该界面！！！");
-            //        return;
-            //    }
-            //    if (!pMachine.GetisAutoing())
-            //    {
-            //        frm_ErrorDown fm_errorDown = new frm_ErrorDown();
-            //        fm_errorDown.ShowDialog();
-            //        fm_errorDown.Close();
-            //    }
-            //}
-        }
         private void btnSave1_Click(object sender, EventArgs e)
         {
             if (frm_ModeSelect.UC_Dry_Run)

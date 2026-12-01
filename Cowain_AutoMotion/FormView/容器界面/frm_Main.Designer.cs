@@ -47,14 +47,10 @@
             this.toolStripStatusLabel2 = new System.Windows.Forms.ToolStripStatusLabel();
             this.toolStripStatusLabel3 = new System.Windows.Forms.ToolStripStatusLabel();
             this.toolStripStatusLabel4 = new System.Windows.Forms.ToolStripStatusLabel();
-            this.labelMode = new System.Windows.Forms.Label();
-            this.pictureEdit1 = new System.Windows.Forms.PictureBox();
-            this.picUser = new System.Windows.Forms.PictureBox();
+            this.btnLogin = new System.Windows.Forms.Button();
             this.pictureEdit2 = new System.Windows.Forms.PictureBox();
             this.toolStrip.SuspendLayout();
             this.statusStrip.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureEdit1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picUser)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureEdit2)).BeginInit();
             this.SuspendLayout();
             // 
@@ -73,9 +69,9 @@
             // 
             // toolStrip
             // 
+            this.toolStrip.AutoSize = false;
             this.toolStrip.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(235)))), ((int)(((byte)(237)))));
             this.toolStrip.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
-            this.toolStrip.AutoSize = false;
             this.toolStrip.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.toolStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.btnHome,
@@ -95,34 +91,29 @@
             // 
             // btnHome
             // 
+            this.btnHome.AutoSize = false;
             this.btnHome.BackColor = System.Drawing.Color.Transparent;
             this.btnHome.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnHome.Image = global::Cowain_AutoMotion.Properties.Resources.Home_Energized;
             this.btnHome.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.btnHome.ImageTransparentColor = System.Drawing.Color.Transparent;
-            this.btnHome.Name = "btnHome";
-            this.btnHome.AutoSize = false;
-            this.btnHome.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.ImageAndText;
-            this.btnHome.ImageAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.btnHome.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnHome.Margin = new System.Windows.Forms.Padding(4, 1, 4, 2);
+            this.btnHome.Name = "btnHome";
             this.btnHome.Size = new System.Drawing.Size(68, 68);
             this.btnHome.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
             this.btnHome.ToolTipText = "主界面";
             this.btnHome.Click += new System.EventHandler(this.btnHome_Click);
+            // 
             // btnSetting
             // 
+            this.btnSetting.AutoSize = false;
             this.btnSetting.BackColor = System.Drawing.Color.Transparent;
             this.btnSetting.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnSetting.Image = global::Cowain_AutoMotion.Properties.Resources.Setting_Disabled;
             this.btnSetting.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.btnSetting.ImageTransparentColor = System.Drawing.Color.Transparent;
-            this.btnSetting.Name = "btnSetting";
-            this.btnSetting.AutoSize = false;
-            this.btnSetting.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.ImageAndText;
-            this.btnSetting.ImageAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.btnSetting.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnSetting.Margin = new System.Windows.Forms.Padding(4, 1, 4, 2);
+            this.btnSetting.Name = "btnSetting";
             this.btnSetting.Size = new System.Drawing.Size(68, 68);
             this.btnSetting.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
             this.btnSetting.ToolTipText = "设置";
@@ -138,21 +129,17 @@
             // 
             this.toolStripSeparator1.Name = "toolStripSeparator1";
             this.toolStripSeparator1.Size = new System.Drawing.Size(6, 71);
-            this.toolStripSeparator1.Click += new System.EventHandler(this.toolStripSeparator1_Click);
             // 
             // btnStart
             // 
+            this.btnStart.AutoSize = false;
             this.btnStart.BackColor = System.Drawing.Color.Transparent;
             this.btnStart.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnStart.Image = global::Cowain_AutoMotion.Properties.Resources.Running_De_energized;
             this.btnStart.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.btnStart.ImageTransparentColor = System.Drawing.Color.Transparent;
-            this.btnStart.Name = "btnStart";
-            this.btnStart.AutoSize = false;
-            this.btnStart.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.ImageAndText;
-            this.btnStart.ImageAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.btnStart.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnStart.Margin = new System.Windows.Forms.Padding(4, 1, 4, 2);
+            this.btnStart.Name = "btnStart";
             this.btnStart.Size = new System.Drawing.Size(68, 68);
             this.btnStart.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
             this.btnStart.ToolTipText = "开始";
@@ -160,17 +147,14 @@
             // 
             // btnPause
             // 
+            this.btnPause.AutoSize = false;
             this.btnPause.BackColor = System.Drawing.Color.Transparent;
             this.btnPause.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnPause.Image = global::Cowain_AutoMotion.Properties.Resources.Paused_Disabled;
             this.btnPause.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.btnPause.ImageTransparentColor = System.Drawing.Color.Transparent;
-            this.btnPause.Name = "btnPause";
-            this.btnPause.AutoSize = false;
-            this.btnPause.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.ImageAndText;
-            this.btnPause.ImageAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.btnPause.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnPause.Margin = new System.Windows.Forms.Padding(4, 1, 4, 2);
+            this.btnPause.Name = "btnPause";
             this.btnPause.Size = new System.Drawing.Size(68, 68);
             this.btnPause.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
             this.btnPause.ToolTipText = "暂停";
@@ -178,17 +162,14 @@
             // 
             // btnStop
             // 
+            this.btnStop.AutoSize = false;
             this.btnStop.BackColor = System.Drawing.Color.Transparent;
             this.btnStop.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnStop.Image = global::Cowain_AutoMotion.Properties.Resources.Stopped_Energized;
             this.btnStop.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.btnStop.ImageTransparentColor = System.Drawing.Color.Transparent;
-            this.btnStop.Name = "btnStop";
-            this.btnStop.AutoSize = false;
-            this.btnStop.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.ImageAndText;
-            this.btnStop.ImageAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.btnStop.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnStop.Margin = new System.Windows.Forms.Padding(4, 1, 4, 2);
+            this.btnStop.Name = "btnStop";
             this.btnStop.Size = new System.Drawing.Size(68, 68);
             this.btnStop.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
             this.btnStop.ToolTipText = "停止";
@@ -253,50 +234,25 @@
             this.toolStripStatusLabel4.Text = "内存";
             this.toolStripStatusLabel4.Visible = false;
             // 
-            // labelMode
-            // 
-            this.labelMode.BackColor = System.Drawing.Color.Silver;
-            this.labelMode.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelMode.Location = new System.Drawing.Point(1876, 50);
-            this.labelMode.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
-            this.labelMode.Name = "labelMode";
-            this.labelMode.Size = new System.Drawing.Size(160, 35);
-            this.labelMode.TabIndex = 34;
-            this.labelMode.Text = "HIVE";
-            this.labelMode.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.labelMode.Click += new System.EventHandler(this.labelMode_Click);
-            // 
-            // pictureEdit1
-            // 
-            this.pictureEdit1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(235)))), ((int)(((byte)(237)))));
-            this.pictureEdit1.Image = global::Cowain_AutoMotion.Properties.Resources.Audio_Logo;
-            this.pictureEdit1.Location = new System.Drawing.Point(2044, 4);
-            this.pictureEdit1.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
-            this.pictureEdit1.Name = "pictureEdit1";
-            this.pictureEdit1.Size = new System.Drawing.Size(72, 83);
-            this.pictureEdit1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureEdit1.TabIndex = 36;
-            this.pictureEdit1.TabStop = false;
-            this.pictureEdit1.Click += new System.EventHandler(this.pictureEdit1_Click);
-            // 
-            // picUser
-            // 
-            this.picUser.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(235)))), ((int)(((byte)(237)))));
-            this.picUser.Image = global::Cowain_AutoMotion.Properties.Resources.No_login;
-            this.picUser.Location = new System.Drawing.Point(1876, 8);
-            this.picUser.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
-            this.picUser.Name = "picUser";
-            this.picUser.Size = new System.Drawing.Size(160, 35);
-            this.picUser.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.picUser.TabIndex = 36;
-            this.picUser.TabStop = false;
-            this.picUser.Click += new System.EventHandler(this.btnLogin_Click);
-            this.picUser.MouseDown += new System.Windows.Forms.MouseEventHandler(this.picUser_MouseDown);
+            // btnLogin
+            //
+            this.btnLogin.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(235)))), ((int)(((byte)(237)))));
+            this.btnLogin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLogin.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnLogin.Location = new System.Drawing.Point(953, 0);
+            this.btnLogin.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
+            this.btnLogin.Name = "btnLogin";
+            this.btnLogin.Size = new System.Drawing.Size(160, 35);
+            this.btnLogin.TabIndex = 36;
+            this.btnLogin.Text = "登录";
+            this.btnLogin.UseVisualStyleBackColor = false;
+            this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
+            this.btnLogin.MouseDown += new System.Windows.Forms.MouseEventHandler(this.btnLogin_MouseDown);
             // 
             // pictureEdit2
             // 
             this.pictureEdit2.Image = global::Cowain_AutoMotion.Properties.Resources.E_SKU;
-            this.pictureEdit2.Location = new System.Drawing.Point(405, 8);
+            this.pictureEdit2.Location = new System.Drawing.Point(168, 13);
             this.pictureEdit2.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.pictureEdit2.Name = "pictureEdit2";
             this.pictureEdit2.Size = new System.Drawing.Size(487, 52);
@@ -310,9 +266,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1497, 765);
             this.Controls.Add(this.pictureEdit2);
-            this.Controls.Add(this.picUser);
-            this.Controls.Add(this.pictureEdit1);
-            this.Controls.Add(this.labelMode);
+            this.Controls.Add(this.btnLogin);
             this.Controls.Add(this.toolStrip);
             this.Controls.Add(this.statusStrip);
             this.DoubleBuffered = true;
@@ -329,8 +283,6 @@
             this.toolStrip.PerformLayout();
             this.statusStrip.ResumeLayout(false);
             this.statusStrip.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureEdit1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picUser)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureEdit2)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -349,9 +301,7 @@
         private System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel2;
         private System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel3;
         private System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel4;
-        private System.Windows.Forms.Label labelMode;
-        private System.Windows.Forms.PictureBox pictureEdit1;
-        private System.Windows.Forms.PictureBox picUser;
+        private System.Windows.Forms.Button btnLogin;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator3;
         private System.Windows.Forms.PictureBox pictureEdit2;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;

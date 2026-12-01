@@ -23,7 +23,6 @@ using Cowain_AutoMotion.Flow.Hive;
 using Cowain_Machine.Flow;
 using Cowain_Machine;
 using static Chart.ChartTime;
-using Cowain_AutoMotion.FormView._4弹窗;
 using Cowain_AutoMotion.Flow.MESAndHIVE.Control;
 using Cowain_AutoDispenser.MESAndHIVE;
 using Cowain_AutoMotion.Flow._2Work;
@@ -58,7 +57,6 @@ namespace Cowain_Form.FormView
         #region 自定义变量
         //↓↓↓↓↓↓↓↓↓↓   參數、變數  ↓↓↓↓↓↓↓↓↓↓↓
         // public static clsMachine pMachine;
-        Sys_Define.enPasswordType m_enLoginType = Sys_Define.enPasswordType.UnLogin;
         /// <summary>
         /// 主界面是否加载OK
         /// </summary>
@@ -117,7 +115,6 @@ namespace Cowain_Form.FormView
         /// <summary>
         /// 界面刷新线程
         /// </summary>
-        Thread ReFlash_Thread;
 
 
         //初始化MES流程
@@ -252,9 +249,6 @@ namespace Cowain_Form.FormView
         /// <summary>
         /// 累计多少次后才PING一次
         /// </summary>
-        private int PingCount = 0;
-        private int MesPingCount = 0;
-        private int HIVEPingCount = 0;
         #endregion
 
         #region 自定义方法
@@ -279,7 +273,6 @@ namespace Cowain_Form.FormView
             String strNowPath = strPath.Replace("\\Cowain_AutoMotion\\bin\\x64\\Debug", "");
             Task.Run(() =>
             {
-                //frm_Conveyor = new frm_Conveyor();
                 //读取三国语言
                 ConfigHelper ConfigHelper = new ConfigHelper(strNowPath + "\\Cowain_AutoMotion\\configuration.xml");
                 GetLanguage GetLanguage = new GetLanguage();
@@ -292,23 +285,16 @@ namespace Cowain_Form.FormView
             //this.WindowState = FormWindowState.Maximized;
             InitializeComponent();
             SetTitleCenter();
+            //工具栏中的宿主控件改到运行时创建，避免 ToolStripControlHost 让 VS 设计器卡死
+            this.Load += new System.EventHandler(this.frm_Main_Load_InitToolStrip);
             messageQueue = new MessageQueue(rtb);
             LogAuto.MessageEvent += Util_MessageEvent;
-            //if (MachineDataDefine.machineState.IsAbleTestRun || MachineDataDefine.machineState.IsAbleNullRun)
-            //    frm_Main.formData.ChartTime1.Engineering();
-            //ListCT1 = new ListCT("L Conveyor");
-            //ListCT2 = new ListCT("R Conveyor");
-            //Task.Run(new Action(DoHIVE));
 
             Get_SHA1_Thread = new Thread(Get_Sha1_Loop);
             Get_SHA1_Thread.Priority = ThreadPriority.Lowest;
             Get_SHA1_Thread.IsBackground = true;
             Get_SHA1_Thread.Start();
 
-            //PlanDownTimeAutoStop = new Thread(new ThreadStart(PlanCycle));
-            //PlanDownTimeAutoStop.Priority = ThreadPriority.Lowest;
-            //PlanDownTimeAutoStop.IsBackground = true;
-            //PlanDownTimeAutoStop.Start();
             //获取Mac地址
             MachineDataDefine.hive_mac = Commons.GetMacAdd("HIVE");
             if (MachineDataDefine.hive_mac == "00:00:00:00:00:00" || string.IsNullOrWhiteSpace(MachineDataDefine.hive_mac))
@@ -320,10 +306,6 @@ namespace Cowain_Form.FormView
             {
                 LogAuto.Notify("获取Mac地址！" + MachineDataDefine.hive_mac, (int)MachineStation.主监控, LogLevel.Info);
             }
-            ReFlash_Thread = new Thread(DoReflash);
-            ReFlash_Thread.Priority = ThreadPriority.Lowest;
-            ReFlash_Thread.IsBackground = true;
-            ReFlash_Thread.Start();
 
             //实例化MES流程
             if (MachineDataDefine.settingData.Site == "GTK")
@@ -334,25 +316,9 @@ namespace Cowain_Form.FormView
             {
                 mesFlow = new ICTMESFlow();
             }
-            //高于正常，低于正常，最高，最低，正常(自动称胶)
-            //thread = new Thread(IOAuxiliarySigntimer);
-            //thread.IsBackground = true;
-            //thread.Priority = ThreadPriority.Lowest;
-            //thread.Start();
 
             m_tmDelay = new System.Timers.Timer(1000);
             m_tmDelay.Elapsed += new System.Timers.ElapsedEventHandler(OnTimedEvent_DelayTimeOut);
-
-            //if ((/*MachineDataDefine.machineState.UpLoadError == 1 ||*/ frm_Main.formData.ChartTime1.RunStatus == ChartTime.MachineStatus.idle || oldstatus == ChartTime.MachineStatus.idle))
-            //{
-            //    if (HIVE.HIVEInstance.HIVE_Reveice_Status)
-            //    {
-            //        // HIVE.HIVEInstance.HiveSendMACHINESTATE((int)frm_Main.formData.ChartTime1.RunStatus + 1, "", "", "", false);
-
-            //        HIVEControl.GetInstance().HIVESendMachineState((int)frm_Main.formData.ChartTime1.RunStatus, "", "", "");
-
-            //    }
-            //}
 
             //ICT串机方式
             if (MachineDataDefine.settingData.Site != "GTK")
@@ -436,39 +402,6 @@ namespace Cowain_Form.FormView
                     HIVEControl.GetInstance().HIVESendMachineState((int)machineStatus, "", "", "");
                 }
             }
-
-            //while (true)
-            //{
-            //    try
-            //    {
-            //        Thread.Sleep(200);
-            //        if (frm_Main.formData?.ChartTime1.RunStatus != oldstatus)
-            //        {
-            //            if (frm_Main.formData.ChartTime1.RunStatus != ChartTime.MachineStatus.error_down && frm_Main.formData.ChartTime1.RunStatus != ChartTime.MachineStatus.planned_downtime)
-            //            {
-            //                if (MachineDataDefine.machineState.b_UseHive && (/*MachineDataDefine.machineState.UpLoadError == 1 ||*/ frm_Main.formData.ChartTime1.RunStatus == ChartTime.MachineStatus.idle || oldstatus == ChartTime.MachineStatus.idle) && !HIVEDataDefine.Hive_machineState.IsSendErrorDown)
-            //                {
-            //                    if (HIVE.HIVEInstance.HIVE_Reveice_Status)
-            //                    {
-            //                        HIVE.HIVEInstance.HiveSendMACHINESTATE((int)frm_Main.formData.ChartTime1.RunStatus + 1, "", "", "", false);
-            //                    }
-            //                }
-            //                if (MachineDataDefine.machineState.b_UseRemoteQualification && (/*MachineDataDefine.machineState.UpLoadError == 1 ||*/ frm_Main.formData.ChartTime1.RunStatus == ChartTime.MachineStatus.idle || oldstatus == ChartTime.MachineStatus.idle) && !HIVEDataDefine.Hive_machineState.IsSendErrorDown)
-            //                {
-            //                    if (HIVE.HIVEInstance.HIVE_Reveice_Status)
-            //                    {
-            //                        HIVE.HIVEInstance.HiveSendMACHINESTATE((int)frm_Main.formData.ChartTime1.RunStatus + 1, "", "", "", true);
-            //                    }
-            //                }
-            //            }
-
-            //            oldstatus = frm_Main.formData.ChartTime1.RunStatus;
-            //        }
-            //    }
-            //    catch
-            //    {
-            //    }
-            //}
         }
 
         private void Get_Sha1_Loop()
@@ -497,382 +430,6 @@ namespace Cowain_Form.FormView
             }
         }
 
-        private void DoReflash()
-        {
-            //while (true)
-            //{
-            //    try
-            //    {
-            //        Reflash();
-            //        #region  //b_UseHive
-            //        if (MachineDataDefine.machineState.b_UseHive)
-            //        {
-            //            HIVEPingCount++;
-            //            if (HIVEPingCount >= 25)
-            //            {
-            //                bool connect = Commons.PingIP("10.0.0.2", 2500);
-            //                HIVEPingCount = 0;
-            //                if (!connect)
-            //                {
-            //                    Thread.Sleep(1000);
-            //                    connect = Commons.PingIP("10.0.0.2", 2500);
-            //                    if (!connect)
-            //                    {
-            //                        Thread.Sleep(1000);
-            //                        connect = Commons.PingIP("10.0.0.2", 2500);
-            //                        if (!connect)
-            //                        {
-            //                            showHealthForm("HIVE掉线");
-            //                        }
-            //                    }
-            //                }
-            //            }
-
-            //        }
-            //        #endregion
-            //        #region  //b_UseMes
-            //        if (MachineDataDefine.machineState.b_UseMes)
-            //        {
-            //            MesPingCount++;
-            //            if (MesPingCount >= 25)
-            //            {
-            //                bool connect = Commons.PingIP(MESDataDefine.MESLXData.StrMesIP, 2500);
-            //                MesPingCount = 0;
-            //                if (!connect)
-            //                {
-            //                    Thread.Sleep(1000);
-            //                    connect = Commons.PingIP(MESDataDefine.MESLXData.StrMesIP, 2500);
-            //                    if (!connect)
-            //                    {
-            //                        Thread.Sleep(1000);
-            //                        connect = Commons.PingIP(MESDataDefine.MESLXData.StrMesIP, 2500);
-            //                        if (!connect)
-            //                        {
-            //                            showHealthForm("MES掉线");
-            //                        }
-            //                    }
-            //                }
-            //            }
-
-            //        }
-            //        #endregion
-            //        #region  //b_UsePDCA
-            //        if (MachineDataDefine.machineState.b_UsePDCA)
-            //        {
-            //            PingCount++;
-            //            if (PingCount >= 25)
-            //            {
-            //                Commons.PingIP(MESDataDefine.MESLXData.StrMiniIP, 3000);
-            //                PingCount = 0;
-            //            }
-            //        }
-            //        #endregion
-            //        #region   //hive_mac
-            //        //if ((string.IsNullOrWhiteSpace(MachineDataDefine.hive_mac) || MachineDataDefine.hive_mac == "00:00:00:00:00:00") && MachineDataDefine.NGmac)
-            //        //{
-            //        //    MachineDataDefine.hive_mac = "00:00:00:00:00:00";
-            //        //    MachineDataDefine.NGmac = false;
-            //        //    showHealthForm("获取网卡MAC地址失败");
-            //        //}
-            //        #endregion
-
-            //        if (SettingForm.SnError)
-            //        {
-            //            MachineDataDefine.machineState.isRush = false;
-            //            SettingForm.SnError = false;
-            //            HoldCaCheWarm holdCaCheWarm = new HoldCaCheWarm(SettingForm.SnErrorList);
-            //            holdCaCheWarm.Show();
-            //        }
-
-            //        Thread.Sleep(400);
-            //    }
-            //    catch
-            //    {
-
-            //    }
-            //}
-        }
-
-        private void Reflash()
-        {
-            if (this == null)
-            {
-                return;
-            }
-
-            if (this.InvokeRequired)
-            {
-                try
-                {
-                    this.BeginInvoke(new Action(Reflash));
-                    return;
-                }
-                catch (Exception e)
-                {
-                    return;
-                }
-            }
-
-            if (MachineDataDefine.pMachine == null)
-                return;
-
-            if ((int)MachineDataDefine.pMachine.m_LoginUser > 1)
-            {
-                //自动登出
-                long a = MouseKeyBoardOperate.GetLastInputTime();//秒
-                if (a > MachineDataDefine.settingData.AutomaticallySignOut * 60)
-                {
-                    MachineDataDefine.pMachine.m_LoginUser = MotionBase.Sys_Define.enPasswordType.UnLogin;
-                    MachineDataDefine.m_LoginUser = Sys_Define.enPasswordType.UnLogin;
-                    MachineDataDefine.m_LoginUserName = "";
-                    MachineDataDefine.m_LoginCardID = "";
-                    ChangForm(enformList.enHomeForm);
-                    ShowUserButton(MachineDataDefine.pMachine.m_LoginUser);
-                }
-                //只刷新一次,避免重复刷新
-                if (MachineDataDefine.pMachine.NeedRef)
-                {
-                    ShowUserButton(MachineDataDefine.pMachine.m_LoginUser);
-                    MachineDataDefine.pMachine.NeedRef = false;
-                }
-            }
-            if (!MachineDataDefine.IsAutoing)
-            {
-                m_bPause = false;
-            }
-
-            //--------------------------更新時間 && 程式版本------------------------
-            DateTime dtNow = DateTime.Now;
-            string strDate = dtNow.Year.ToString() + "/" + string.Format("{0:D2}", dtNow.Month) + "/" + string.Format("{0:D2}", dtNow.Day);
-            string strTime = string.Format("{0:D2}", dtNow.Hour) + " : " + string.Format("{0:D2}", dtNow.Minute) + " : " +
-                             string.Format("{0:D2}", dtNow.Second);
-            //label_Date.Text = "Date: " + strDate;
-            //label_Time.Text = "Time: " + strTime;
-            //-----------------------------------------------------------------------
-            MachineDataDefine.IsHomeComplete = MachineDataDefine.pMachine.GetHomeCompleted();
-
-            //toolStripStatusLabel.Text = "设备状态：";
-            toolStripStatusLabel1.Text = MachineDataDefine.pMachine.m_Status.ToString();
-            //toolStripStatusLabel2.Text = "  ||  HIVE状态：";
-           
-            #region HIVE状态刷新
-            if (MachineDataDefine.machineState.b_UseHive)
-            {
-                if (Commons.PingIP(MESDataDefine.MESLXData.StrHIVEIP, 200))
-                {
-                    switch (/*(HIVEState)frm_Main.formData.ChartTime1.RunStatus*/HIVEState.运行中)//formData.ChartTime1.RunStatus)
-                    {
-                        case HIVEState.运行中:
-                            if (labelMode.Text != "Running")
-                            {
-                                MachineDataDefine.pMachine.m_Buzzer.SetIO(false);
-                                MachineDataDefine.pMachine.m_LightTowerR.SetIO(false);
-                                MachineDataDefine.pMachine.m_LightTowerG.SetIO(true);
-                                MachineDataDefine.pMachine.m_LightTowerY.SetIO(false);
-                                if (frm_ModeSelect.UC_Dry_Run)
-                                {
-                                    labelMode.Text = "UC Dry Run";
-                                    labelMode.BackColor = Color.FromArgb(211, 235, 115);
-                                    toolStrip.BackColor = Color.FromArgb(235, 235, 237);
-
-                                }
-                                else
-                                {
-                                    MESDataDefine.MESLXData.ReaderParams(Program.StrBaseDic, "MESParamData", ref MESDataDefine.MESLXData);
-                                    labelMode.Text = "Running";
-                                    labelMode.BackColor = Color.FromArgb(211, 235, 115);
-                                    toolStrip.BackColor = Color.FromArgb(235, 235, 237);
-                                }
-                            }
-                            break;
-                        case HIVEState.待料中:
-                            if (labelMode.Text != "Idle")
-                            {
-                                labelMode.Text = "Idle";
-                                labelMode.BackColor = Color.FromArgb(235, 255, 254);
-                                toolStrip.BackColor = Color.FromArgb(235, 235, 237);
-                            }
-                            break;
-                        case HIVEState.工程模式中:
-                            if (labelMode.Text != "Engineering")
-                            {
-                                MESDataDefine.MESLXData.ReaderParams(Program.StrBaseDic, "MESParamData", ref MESDataDefine.MESLXData);
-                                labelMode.Text = "Engineering";
-                                labelMode.BackColor = Color.FromArgb(204, 171, 216);
-                                toolStrip.BackColor = Color.FromArgb(204, 171, 216);
-                            }
-                            break;
-                        case HIVEState.计划停机中:
-                            if (labelMode.Text != "Planned DT")
-                            {
-                                MESDataDefine.MESLXData.ReaderParams(Program.StrBaseDic, "MESParamData", ref MESDataDefine.MESLXData);
-                                labelMode.Text = "Planned DT";
-                                labelMode.BackColor = Color.FromArgb(255, 215, 212);
-                                toolStrip.BackColor = Color.FromArgb(255, 215, 212);
-                                MachineDataDefine.pMachine.m_Buzzer.SetIO(false);
-                                MachineDataDefine.pMachine.m_LightTowerR.SetIO(false);
-                                MachineDataDefine.pMachine.m_LightTowerG.SetIO(false);
-                                MachineDataDefine.pMachine.m_LightTowerY.SetIO(true);
-                            }
-                            break;
-                        case HIVEState.故障停机中:
-                            if (!MachineDataDefine.machineState.b_Usehummer)//蜂鸣器未禁用
-                            {
-                                MachineDataDefine.pMachine.m_Buzzer.SetIO(true);
-                            }
-                            MachineDataDefine.pMachine.m_LightTowerR.SetIO(true);
-                            MachineDataDefine.pMachine.m_LightTowerG.SetIO(false);
-                            MachineDataDefine.pMachine.m_LightTowerY.SetIO(false);
-                            if (m_SelectWorkMode == frm_ModeSelect.enWorkMode.Manually_Downtime)
-                            {
-                                if (labelMode.Text != "Manually DT")
-                                {
-
-                                    labelMode.Text = "Manually DT";
-                                    labelMode.BackColor = Color.FromArgb(235, 115, 115);
-                                }
-
-                            }
-                            else
-                            {
-                                if (labelMode.Text != "Down Time")
-                                {
-                                    labelMode.Text = "Down Time";
-                                    labelMode.BackColor = Color.FromArgb(235, 115, 115);
-                                }
-                            }
-                            toolStrip.BackColor = Color.FromArgb(235, 115, 115);
-                            break;
-                        default:
-                            if (labelMode.Text != "HIVE")
-                            {
-                                MESDataDefine.MESLXData.ReaderParams(Program.StrBaseDic, "MESParamData", ref MESDataDefine.MESLXData);
-                                labelMode.Text = "HIVE";
-                                labelMode.BackColor = Color.Silver;
-                                toolStrip.BackColor = Color.FromArgb(235, 235, 237);
-                            }
-                            break;
-                    }
-                }
-                else
-                {
-                    if (labelMode.Text != "HIVE")
-                    {
-                        labelMode.Text = "HIVE";
-                        labelMode.BackColor = Color.Silver;
-                    }
-                }
-
-            }
-            else
-            {
-                if (labelMode.Text != "HIVE")
-                {
-                    labelMode.Text = "HIVE";
-                    labelMode.BackColor = Color.Silver;
-                }
-            }
-            #endregion
-
-            #region 物料状态刷新
-            if (MachineDataDefine.settingData.ProdType == "E-SKU")
-            {
-                MachineDataDefine.HardwareCfg.MaterialTypeEnum = MaterialType.E_SKU;
-            }
-            else if (MachineDataDefine.settingData.ProdType == "M-SKU")
-            {
-                MachineDataDefine.HardwareCfg.MaterialTypeEnum = MaterialType.M_SKU;
-            }
-            else if (MachineDataDefine.settingData.ProdType == "Normal(E/M)")
-            {
-                MachineDataDefine.HardwareCfg.MaterialTypeEnum = MaterialType.Normal;
-            }
-            else
-            {
-                MachineDataDefine.HardwareCfg.MaterialTypeEnum = MaterialType.Common;
-            }
-
-            if (MachineDataDefine.HardwareCfg.MaterialTypeEnum != m_CurMaterial)
-            {
-                switch (MachineDataDefine.HardwareCfg.MaterialTypeEnum)
-                {
-                    case MaterialType.Normal:
-                        pictureEdit2.Visible = true;
-                        pictureEdit2.Image = Cowain_AutoMotion.Properties.Resources.Normal;
-                        m_CurMaterial = MaterialType.Normal;
-                        break;
-                    case MaterialType.E_SKU:
-                        pictureEdit2.Visible = true;
-                        pictureEdit2.Image = Cowain_AutoMotion.Properties.Resources.E_SKU;
-                        m_CurMaterial = MaterialType.E_SKU;
-                        break;
-                    case MaterialType.M_SKU:
-                        pictureEdit2.Visible = true;
-                        pictureEdit2.Image = Cowain_AutoMotion.Properties.Resources.M_SKU;
-                        m_CurMaterial = MaterialType.M_SKU;
-                        break;
-                    case MaterialType.Common:
-                        try
-                        {
-                            pictureEdit2.Visible = true;
-                            //string filename = Application.StartupPath.Replace(@"bin\x64\Debug", @"Resources\" + MachineDataDefine.MachineCfgS.StrStationName + ".png");
-                            string filename = Application.StartupPath.Replace(@"bin\x64\Debug", @"Resources\" + MachineDataDefine.settingData.Station + ".png");
-                            Bitmap bitmap = new Bitmap(filename);
-                            pictureEdit2.Image = bitmap;
-                        }
-                        catch (Exception)
-                        {
-
-                            pictureEdit2.Visible = false;
-                        }
-                        m_CurMaterial = MaterialType.Common;
-                        break;
-                }
-            }
-            #endregion
-
-            #region 发送机台状态 拆出单独线程执行
-            //if (FlowIsOpen && SendStateTime.AddSeconds(5) < DateTime.Now)
-            //{
-            //    SendStateTime = DateTime.Now;
-            //    int m_state = 2;
-            //    string sss111 = "正常运行";
-
-            //    if (!MachineDataDefine.IsAutoing && m_state != 0)
-            //    {
-            //        sss111 = "未运行";
-            //        m_state = 0;
-            //    }
-            //    if (MachineDataDefine.IsAutoing && !MachineDataDefine.pause && MachineDataDefine.pMachine.GetHomeCompleted() &&
-            //       MachineDataDefine.PauseTime.AddMinutes(3) < DateTime.Now && m_state != 0)
-            //    {
-            //        m_state = 0;
-            //    }
-            //    if ((frm_Main.formData.ChartTime1.RunStatus == ChartTime.MachineStatus.error_down
-            //        || MachineDataDefine.pMachine.myErrorStack.Count > 0) && m_state != 0)
-            //    {
-            //        sss111 = "宕机状态";
-            //        m_state = 0;
-            //    }
-            //    if (MachineDataDefine.machineState.b_UseNullRun && m_state != 0)
-            //    {
-            //        sss111 = "空跑模式";
-            //        m_state = 0;
-            //    }
-            //    if (frm_Maintenance.isOnlineProcessing && m_state != 0)
-            //    {
-            //        sss111 = "调机模式";
-            //        m_state = 0;
-            //    }
-            //    //LogAuto.Notify($"发送机台状态：{sss111} ; {m_state}", (int)MachineStation.发送机台状态, LogLevel.Info);
-            //    Dictionary<string, string> dirSendState = new Dictionary<string, string>();
-            //    dirSendState.Add("机台号", MESDataDefine.MESLXData.terminalName);
-            //    string str11 = "STATUS=" + m_state + "$MACHINE=H850-" + MachineDataDefine.settingData.Line + "-" + MachineDataDefine.settingData.Machine;
-            //    dirSendState.Add("机台状态", str11);
-            //    mesFlow.Action(MESAndHIVEType.MES.方法.串机上传机台状态, dirSendState);
-            //}
-            #endregion 
-        }
         public bool GetShowViewOK() { return m_bShowViewOK; }
 
         private void ShowNewForm(object sender, EventArgs e)
@@ -905,28 +462,19 @@ namespace Cowain_Form.FormView
             {
                 FormList.Add((enformList)i, pFormView[i]);
                 FormList[(enformList)i].MdiParent = this;
-                FormList[(enformList)i].WindowState = FormWindowState.Maximized;
+                // 不用 WindowState=Maximized：最大化 MDI 子窗体会在主窗体客户区右上角
+                // 画出 最小化/还原/关闭 按钮，压住工具栏右侧控件。
+                // 子窗体本身是 FormBorderStyle.None，用 Dock=Fill 撑满客户区，效果相同且无按钮。
+                FormList[(enformList)i].Dock = DockStyle.Fill;
                 FormButtonList.Add((enformList)i, pToolstrip[i]);
             }
             //******************************************************************
             if (m_bNomalMode)
             {
-                //toolStrip_AutoBt.Enabled = false;
-                //toolStrip_RecipeBt.Enabled = false;
-                //toolStrip_ManulBt.Enabled = false;
-                //toolStrip_TeachBt.Enabled = false;
-                //toolStrip_VisionBt.Enabled = false;
                 ShowUserButton(Sys_Define.enPasswordType.UnLogin);
             }
             ChangForm(enformList.enHomeForm);
             m_bShowViewOK = true;
-
-            //if (string.IsNullOrWhiteSpace(MachineDataDefine.hive_mac) || MachineDataDefine.hive_mac == "00:00:00:00:00:00")
-            //{
-            //    MachineDataDefine.hive_mac = "00:00:00:00:00:00";
-            //    pError = new Error(ref MachineDataDefine.pMachine.m_NowAddress, "获取网卡MAC地址失败", "", (int)MErrorDefine.MErrorCode.HIVE通讯失败);
-            //    pError.ErrorHappen(ref pError, Error.ErrorType.錯誤);
-            //}
         }
 
         private void ChangForm(enformList enFormName)
@@ -1077,15 +625,7 @@ namespace Cowain_Form.FormView
                                 MachineDataDefine.pMachine.myErrorStack.Clear();
                                 pErrDlg = null;
                             }
-                            //-----------------------------------------
                             ChangForm(enformList.enHomeForm);
-                            //toolStrip_LoginBt.Enabled = true;
-                            //toolStrip_HomeBt.Enabled = true;
-                            //toolStrip_AutoBt.Enabled = false;
-                            //toolStrip_RecipeBt.Enabled = false;
-                            //toolStrip_ManulBt.Enabled = false;
-                            //toolStrip_TeachBt.Enabled = false;
-                            //-----------------------------------------
                             dia_EMG pEmgDlg = new dia_EMG(ref MachineDataDefine.pMachine, dia_EMG.dia_ShowStatus.enShowEMG);
                             pEmgDlg.ShowDialog();
                             //MachineDataDefine.MachineControlS.IsAlarmShow = true;
@@ -1272,42 +812,19 @@ namespace Cowain_Form.FormView
                 btnSetting.Enabled = false;
                 btnSetting.Checked = false;
 
-                m_enLoginType = Sys_Define.enPasswordType.Operator;
-                //labUser.Text = "Level 1";
-                //labUser.BackColor = Color.FromArgb(128, 255, 128);
-
-                labelMode.Enabled = true;
-
-                #region 图标显示
-                picUser.Image = Cowain_AutoMotion.Properties.Resources.Level1;
+                #region 登录按钮显示
+                btnLogin.Text = "Level1";
                 #endregion
             }
             else if (enLoginType == Sys_Define.enPasswordType.Eng)
             {
-                //toolStrip_RecipeBt.Enabled = true;
-                //toolStrip_RecipeBt.Visible = true;
-                //toolStrip_AutoBt.Visible = true;
-                //toolStripSeparator_Auto.Visible = true;
-                //toolStrip_RecipeBt.Visible = true;
-                //toolStripSeparator_Recipe.Visible = true;
-                //toolStrip_ManulBt.Visible = true;
-                //toolStripSeparator_Manul.Visible = true;
-                //toolStrip_VisionBt.Visible = false;
-                //toolStripSeparator_Vision.Visible = false;
-                //toolStrip_LoginBt.Image = Cowain_AutoMotion.Properties.Resources.user2;
-                //toolStrip_LoginBt.Text = "ICTEng";
                 btnHome.Enabled = true;
                 btnHome.Checked = false;
                 btnSetting.Enabled = true;
                 btnSetting.Checked = false;
-                m_enLoginType = Sys_Define.enPasswordType.Eng;
-                //labUser.Text = "Level 2";
-                //labUser.BackColor = Color.FromArgb(192, 192, 255); 
 
-                labelMode.Enabled = true;
-
-                #region 图标显示
-                picUser.Image = Cowain_AutoMotion.Properties.Resources.Level2;
+                #region 登录按钮显示
+                btnLogin.Text = "Level2";
                 #endregion
             }
             else if (enLoginType == Sys_Define.enPasswordType.MacEng)  //enLoginType == Sys_Define.enPasswordType.ItEng ||
@@ -1318,42 +835,20 @@ namespace Cowain_Form.FormView
 
                 btnSetting.Enabled = true;
                 btnSetting.Checked = false;
-                m_enLoginType = Sys_Define.enPasswordType.Maker;
-                //labUser.Text = "Level 2";
-                //labUser.BackColor = Color.FromArgb(192, 192, 255);
 
-                labelMode.Enabled = true;
-
-                #region 图标显示
-                picUser.Image = Cowain_AutoMotion.Properties.Resources.Level2;
+                #region 登录按钮显示
+                btnLogin.Text = "Level2";
                 #endregion
             }
             else if (enLoginType == Sys_Define.enPasswordType.Maker)
             {
-                //toolStrip_AutoBt.Visible = true;
-                //toolStripSeparator_Auto.Visible = true;
-                //toolStrip_RecipeBt.Visible = true;
-                //toolStripSeparator_Recipe.Visible = true;
-                //toolStrip_ManulBt.Visible = true;
-                //toolStripSeparator_Manul.Visible = true;
-                //toolStrip_TeachBt.Visible = true;
-                //toolStripSeparator_Teach.Visible = true;
-                //toolStrip_VisionBt.Visible = false;
-                //toolStripSeparator_Vision.Visible = false;
-                //toolStrip_LoginBt.Image = Cowain_AutoMotion.Properties.Resources.user5;
-                //toolStrip_LoginBt.Text = "SW";
                 btnHome.Enabled = true;
                 btnHome.Checked = false;
                 btnSetting.Enabled = true;
                 btnSetting.Checked = false;
-                m_enLoginType = Sys_Define.enPasswordType.Maker;
-                //labUser.Text = "Level 3";
-                //labUser.BackColor = Color.Red;
 
-                labelMode.Enabled = true;
-
-                #region 图标显示
-                picUser.Image = Cowain_AutoMotion.Properties.Resources.Level3;
+                #region 登录按钮显示
+                btnLogin.Text = "Level3";
                 #endregion
             }
             else
@@ -1363,13 +858,8 @@ namespace Cowain_Form.FormView
                 btnSetting.Enabled = false;
                 btnSetting.Checked = false;
 
-                labelMode.Enabled = false;
-                m_enLoginType = Sys_Define.enPasswordType.UnLogin;
-                //labUser.Text = "";
-                //labUser.BackColor = Color.White;
-
-                #region 图标显示
-                picUser.Image = Cowain_AutoMotion.Properties.Resources.No_login;
+                #region 登录按钮显示
+                btnLogin.Text = JudgeLanguage.JudgeLag("登录");
                 #endregion
             }
             SettingForm fm = pFormView[(int)enformList.enSettingForm] as SettingForm;
@@ -1750,167 +1240,86 @@ namespace Cowain_Form.FormView
             }
         }
         private frm_ModeSelect.enWorkMode m_SelectWorkMode = frm_ModeSelect.enWorkMode.original;
-        private int m_GantryType = -1;
 
-        private void labelMode_Click(object sender, EventArgs e)
+        private void pictureEdit2_VisibleChanged(object sender, EventArgs e)
         {
-            if ((int)MachineDataDefine.pMachine.m_LoginUser < 1)
+            if (hostPicture2 != null)
             {
-                //权限不够直接退出
+                hostPicture2.Visible = pictureEdit2.Visible;
+            }
+        }
+
+        #region 主工具栏运行时布局
+
+        private ToolStripControlHost hostPicture2;
+        private ToolStripControlHost hostLoginButton;
+        // 原 labelMode 的文字用于状态去重，控件删除后改用普通字段保存
+        private string m_HiveText = "HIVE";
+
+        /// <summary>
+        /// 把物料横幅、登录等级托管进 toolbar。
+        /// 注意：不要在 Designer 里创建 ToolStripControlHost，它没有无参构造函数，
+        /// 会让 VS 的 WinForms 设计器在加载/关闭时卡死。
+        /// </summary>
+        private void frm_Main_Load_InitToolStrip(object sender, EventArgs e)
+        {
+            if (LicenseManager.UsageMode == LicenseUsageMode.Designtime)
+            {
                 return;
             }
-            frm_ModeSelect fm = new frm_ModeSelect(ref MachineDataDefine.pMachine);
-            if (fm.ShowDialog() == DialogResult.OK)
+
+            // 横幅
+            hostPicture2 = new ToolStripControlHost(pictureEdit2);
+            hostPicture2.AutoSize = false;
+            hostPicture2.Margin = new Padding(6, 0, 6, 0);
+            hostPicture2.Size = new Size(300, 48);
+
+            // 最右侧：登录按钮
+            hostLoginButton = new ToolStripControlHost(btnLogin);
+            hostLoginButton.Alignment = ToolStripItemAlignment.Right;
+            hostLoginButton.AutoSize = false;
+            hostLoginButton.Margin = new Padding(6, 0, 6, 0);
+            hostLoginButton.Size = new Size(160, 40);
+
+            // 从窗体上摘掉，交给 ToolStrip 托管
+            this.Controls.Remove(pictureEdit2);
+            this.Controls.Remove(btnLogin);
+
+            toolStripSeparator3.Margin = new Padding(6, 0, 6, 0);
+            toolStripSeparator1.Margin = new Padding(6, 0, 6, 0);
+            toolStrip.Items.Remove(toolStripSeparator2);
+
+            // 第二位：物料横幅（放在第一个分隔线之后）
+            int sep3Index = toolStrip.Items.IndexOf(toolStripSeparator3);
+            toolStrip.Items.Insert(sep3Index + 1, hostPicture2);
+
+            toolStrip.Items.Add(hostLoginButton);
+
+            pictureEdit2.VisibleChanged += pictureEdit2_VisibleChanged;
+            // 同步初始可见状态（后台刷新线程可能在 Load 前就已改过 Visibility）
+            hostPicture2.Visible = pictureEdit2.Visible;
+
+            // 窗体按字体自动缩放时只缩了工具栏高度（71→约56），但 ToolStrip 的按钮项
+            // 是固定尺寸、不会跟着缩，68px 的按钮/64px 的图标就会上下被裁。
+            // 这里按实际按钮高度把工具栏撑开，ToolStrip 会自己把内容垂直居中。
+            int needHeight = 0;
+            foreach (ToolStripItem item in toolStrip.Items)
             {
-                if (fm.CurMode == frm_ModeSelect.enWorkMode.Planned_Downtime)
+                int h = item.Height + item.Margin.Top + item.Margin.Bottom;
+                if (h > needHeight)
                 {
-                    m_GantryType = fm.GantryType;
-                }
-                if (fm.CurMode == frm_ModeSelect.enWorkMode.Running)
-                {
-                    // send = frm_Main.formData.ChartTime1.MalRun();
-                    //if (HIVEDataDefine.Hive_machineState.IsSendErrorDown )//&& send)
-                    //{
-                    //HIVE.HIVEInstance.HiveSendMACHINESTATE(1, "", "", "", false, MachineDataDefine.m_CardID);
-
-                    HIVEControl.GetInstance().HIVESendMachineState(1, "", "", "", MachineDataDefine.m_CardID);
-
-                    //    }
-
-                    MachineDataDefine.m_CardID = "";
-                    m_SelectWorkMode = frm_ModeSelect.enWorkMode.Running;
-                    //}
-                }
-                else if (fm.CurMode == frm_ModeSelect.enWorkMode.Idle)
-                {
-                    //labelMode.Text = "Idle";
-                    //labelMode.BackColor = Color.FromArgb(235, 255, 254);
-                    //if (m_SelectWorkMode != frm_ModeSelect.enWorkMode.Idle)
-                    //{
-                    // send = frm_Main.formData.ChartTime1.MalIdle();
-
-
-                    //HIVE.HIVEInstance.HiveSendMACHINESTATE(2, "", "", "", false, MachineDataDefine.m_CardID);
-
-                    HIVEControl.GetInstance().HIVESendMachineState(2, "", "", "", MachineDataDefine.m_CardID);
-
-                    MachineDataDefine.m_CardID = "";
-                    //}
-                    m_SelectWorkMode = frm_ModeSelect.enWorkMode.Idle;
-                }
-                else if (fm.CurMode == frm_ModeSelect.enWorkMode.Engineering)
-                {
-                    //labelMode.Text = "Engineering";
-                    //labelMode.BackColor = Color.FromArgb(204, 171, 216);
-                    //if (m_SelectWorkMode != frm_ModeSelect.enWorkMode.Engineering)
-                    //{
-                    // send = frm_Main.formData.ChartTime1.MalEng();
-
-                    //if (!HIVEDataDefine.Hive_machineState.IsSendErrorDown)// && send)
-                    //{
-                    //HIVE.HIVEInstance.HiveSendMACHINESTATE(3, "", "", "", false, MachineDataDefine.m_CardID);
-
-                    HIVEControl.GetInstance().HIVESendMachineState(3, "", "", "", MachineDataDefine.m_CardID);
-                    //}
-                    MachineDataDefine.m_CardID = "";
-
-                    m_SelectWorkMode = frm_ModeSelect.enWorkMode.Engineering;
-                    //}
-
-                }
-                else if (fm.CurMode == frm_ModeSelect.enWorkMode.Planned_Downtime)
-                {
-                    //labelMode.Text = "Planned DT";
-                    //labelMode.BackColor = Color.FromArgb(255, 215, 212);
-                    //if (m_SelectWorkMode != frm_ModeSelect.enWorkMode.Planned_Downtime&&
-                    //    m_CurStopMode != (enPlanMode)fm.CurStopMode)
-                    //{
-                    if (fm.CurStopMode == frm_ModeSelect.enPlanMode.日常点检)
-                    {
-                        fm.SendHive("PD-01", "Check", "Daily Maintenance", MachineDataDefine.m_CardID);
-                    }
-                    else if (fm.CurStopMode == frm_ModeSelect.enPlanMode.更换AB胶水)
-                    {
-                        fm.SendHive("PD-02", "AB Glue", "Glue Change", MachineDataDefine.m_CardID);
-                    }
-                    else if (fm.CurStopMode == frm_ModeSelect.enPlanMode.更换HM胶水)
-                    {
-                        fm.SendHive("PD-02", "HM Gule", "Glue Change", MachineDataDefine.m_CardID);
-                    }
-                    else if (fm.CurStopMode == frm_ModeSelect.enPlanMode.更换针头)
-                    {
-                        fm.SendHive("PD-03", "", "Needle Change", MachineDataDefine.m_CardID);
-                    }
-                    else if (fm.CurStopMode == frm_ModeSelect.enPlanMode.更换胶阀)
-                    {
-                        fm.SendHive("PD-04", "", "Valve Change", MachineDataDefine.m_CardID);
-                    }
-                    else if (fm.CurStopMode == frm_ModeSelect.enPlanMode.压力测试)
-                    {
-                        fm.SendHive("PD-05", "", "Stress Test", MachineDataDefine.m_CardID);
-                    }
-                    else if (fm.CurStopMode == frm_ModeSelect.enPlanMode.镭射标定)
-                    {
-                        fm.SendHive("PD-06", "", "Laser Calibration", MachineDataDefine.m_CardID);
-                    }
-                    else if (fm.CurStopMode == frm_ModeSelect.enPlanMode.设备耗材更换)
-                    {
-                        fm.SendHive("PD-07", "", "Consumable Part Replacement", MachineDataDefine.m_CardID);
-                    }
-                    else if (fm.CurStopMode == frm_ModeSelect.enPlanMode.MaterialReplacement)
-                    {
-                        fm.SendHive("PD-08", "", "Material Replacement", MachineDataDefine.m_CardID);
-                    }
-                    else if (fm.CurStopMode == frm_ModeSelect.enPlanMode.周点检)
-                    {
-                        fm.SendHive("PD-09", "", "Weekly Maintenance", MachineDataDefine.m_CardID);
-                    }
-                    else if (fm.CurStopMode == frm_ModeSelect.enPlanMode.胶水称重)
-                    {
-                        fm.SendHive("PD-10", "", "Glue Weighing", MachineDataDefine.m_CardID);
-                    }
-                    else if (fm.CurStopMode == frm_ModeSelect.enPlanMode.LAD)
-                    {
-                        fm.SendHive("PD-11", "", "LAD", MachineDataDefine.m_CardID);
-                    }
-                    else if (fm.CurStopMode == frm_ModeSelect.enPlanMode.HashKey)
-                    {
-                        fm.SendHive("PD-15", "Hash Key Mismatch", "Hash Key Mismatch", MachineDataDefine.m_CardID);
-                    }
-                    else if (fm.CurStopMode == frm_ModeSelect.enPlanMode.Tuning_Debug_Material_Run)
-                    {
-                        fm.SendHive("PD-17", "Tuning/Debug Material Run", "Tuning/Debug Material Run", MachineDataDefine.m_CardID);
-                    }
-                    else if (fm.CurStopMode == frm_ModeSelect.enPlanMode.OnlineProcessing)
-                    {
-                        fm.SendHive("PD-100", "Offline Processing", "Offline Processing", MachineDataDefine.m_CardID);
-                    }
-                    else if (fm.CurStopMode == frm_ModeSelect.enPlanMode.其它)
-                    {
-                        fm.SendHive("PD-99", "Others", "Others", MachineDataDefine.m_CardID);
-                    }
-                    MachineDataDefine.m_CardID = "";
-                    m_CurStopMode = (enPlanMode)fm.CurStopMode;
-                    m_SelectWorkMode = frm_ModeSelect.enWorkMode.Planned_Downtime;
-                    //}
-                    //m_CurStopMode = (enPlanMode)fm.CurStopMode;
-                    //m_SelectWorkMode = frm_ModeSelect.enWorkMode.Planned_Downtime;
+                    needHeight = h;
                 }
             }
-
+            if (needHeight > 0)
+            {
+                toolStrip.Height = Math.Max(toolStrip.Height, needHeight + 4);
+            }
         }
 
-        private void pictureEdit1_Click(object sender, EventArgs e)
-        {
-            //pMachine.CloseCard();
-        }
+        #endregion
 
-        private void picUser_EditValueChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void picUser_MouseDown(object sender, MouseEventArgs e)
+        private void btnLogin_MouseDown(object sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Right)
             {
@@ -2051,76 +1460,6 @@ namespace Cowain_Form.FormView
 
         }
 
-        /// <summary>
-        /// 记录CCD的IO信号触发
-        /// </summary>
-        private void CCD_CheckedThread()
-        {
-            bool showLogBool = false;
-            while (true)
-            {
-                Thread.Sleep(30);
-                //是否启用CCD监控
-                if (MachineDataDefine.machineState.b_UseRecordCCDio && HardWareControl.getOutputIO(EnumParam_OutputIO.CCD相机触发拍照) != null)
-                {
-                    if (showLogBool != HardWareControl.getOutputIO(EnumParam_OutputIO.CCD相机触发拍照).GetValue())
-                    {
-                        showLogBool = !showLogBool;
-                        if (showLogBool)
-                            LogAuto.SaveCCD_IOLog(DateTime.Now.ToString() + $":触发CCD");
-                    }
-                }
-            }
-        }
-
-        private void toolStripSeparator1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void pictureEdit3_Click(object sender, EventArgs e)
-        {
-            //if (!MachineDataDefine.machineState.b_UseMesLogin)
-            //{
-            //    dia_Login_New m_LoginDlg = new dia_Login_New(ref MachineDataDefine.pMachine);
-            //    //dia_Login_Remote m_LoginDlg = new dia_Login_Remote(ref pMachine);
-            //    //------------
-            //    m_LoginDlg.ShowDialog();
-            //}
-            //else
-            //{
-            //dia_Login_New m_LoginDlg = new dia_Login_New(ref pMachine);
-            dia_Login_Remote m_LoginDlg = new dia_Login_Remote(ref MachineDataDefine.pMachine);
-            //------------
-            m_LoginDlg.ShowDialog();
-            //}
-            ////dia_Login m_LoginDlg = new dia_Login(ref pMachine);
-            //dia_Login_New m_LoginDlg = new dia_Login_New(ref pMachine);
-            ////dia_Login_Remote m_LoginDlg = new dia_Login_Remote(ref pMachine);
-            ////------------
-            //m_LoginDlg.ShowDialog();
-            #region 图标显示
-            if (MachineDataDefine.pMachine.m_LoginUser != Sys_Define.enPasswordType.UnLogin && MachineDataDefine.Authorizeis)
-            {
-                MachineDataDefine.Authorizeis = false;
-                btnSetting.Image = Cowain_AutoMotion.Properties.Resources.Setting_De_energized;
-                LogAuto.Notify("登录成功" + ":" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff") + $" User:{MachineDataDefine.Login_Name} Function:{MachineDataDefine.Login_Function} UID:{MachineDataDefine.Login_CardID} Authorize:{MachineDataDefine.Authorize_Name} Function:{MachineDataDefine.Authorize_Function} UID:{MachineDataDefine.Authorize_CardID} ", (int)MachineStation.主监控, LogLevel.Info);
-                // MachineDataDefine.msg = "登录成功" + ":" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff") + $" User:{MachineDataDefine.Login_Name} Function:{MachineDataDefine.Login_Function} UID:{MachineDataDefine.Login_CardID} Authorize:{MachineDataDefine.Authorize_Name} Function:{MachineDataDefine.Authorize_Function} UID:{MachineDataDefine.Authorize_CardID} ";
-                MachineDataDefine.msg = $" User:{MachineDataDefine.Login_Name} Function:{MachineDataDefine.Login_Function} UID:{MachineDataDefine.Login_CardID} Authorize:{MachineDataDefine.Authorize_Name} Function:{MachineDataDefine.Authorize_Function} UID:{MachineDataDefine.Authorize_CardID} ";
-            }
-            else
-            {
-                btnSetting.Image = Cowain_AutoMotion.Properties.Resources.Setting_Disabled;
-                LogAuto.Notify("登录失败" + ":" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff") + $" User:{MachineDataDefine.Login_Name} Function:{MachineDataDefine.Login_Function} UID:{MachineDataDefine.Login_CardID} Authorize:{MachineDataDefine.Authorize_Name} Function:{MachineDataDefine.Authorize_Function} UID:{MachineDataDefine.Authorize_CardID} ", (int)MachineStation.主监控, LogLevel.Info);
-                //   MachineDataDefine.msg = "登录失败" + ":" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff") + $" User:{MachineDataDefine.Login_Name} Function:{MachineDataDefine.Login_Function} UID:{MachineDataDefine.Login_CardID} Authorize:{MachineDataDefine.Authorize_Name} Function:{MachineDataDefine.Authorize_Function} UID:{MachineDataDefine.Authorize_CardID} ";
-                MachineDataDefine.msg = $" User:{MachineDataDefine.Login_Name} Function:{MachineDataDefine.Login_Function} UID:{MachineDataDefine.Login_CardID} Authorize:{MachineDataDefine.Authorize_Name} Function:{MachineDataDefine.Authorize_Function} UID:{MachineDataDefine.Authorize_CardID} ";
-            }
-            #endregion
-            ShowUserButton(MachineDataDefine.pMachine.m_LoginUser);
-            ChangForm(enformList.enHomeForm);
-            //m_LoginDlg.Close();
-            //-------------------------
-        }
     }
 
     public class MouseKeyBoardOperate

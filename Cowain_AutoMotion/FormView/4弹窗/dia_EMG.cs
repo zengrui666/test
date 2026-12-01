@@ -150,8 +150,6 @@ namespace Cowain_Form.FormView
         }
         private void frm_ErrorDlg_Load(object sender, EventArgs e)
         {
-            //新增内容
-            // frm_Main.formData.ChartTime1.StartError();
         }
 
         private void Btn_Ok_Click(object sender, EventArgs e)
@@ -226,11 +224,7 @@ namespace Cowain_Form.FormView
 
         private void dia_EMG_FormClosing(object sender, FormClosingEventArgs e)
         {
-            //新增内容
-            //frm_Main.formData.ChartTime1.StartWait();
-            //pMachine.m_Buzzer.SetIO(false);
             pMachine.ReMoveEmgStatus();
-            //this.Close();
         }
     }
 }

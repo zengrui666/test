@@ -117,12 +117,9 @@ namespace Cowain_Form.FormView
             toolTip1.SetToolTip(labCode, m_Error.m_strCDescript);
             labDetail.Text = m_Error.m_strCDescript;
             toolTip1.SetToolTip(labDetail, m_Error.m_strCDescript);
-            //labUser.Text = MachineDataDefine.m_LoginUserName.Trim();
             //状态开始时间
-            // DateTime stime = frm_Main.formData.ChartTime1.StatusTime;
             labSTime.Text = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
 
-            //label_station.Text = m_Error.
             int iErrorStationNo = m_Error.GetErrorStation();
             string strStCName = m_Error.GetErrorStationCName();
 
@@ -215,11 +212,6 @@ namespace Cowain_Form.FormView
         {
             if ((int)pMachine.m_LoginUser <= 1)
             {
-                #region
-                //
-
-                //dia_Login_New m_LoginDlg = new dia_Login_New(ref pMachine);
-                //if (m_LoginDlg.ShowDialog() == DialogResult.OK)
                 dia_Login_Remote m_LoginDlg = new dia_Login_Remote(ref pMachine);
                 if (m_LoginDlg.ShowDialog() == DialogResult.OK)
                 {
@@ -241,7 +233,6 @@ namespace Cowain_Form.FormView
                     }
                     else
                     {
-                        //labUser.Text = MachineDataDefine.Login_Name.Trim();
                         pMachine.NeedRef = true;
                         LogAuto.Notify("登录成功" + ":" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff") + $" User:{MachineDataDefine.Login_Name} Function:{MachineDataDefine.Login_Function} UID:{MachineDataDefine.Login_CardID} Authorize:{MachineDataDefine.Authorize_Name} Function:{MachineDataDefine.Authorize_Function} UID:{MachineDataDefine.Authorize_CardID} ", (int)MachineStation.主监控, LogLevel.Info);
                         MachineDataDefine.msg = $" User:{MachineDataDefine.Login_Name} Function:{MachineDataDefine.Login_Function} UID:{MachineDataDefine.Login_CardID} Authorize:{MachineDataDefine.Authorize_Name} Function:{MachineDataDefine.Authorize_Function} UID:{MachineDataDefine.Authorize_CardID} ";
@@ -251,88 +242,6 @@ namespace Cowain_Form.FormView
                 {
                     return;
                 }
-
-                #endregion
-
-                //------------
-                //HIVE.HIVEInstance.HiveSendMACHINESTATE(5, frm_Main.formError.ErrorUnit1.ErrorCode, frm_Main.formError.ErrorUnit1.ErrorMessage, frm_Main.formError.ErrorUnit1.ErrorType, false, MachineDataDefine.m_CardID);
-
-            }
-            else if ((int)pMachine.m_LoginUser > 1)
-            {
-
-                #region
-                //
-                //if (!MachineDataDefine.machineState.b_UseMesLogin)
-                //{
-                //    dia_Login_New m_LoginDlg = new dia_Login_New(ref pMachine);
-                //    if (m_LoginDlg.ShowDialog() == DialogResult.OK)
-                //    {
-                //        if (pMachine.m_LoginUser == Sys_Define.enPasswordType.UnLogin || MachineDataDefine.Login_Name.Trim().Equals(""))
-                //        {
-                //            MsgBoxHelper.DxMsgShowErr("登录失败！");
-                //            LogAuto.Notify("登录失败" + ":" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff") + $" User:{MachineDataDefine.Login_Name} Function:{MachineDataDefine.Login_Function} UID:{MachineDataDefine.Login_CardID} Authorize:{MachineDataDefine.Authorize_Name} Function:{MachineDataDefine.Authorize_Function} UID:{MachineDataDefine.Authorize_CardID} ", (int)MachineStation.主监控, LogLevel.Info);
-                //            return;
-                //        }
-                //        else if ((int)pMachine.m_LoginUser <= 1)
-                //        {
-                //            MsgBoxHelper.DxMsgShowErr("权限不够，请登录Level2或Level3用户！");
-                //            LogAuto.Notify("权限不够，请登录Level2或Level3用户" + ":" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff") + $" User:{MachineDataDefine.Login_Name} Function:{MachineDataDefine.Login_Function} UID:{MachineDataDefine.Login_CardID} Authorize:{MachineDataDefine.Authorize_Name} Function:{MachineDataDefine.Authorize_Function} UID:{MachineDataDefine.Authorize_CardID} ", (int)MachineStation.主监控, LogLevel.Info);
-                //            return;
-                //        }
-                //        else
-                //        {
-                //            labUser.Text = MachineDataDefine.Login_Name.Trim();
-                //            pMachine.NeedRef = true;
-                //            MachineDataDefine.msg = $" User:{MachineDataDefine.Login_Name} Function:{MachineDataDefine.Login_Function} UID:{MachineDataDefine.Login_CardID} Authorize:{MachineDataDefine.Authorize_Name} Function:{MachineDataDefine.Authorize_Function} UID:{MachineDataDefine.Authorize_CardID} ";
-                //            LogAuto.Notify("登录成功" + ":" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff") + $" User:{MachineDataDefine.Login_Name} Function:{MachineDataDefine.Login_Function} UID:{MachineDataDefine.Login_CardID} Authorize:{MachineDataDefine.Authorize_Name} Function:{MachineDataDefine.Authorize_Function} UID:{MachineDataDefine.Authorize_CardID} ", (int)MachineStation.主监控, LogLevel.Info);
-                //        }
-                //    }
-                //    else
-                //    {
-                //        return;
-                //    }
-                //}
-                #endregion
-                #region 
-                //else
-                //{
-                //    dia_Login_Remote m_LoginDlg = new dia_Login_Remote(ref pMachine);
-                //    if (m_LoginDlg.ShowDialog() == DialogResult.OK)
-                //    {
-                //        if (pMachine.m_LoginUser == Sys_Define.enPasswordType.UnLogin || MachineDataDefine.Login_Name.Trim().Equals(""))
-                //        {
-                //            MsgBoxHelper.DxMsgShowErr("登录失败！");
-                //            LogAuto.Notify("登录失败" + ":" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff") + $" User:{MachineDataDefine.Login_Name} Function:{MachineDataDefine.Login_Function} UID:{MachineDataDefine.Login_CardID} Authorize:{MachineDataDefine.Authorize_Name} Function:{MachineDataDefine.Authorize_Function} UID:{MachineDataDefine.Authorize_CardID} ", (int)MachineStation.主监控, LogLevel.Info);
-                //            return;
-                //        }
-                //        else if ((int)pMachine.m_LoginUser <= 1)
-                //        {
-                //            MsgBoxHelper.DxMsgShowErr("权限不够，请登录Level2或Level3用户！");
-                //            LogAuto.Notify("权限不够，请登录Level2或Level3用户" + ":" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff") + $" User:{MachineDataDefine.Login_Name} Function:{MachineDataDefine.Login_Function} UID:{MachineDataDefine.Login_CardID} Authorize:{MachineDataDefine.Authorize_Name} Function:{MachineDataDefine.Authorize_Function} UID:{MachineDataDefine.Authorize_CardID} ", (int)MachineStation.主监控, LogLevel.Info);
-                //            return;
-                //        }
-                //        else
-                //        {
-                //            labUser.Text = MachineDataDefine.Login_Name.Trim();
-                //            pMachine.NeedRef = true;
-                //            MachineDataDefine.msg = $" User:{MachineDataDefine.Login_Name} Function:{MachineDataDefine.Login_Function} UID:{MachineDataDefine.Login_CardID} Authorize:{MachineDataDefine.Authorize_Name} Function:{MachineDataDefine.Authorize_Function} UID:{MachineDataDefine.Authorize_CardID} ";
-                //            LogAuto.Notify("登录成功" + ":" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff") + $" User:{MachineDataDefine.Login_Name} Function:{MachineDataDefine.Login_Function} UID:{MachineDataDefine.Login_CardID} Authorize:{MachineDataDefine.Authorize_Name} Function:{MachineDataDefine.Authorize_Function} UID:{MachineDataDefine.Authorize_CardID} ", (int)MachineStation.主监控, LogLevel.Info);
-                //        }
-                //    }
-                //    else
-                //    {
-                //        return;
-                //    }
-                //}
-                #endregion
-                //------------
-                //HIVE.HIVEInstance.HiveSendMACHINESTATE(5, frm_Main.formError.ErrorUnit1.ErrorCode, frm_Main.formError.ErrorUnit1.ErrorMessage, frm_Main.formError.ErrorUnit1.ErrorType, false, MachineDataDefine.m_CardID);
-                //if (HIVEErrorDataCompelet)
-                //{
-                //    HIVEErrorDataCompelet = false;
-                //    HIVEControl.GetInstance().HIVESendMachineState(5, frm_Main.formError.ErrorUnit1.ErrorCode, frm_Main.formError.ErrorUnit1.ErrorMessage, frm_Main.formError.ErrorUnit1.ErrorType, MachineDataDefine.m_CardID);
-                //}
             }
             int iNextStep;
             if (m_iSlectet != m_Error.SloutionList.Count)
@@ -350,7 +259,6 @@ namespace Cowain_Form.FormView
                     pMachine.m_LightTowerR.SetIO(true);
                     pMachine.m_LightTowerY.SetIO(false);
                     pMachine.StopAuto();
-                    //frm_Main.formData.ChartTime1.StartWait();
                 }
                 else if (comboBox_Sloution.Text == "暂停(不需要清料)/Pause")
                 {
@@ -381,8 +289,6 @@ namespace Cowain_Form.FormView
                 }
                 else
                 {
-                    //pMachine.m_SgTower.TowerLight(clsMSignalTower.enTowerMode.enAutoRuning);
-                    //frm_Main.formData.ChartTime1.StartRun();
                 }
                 IsErrorDlgShow = false;
                 pMachine.ReMoveEmgStatus();

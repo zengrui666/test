@@ -103,7 +103,6 @@
             this.Name = "frm_Teach";
             this.Text = "frm_Teach";
             this.Load += new System.EventHandler(this.frm_Teach_Load);
-            this.Shown += new System.EventHandler(this.frm_Teach_Shown);
             this.VisibleChanged += new System.EventHandler(this.frm_Teach_VisibleChanged);
             this.tabControl1.ResumeLayout(false);
             this.ResumeLayout(false);

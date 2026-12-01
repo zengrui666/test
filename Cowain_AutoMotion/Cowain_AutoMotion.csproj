@@ -181,7 +181,6 @@
     <Compile Include="Flow\1AutoMachine\clsPointMove.cs" />
     <Compile Include="Flow\1AutoMachine\clsPointsMoveManage.cs" />
     <Compile Include="Flow\1AutoMachine\ConnectionControl.cs" />
-    <Compile Include="Flow\1AutoMachine\DispenserDataCheck.cs" />
     <Compile Include="Flow\1AutoMachine\EnumParam.cs" />
     <Compile Include="Flow\1AutoMachine\HardWareControl.cs" />
     <Compile Include="Flow\1AutoMachine\Local login.cs" />
@@ -203,7 +202,6 @@
     <Compile Include="Flow\2Work\RunnerIn.cs" />
     <Compile Include="Flow\2Work\MachineOneRunner\RunnerOut.cs" />
     <Compile Include="Flow\2Work\RunnerManager.cs" />
-    <Compile Include="Flow\3MESAndPDCA\clsPDCAPushClass.cs" />
     <Compile Include="Flow\3MESAndPDCA\MesMachineState.cs" />
     <Compile Include="Flow\3MESAndPDCA\MesPostData.cs" />
     <Compile Include="Flow\3MESAndPDCA\MESDataDefine.cs" />
@@ -211,16 +209,11 @@
     <Compile Include="Flow\3MESAndPDCA\POSTClass.cs" />
     <Compile Include="Flow\Common\Commons.cs" />
     <Compile Include="Flow\Common\CowainCharts.cs" />
-    <Compile Include="Flow\Common\CowainControls.cs">
-      <SubType>Component</SubType>
-    </Compile>
     <Compile Include="Flow\Common\ConvertHelper.cs" />
     <Compile Include="Flow\Common\JsonHelper.cs" />
     <Compile Include="Flow\Common\MessageBoxHelper.cs" />
-    <Compile Include="Flow\Common\Monitor.cs" />
     <Compile Include="Flow\Common\mySocket.cs" />
     <Compile Include="Flow\Common\MySqlSQLSugar.cs" />
-    <Compile Include="Flow\Common\OmronFins.cs" />
     <Compile Include="Flow\Hive\HIVEDataDefine.cs" />
     <Compile Include="Flow\Hive\HiveMachineState.cs" />
     <Compile Include="Flow\Hive\ZIPHelper.cs" />
@@ -246,18 +239,6 @@
     <Compile Include="Flow\MESAndHIVE\Flow\PDCA\PDCAFlow.cs" />
     <Compile Include="Flow\MESAndHIVE\Flow\PDCA\PDCAFlow_PDCAReadCode.cs" />
     <Compile Include="Flow\MESAndHIVE\Flow\PDCA\PDCAFlow_PDCAUploadImg.cs" />
-    <Compile Include="Flow\MESAndHIVE\FormView\DicControl.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="Flow\MESAndHIVE\FormView\DicControl.Designer.cs">
-      <DependentUpon>DicControl.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Flow\MESAndHIVE\FormView\MOperation.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Flow\MESAndHIVE\FormView\MOperation.Designer.cs">
-      <DependentUpon>MOperation.cs</DependentUpon>
-    </Compile>
     <Compile Include="Flow\MESAndHIVE\HashkeyGetSHA1.cs" />
     <Compile Include="Flow\MESAndHIVE\HTTPRequest.cs" />
     <Compile Include="Flow\MESAndHIVE\Tool\BaseNettyTCPClient.cs" />
@@ -304,23 +285,11 @@
     <Compile Include="FormView\4弹窗\dia_LADForm.Designer.cs">
       <DependentUpon>dia_LADForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormView\4弹窗\dia_LoginLocal.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormView\4弹窗\dia_LoginLocal.Designer.cs">
-      <DependentUpon>dia_LoginLocal.cs</DependentUpon>
-    </Compile>
     <Compile Include="FormView\4弹窗\dia_Login_Remote.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FormView\4弹窗\dia_Login_Remote.Designer.cs">
       <DependentUpon>dia_Login_Remote.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormView\4弹窗\dia_Pause.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormView\4弹窗\dia_Pause.designer.cs">
-      <DependentUpon>dia_Pause.cs</DependentUpon>
     </Compile>
     <Compile Include="FormView\4弹窗\dia_ShowModel.cs">
       <SubType>Form</SubType>
@@ -351,12 +320,6 @@
     </Compile>
     <Compile Include="FormView\4弹窗\frm_Maintenance.Designer.cs">
       <DependentUpon>frm_Maintenance.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormView\4弹窗\HoldCaCheWarm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormView\4弹窗\HoldCaCheWarm.Designer.cs">
-      <DependentUpon>HoldCaCheWarm.cs</DependentUpon>
     </Compile>
     <Compile Include="FormView\4弹窗\frm_ErrorDlg.cs">
       <SubType>Form</SubType>
@@ -449,12 +412,6 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.map</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="Flow\MESAndHIVE\FormView\DicControl.resx">
-      <DependentUpon>DicControl.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Flow\MESAndHIVE\FormView\MOperation.resx">
-      <DependentUpon>MOperation.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="FormView\3手动界面\frm_PointsManage.resx">
       <DependentUpon>frm_PointsManage.cs</DependentUpon>
     </EmbeddedResource>
@@ -468,14 +425,8 @@
     <EmbeddedResource Include="FormView\4弹窗\dia_LADForm.resx">
       <DependentUpon>dia_LADForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormView\4弹窗\dia_LoginLocal.resx">
-      <DependentUpon>dia_LoginLocal.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="FormView\4弹窗\dia_Login_Remote.resx">
       <DependentUpon>dia_Login_Remote.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormView\4弹窗\dia_Pause.resx">
-      <DependentUpon>dia_Pause.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormView\4弹窗\dia_ShowModel.resx">
       <DependentUpon>dia_ShowModel.cs</DependentUpon>
@@ -491,9 +442,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FormView\4弹窗\frm_Maintenance.resx">
       <DependentUpon>frm_Maintenance.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormView\4弹窗\HoldCaCheWarm.resx">
-      <DependentUpon>HoldCaCheWarm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormView\4弹窗\frm_ErrorDlg.resx">
       <DependentUpon>frm_ErrorDlg.cs</DependentUpon>

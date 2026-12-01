@@ -26,7 +26,6 @@ namespace Cowain_Form.FormView
             enIOView = 0,
             enValveView,
             enMototView,
-            //enTimerView,
             enParameterView,
             enMax,
         };
@@ -49,46 +48,8 @@ namespace Cowain_Form.FormView
             }
         }
 
-        private void frm_Teach_Shown(object sender, EventArgs e)
-        {
-            //tabControl1.SelectedIndex = 0;
-            //pFormView[(int)enFormView.enIOView].Show();
-            
-        }
-
-
         private void frm_Teach_VisibleChanged(object sender, EventArgs e)
         {
-            //if (this.Visible == false)
-            //{
-            //    //pMachine.m_IoVacPumpOn.SetIO(false);
-            //    for (int i = 0; i < pFormView.Length; i++)
-            //    {
-            //        if (pFormView[i] != null)
-            //        {
-            //            pFormView[i].Close();
-            //            pFormView[i] = null;
-            //        }                       
-            //    }
-            //}else {
-            //    pFormView[(int)enFormView.enIOView] = new frm_TeachIOView(ref pMachine);
-            //    pFormView[(int)enFormView.enValveView] = new frm_TeachValveView(ref pMachine);
-            //    pFormView[(int)enFormView.enMototView] = new frm_TeachMotorView(ref pMachine);
-            //  //  pFormView[(int)enFormView.enTimerView] = new frm_TeachTimerView(ref pMachine);
-            //    pFormView[(int)enFormView.enParameterView] = new frm_TeachParameter(ref pMachine);
-            //    for (int i = 0; i < pFormView.Length; i++)
-            //    {
-            //        pFormView[i].TopLevel = false;
-            //        pFormView[i].Parent = tabControl1.TabPages[i];
-            //        pFormView[i].ControlBox = false;
-            //        pFormView[i].Dock = System.Windows.Forms.DockStyle.Fill;
-            //        pFormView[i].Hide();
-            //    }
-            //    //---------------------------
-            //    tabControl1.SelectedIndex = 0;
-            //    pFormView[(int)enFormView.enIOView].Show();
-            //}
-
             ShowUserButton(pMachine.m_LoginUser);
         }
 
@@ -97,7 +58,6 @@ namespace Cowain_Form.FormView
             pFormView[(int)enFormView.enIOView] = new frm_TeachIOView(ref pMachine);
             pFormView[(int)enFormView.enValveView] = new frm_TeachValveView(ref pMachine);
             pFormView[(int)enFormView.enMototView] = new frm_TeachMotorView(ref pMachine);
-            //  pFormView[(int)enFormView.enTimerView] = new frm_TeachTimerView(ref pMachine);
             pFormView[(int)enFormView.enParameterView] = new frm_TeachParameter(ref pMachine);
             for (int i = 0; i < pFormView.Length; i++)
             {

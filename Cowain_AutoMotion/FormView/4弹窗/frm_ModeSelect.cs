@@ -149,9 +149,8 @@ namespace Cowain_Form.FormView
         /// <param name="errtype">错误类型</param>
         public void SendHive(string errorcode, string messgae, string errtype, string badge = "")
         {
-            // bool send = frm_Main.formData.ChartTime1.MalPlan();
             HIVEControl.GetInstance().HIVESendMachineState(4, errorcode, messgae, errtype, badge);
-            if (MachineDataDefine.machineState.b_UseHive )// && send)
+            if (MachineDataDefine.machineState.b_UseHive)
             {
                 HIVEControl.GetInstance().HIVESendErrorData(4,errorcode, errtype, messgae, DateTime.Now.AddMilliseconds(-new Random().Next(1000, 3000)), DateTime.Now, false, badge);
             }
@@ -281,69 +280,6 @@ namespace Cowain_Form.FormView
 
         private void labRunning_Click(object sender, EventArgs e)
         {
-
-            #region Cancel
-            //if (MsgBoxHelper.DxMsgShowQues("确定要将HIVE切换到Running吗？") == DialogResult.Yes)
-            //{
-            //    frm_PlanDoubleConfirm doubleConfm = new frm_PlanDoubleConfirm(ref pMachine);
-            //    doubleConfm.NeedSN = false;
-            //    doubleConfm.PlanType = "";
-            //    if (doubleConfm.ShowDialog() == DialogResult.OK)
-            //    {
-            //        m_CurMode = enWorkMode.Running;
-            //        this.DialogResult = DialogResult.OK;
-            //        MachineDataDefine.b_UseLAD = false;
-            //        MachineDataDefine.machineState.b_UseMes = true;
-
-
-
-            //        MachineDataDefine.hive_mac = Commons.GetMacAdd("HIVE");
-
-            //        if (MachineDataDefine.hive_mac == "00:00:00:00:00:00" || string.IsNullOrWhiteSpace(MachineDataDefine.hive_mac))
-            //        {
-            //            LogAuto.Notify("获取Mac地址:" + "00:00:00:00:00:00" + "-" + "操作卡号:" + MachineDataDefine.m_CardID + "_" + "历史状态:" + frm_Main.formData.ChartTime1.RunStatus + "_" + "当前状态:" + m_CurMode, (int)MachineStation.主监控, LogLevel.Info);
-            //            MachineDataDefine.NGmac = true;
-            //        }
-            //        else
-            //        {
-            //            LogAuto.Notify("获取Mac地址:" + MachineDataDefine.hive_mac + "-" + "操作卡号:" + MachineDataDefine.m_CardID + "_" + "历史状态:" + frm_Main.formData.ChartTime1.RunStatus + "_" + "当前状态:" + m_CurMode, (int)MachineStation.主监控, LogLevel.Info);
-            //        }
-            //        if (MachineDataDefine.machineState.b_UseMes)
-            //        {
-            //            Task.Run(() =>
-            //            {
-            //                Dictionary<string, string> datas = new Dictionary<string, string>();
-            //                MesPostData mesPostData = new MesPostData();
-            //                //获取软件哈希值
-            //                mesPostData.results = HIVEDataDefine.GetHashKey(ref datas);
-            //                if (datas.Count > 0)
-            //                {
-            //                    string str = "";
-            //                    foreach (string item in datas.Keys)
-            //                    {
-            //                        str = item + ": " + datas[item] + "\r\n";
-            //                    }
-            //                    pMachine.ErrorToMes("以下文件未找到或文件为空：\r\n" + str);
-            //                    return;
-            //                }
-            //                mesPostData.serial_Number = "SN";
-
-            //                MesResult mesResult = POSTClass.GetMesResult(mesPostData, CMDStep.CheckHashKey);
-
-            //                if (!mesResult.Result)
-            //                {
-            //                    pMachine.ErrorToMes(mesResult.RetMsg);
-            //                    return;
-            //                }
-            //            });
-            //        }
-            //    }
-
-
-            //    hashShowDelegate(false);
-            //}
-
-            #endregion
             if (!frm_Main.GetInstance().CheckHashKey()&& MachineDataDefine.machineState.b_UseMes)
             {
                 return;
