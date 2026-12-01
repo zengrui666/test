@@ -202,10 +202,7 @@
     <Compile Include="Machine\Process\RunnerIn.cs" />
     <Compile Include="Machine\Runners\MachineOneRunner\RunnerOut.cs" />
     <Compile Include="Machine\Process\RunnerManager.cs" />
-    <Compile Include="Mes\Legacy\MesMachineState.cs" />
-    <Compile Include="Mes\Legacy\MesPostData.cs" />
     <Compile Include="Mes\Legacy\MESDataDefine.cs" />
-    <Compile Include="Mes\Legacy\MesResult.cs" />
     <Compile Include="Mes\Legacy\POSTClass.cs" />
     <Compile Include="Shared\Commons.cs" />
     <Compile Include="Shared\CowainCharts.cs" />

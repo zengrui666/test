@@ -82,6 +82,7 @@ This is the core pattern to understand before touching machine logic:
 - `DataBaseData\MESType\{MES,HIVE}` holds data-field template text files read by `MESDataDefine.readMESAndHIVEDataType`.
 - `Mes\Hive\HIVE.cs` is the singleton that uploads machine data/state/errors to HIVE (via `lixun_upload_HIVE`), writes logs under `D:\DATA\HIVE Log\` / `D:\DATA\HIVE记录\`, and tracks product in/out timestamps for CT. `Chart\Chart\ChartTime.cs` persists run status to `C:\Hive\LatestHiveState.ini` and raises status changes consumed by HIVE reporting.
 - MySQL access uses SqlSugar (`Infrastructure\Data\MySqlSQLSugar.cs`); connection settings come from `MachineCfgS` (`MySQLIP`, `MySQLUserID`, ...), not from `App.config`'s `connString`.
+- `Mes\Legacy` now only holds `MESDataDefine.cs` (tokens/station/hash config) and `POSTClass.cs` (PDCA upload queue). `Alignment` still calls `POSTClass.AddCMD/getResult` for the PDCA step because `RequestConfig\PDCA` is empty and the new `PDCAFlow` is not configured; do not delete `POSTClass` until that migration is verified on the machine.
 
 ### Supporting projects
 
