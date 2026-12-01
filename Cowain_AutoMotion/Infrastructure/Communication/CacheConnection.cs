@@ -1,13 +1,11 @@
-﻿using Chart;
-using Cowain_AutoMotion.Flow;
-using Cowain_AutoMotion.Flow.Common;
-using Cowain_AutoMotion.Flow.MySqlData;
-using Cowain_Form.FormView;
-using Cowain_Machine;
-using Cowain_Machine.Flow;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
+using Chart;
 using MotionBase;
 using Newtonsoft.Json;
-using Post;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,10 +14,10 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using static Chart.ChartTime;
-using static Cowain_AutoMotion.SQLSugarHelper;
-using static Cowain_Machine.Flow.MErrorDefine;
+using static Cowain_AutoMotion.Infrastructure.SQLSugarHelper;
+using static Cowain_AutoMotion.Machine.MErrorDefine;
 
-namespace Cowain_AutoMotion
+namespace Cowain_AutoMotion.Infrastructure
 {
     public class CacheConnection
     {

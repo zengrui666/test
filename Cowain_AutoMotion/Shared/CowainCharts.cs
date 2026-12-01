@@ -1,9 +1,14 @@
+using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using Charting = System.Windows.Forms.DataVisualization.Charting;
 
-namespace Cowain_Charts
+namespace Cowain_AutoMotion.Shared
 {
     /// <summary>
     /// Lightweight adapter used by the migrated screens. It keeps the old

@@ -1,33 +1,29 @@
-﻿using System;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Data;
 using System.Runtime.InteropServices;
 using MotionBase;
-using Cowain_Form.FormView;
-using ToolTotal_1;
-using Cowain_AutoMotion.Flow;
 using System.Threading.Tasks;
 using Chart;
 using System.Windows.Forms;
-using Cowain;
-using Cowain_AutoMotion.FormView;
-using static Cowain_Machine.Flow.MErrorDefine;
+using static Cowain_AutoMotion.Machine.MErrorDefine;
 using System.Threading;
-using Cowain_AutoMotion.Flow.Hive;
 using System.Net.NetworkInformation;
-using Cowain_AutoMotion;
 using Cowain_AutoMachine.Flow.IO_Cylinder_Motor;
 using Cowain_AutoMachine.Flow.IO_Cylinder;
 using OpenOffice_Connect;
 using System.Reflection;
-using Cowain_AutoMotion.Flow.MESAndHIVE.Control;
 using static Chart.ChartTime;
-using static Cowain_Form.FormView.frm_Main;
-using Cowain_AutoMotion.Flow._2Work;
+using static Cowain_AutoMotion.UI.frm_Main;
 
-namespace Cowain_Machine.Flow
+namespace Cowain_AutoMotion.Machine
 {
     public class clsMachine : Base
     {

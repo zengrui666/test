@@ -1,9 +1,8 @@
-﻿using Cowain_AutoMotion;
-using Cowain_AutoMotion.Flow;
-using Cowain_AutoMotion.Flow._3MESAndPDCA;
-using Cowain_Form.FormView;
-using Cowain_Machine;
-using Cowain_Machine.Flow;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -12,9 +11,8 @@ using System.Net;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using ToolTotal_1;
 
-namespace Post
+namespace Cowain_AutoMotion.Mes
 {
     public enum CMDStep
     {

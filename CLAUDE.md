@@ -42,7 +42,7 @@ There is no lint or test command.
 
 ### Parameter persistence
 
-`Infrastructure\Data\JsonHelper.cs` is the base for parameter classes. Each class is serialized to `DataBaseData\CowainConfig\ParamFile\<ClassName>.json` and mirrored to a `开机备份` (boot backup) subfolder; `ReadParams()` offers to restore the backup if the main JSON fails to deserialize. `SettingData` is stored instead under `Access Control`. `MachineDataDefine` (class `Cowain_Machine.MachineDataDefine`) is the global static hub: feature switches (`machineState`), machine/MySQL/LAD config (`MachineCfgS`), runtime flags (`pause`, `IsAutoing`, `IsMainFormLoading`, `machineDatas`, ...). Global mutable statics are the normal cross-thread communication mechanism here.
+`Infrastructure\Data\JsonHelper.cs` is the base for parameter classes. Each class is serialized to `DataBaseData\CowainConfig\ParamFile\<ClassName>.json` and mirrored to a `开机备份` (boot backup) subfolder; `ReadParams()` offers to restore the backup if the main JSON fails to deserialize. `SettingData` is stored instead under `Access Control`. `MachineDataDefine` (class `Cowain_AutoMotion.Machine.MachineDataDefine`) is the global static hub: feature switches (`machineState`), machine/MySQL/LAD config (`MachineCfgS`), runtime flags (`pause`, `IsAutoing`, `IsMainFormLoading`, `machineDatas`, ...). Global mutable statics are the normal cross-thread communication mechanism here.
 
 ### Hardware description and IO lookup
 
@@ -93,7 +93,7 @@ This is the core pattern to understand before touching machine logic:
 ## Repo conventions and gotchas
 
 - The main project is an old-style (non-SDK) `.csproj`. **Only files explicitly listed in `Cowain_AutoMotion.csproj` are compiled.** When adding a `.cs` file, add it (and any `.resx`/`Designer.cs` pair) to the csproj.
-- Several classes retain namespaces from the older `Cowain_AutoDispenser` product (e.g. `Cowain_AutoDispenser.MESAndHIVE`, `Cowain_AutoDispenser.FormView._4`). The namespace does not reliably indicate the folder.
+- Namespaces are unified per layer: `Cowain_AutoMotion.UI`, `.Machine`, `.Mes`, `.Infrastructure`, `.Shared`. A file's namespace must match its top-level folder; the root `Cowain_AutoMotion` namespace is only used by `Program.cs` and `Properties`.
 - Many paths are hard-coded or derived from the build-output suffix; `D:\DATA\...`, `C:\Hive\...`, `D:\Cowain_AutoDispenser\...` (in `DataSet.xml`) are legacy and may not exist on a development machine. Avoid "fixing" them globally without checking all call sites.
 - `.vs\`, `bin\` and `obj\` exist on disk but are git-ignored. `bin\x64\Debug` is 600+ MB and holds the third-party DLLs required at runtime — do not "clean" it wholesale and do not run `git clean -xdf`. The runtime database is `DataBaseData\Machine.mdb`; `Machine_量产IO点.mdb` is a legacy variant, not the active DB.
 - `RequestConfig\{ICT,GTK,HIVE,PDCA}` and `DataBaseData\MESType\{MES,HIVE}` are loaded **wholesale**: every file in the folder becomes an API/data definition keyed by file name. Do not leave stray/duplicate files there or rename one without checking the flow code.

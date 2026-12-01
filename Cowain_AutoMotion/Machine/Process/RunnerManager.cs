@@ -1,4 +1,8 @@
-﻿using Cowain_Machine;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
 using MotionBase;
 using System;
 using System.Collections.Generic;
@@ -6,7 +10,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Cowain_AutoMotion
+namespace Cowain_AutoMotion.Machine
 {
     public class RunnerManager : Base
     {
@@ -18,17 +22,17 @@ namespace Cowain_AutoMotion
             if (station == "1")
             {
                 PlcRunnerIn workProcess_PlcRunnerIn;
-                workProcess_PlcRunnerIn = new Cowain_AutoMotion.PlcRunnerIn(this);
+                workProcess_PlcRunnerIn = new Cowain_AutoMotion.Machine.PlcRunnerIn(this);
                 AddBase(ref workProcess_PlcRunnerIn.m_NowAddress);
                 RunnerOut workProcess_RunnerOut;
-                workProcess_RunnerOut = new Cowain_AutoMotion.RunnerOut(this);
+                workProcess_RunnerOut = new Cowain_AutoMotion.Machine.RunnerOut(this);
                 AddBase(ref workProcess_RunnerOut.m_NowAddress);
 
                 //单机模式
                 if (!MachineDataDefine.machineState.b_SignalMode)
                 {
                     RunnerOutBuffer workProcess_RunnerOutBuffer;
-                    workProcess_RunnerOutBuffer = new Cowain_AutoMotion.RunnerOutBuffer(this);
+                    workProcess_RunnerOutBuffer = new Cowain_AutoMotion.Machine.RunnerOutBuffer(this);
                     AddBase(ref workProcess_RunnerOutBuffer.m_NowAddress);
                 }
             }
@@ -38,10 +42,10 @@ namespace Cowain_AutoMotion
                 workProcess_OutPlcRunnerIn = new OutPlcRunnerIn(this);
                 AddBase(ref workProcess_OutPlcRunnerIn.m_NowAddress);
                 OutRunnerOut workProcess_OutRunnerOut;
-                workProcess_OutRunnerOut = new Cowain_AutoMotion.OutRunnerOut(this);
+                workProcess_OutRunnerOut = new Cowain_AutoMotion.Machine.OutRunnerOut(this);
                 AddBase(ref workProcess_OutRunnerOut.m_NowAddress);
                 RunnerInBuffer workProcess_RunnerInBuffer;
-                workProcess_RunnerInBuffer = new Cowain_AutoMotion.RunnerInBuffer(this);
+                workProcess_RunnerInBuffer = new Cowain_AutoMotion.Machine.RunnerInBuffer(this);
                 AddBase(ref workProcess_RunnerInBuffer.m_NowAddress);
             }
         }

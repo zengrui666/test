@@ -1,5 +1,8 @@
-﻿using Cowain_AutoMotion;
-using Cowain_Machine.Flow;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
 using System;
 using System.Collections.Generic;
 using System.IO.Ports;
@@ -7,7 +10,7 @@ using System.Linq;
 using System.Text;
 using System.Windows.Forms;
 
-namespace Cowain_AutoMotion
+namespace Cowain_AutoMotion.Infrastructure
 {
     public class RS232
     {

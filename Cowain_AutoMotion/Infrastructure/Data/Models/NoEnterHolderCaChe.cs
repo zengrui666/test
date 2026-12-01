@@ -1,11 +1,16 @@
-﻿using SqlSugar;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
+using SqlSugar;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Cowain_AutoMotion.Flow.MySqlData
+namespace Cowain_AutoMotion.Infrastructure
 {
     /// <summary>
     /// 未进站

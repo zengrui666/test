@@ -1,10 +1,15 @@
+using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Cowain_AutoDispenser.MESAndHIVE
+namespace Cowain_AutoMotion.Mes
 {
     /// <summary>
     /// MES与HIVE接口请求信息

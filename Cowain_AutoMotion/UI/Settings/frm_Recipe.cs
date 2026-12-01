@@ -1,18 +1,17 @@
-﻿using System;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
+using System;
 using System.Windows.Forms;
-using Cowain_Machine.Flow;
 using MotionBase;
-using Cowain_AutoMotion.Flow;
-using Cowain;
 using System.Threading;
-using Cowain_AutoMotion.Flow.Hive;
-using Cowain_AutoMotion;
-using Cowain_Machine;
 using Chart;
 using static Chart.ChartTime;
 using System.Threading.Tasks;
 
-namespace Cowain_Form.FormView
+namespace Cowain_AutoMotion.UI
 {
     public partial class frm_Recipe : Form
     {

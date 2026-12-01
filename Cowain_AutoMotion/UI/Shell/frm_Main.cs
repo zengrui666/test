@@ -1,4 +1,9 @@
-﻿using System;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -9,28 +14,17 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using MotionBase;
 using ToolTotal;
-using Cowain_AutoMotion.FormView;
 using Chart;
 using System.Threading;
 using System.Reflection;
 using System.Diagnostics;
-using Cowain_AutoMotion.Flow;
-using Cowain;
-using ReadAndWriteConfig;
-using Cowain_AutoMotion;
 using System.Runtime.InteropServices;
-using Cowain_AutoMotion.Flow.Hive;
-using Cowain_Machine.Flow;
-using Cowain_Machine;
 using static Chart.ChartTime;
-using Cowain_AutoMotion.Flow.MESAndHIVE.Control;
-using Cowain_AutoDispenser.MESAndHIVE;
-using Cowain_AutoMotion.Flow._2Work;
 using HarmonyLib;
 using static MotionBase.Base;
-using static Cowain_Machine.Flow.MErrorDefine;
+using static Cowain_AutoMotion.Machine.MErrorDefine;
 
-namespace Cowain_Form.FormView
+namespace Cowain_AutoMotion.UI
 {
     public partial class frm_Main : Form
     {
@@ -64,7 +58,7 @@ namespace Cowain_Form.FormView
         /// <summary>
         /// 最新一级界面
         /// </summary>
-        private Form[] pFormView = new Form[(int)(enformList.enMax)];
+        private Form[] pFormView = new Form[(int)(MainViewPage.enMax)];
         /// <summary>
         /// 异常报警弹窗
         /// </summary>
@@ -90,15 +84,15 @@ namespace Cowain_Form.FormView
         //public ChartTime.MachineStatus MSignalTowerstatus = ChartTime.MachineStatus.running;
         public List<Control> control = new List<Control>(); //所有控件
         SynchronizationContext _context;
-        public enum enformList
+        public enum MainViewPage
         {
             enHomeForm = 0,
             enSettingForm,
             enMax,
         };
-        public static Dictionary<enformList, Form> FormList = new Dictionary<enformList, Form>();
-        public static Dictionary<enformList, Form> ShowList = new Dictionary<enformList, Form>();
-        public static Dictionary<enformList, ToolStripButton> FormButtonList = new Dictionary<enformList, ToolStripButton>();
+        public static Dictionary<MainViewPage, Form> FormList = new Dictionary<MainViewPage, Form>();
+        public static Dictionary<MainViewPage, Form> ShowList = new Dictionary<MainViewPage, Form>();
+        public static Dictionary<MainViewPage, ToolStripButton> FormButtonList = new Dictionary<MainViewPage, ToolStripButton>();
         /// <summary>
         /// 当前物料状态
         /// </summary>
@@ -172,7 +166,7 @@ namespace Cowain_Form.FormView
         /// <summary>
         /// 上一次点击的按钮，用于切换按钮图标
         /// </summary>
-        private enformList m_LastSelect = enformList.enHomeForm;
+        private MainViewPage m_LastSelect = MainViewPage.enHomeForm;
         /// <summary>
         /// 矫正速度OR 复检重量
         /// </summary>
@@ -254,18 +248,18 @@ namespace Cowain_Form.FormView
         #region 自定义方法
         public frm_Main()
         {
-            Cowain_AutoMotion.Alignment.ShowshowHealth += showHealthForm;
-            Cowain_AutoMotion.RunnerIn.ShowshowHealth += showHealthForm;
-            Cowain_AutoMotion.RunnerOut.ShowshowHealth += showHealthForm;
-            Cowain_AutoMotion.OutRunnerOut.ShowshowHealth += showHealthForm;
-            Cowain_AutoMotion.RunnerOutBuffer.ShowshowHealth += showHealthForm;
-            Cowain_AutoMotion.OutPlcRunnerIn.ShowshowHealth += showHealthForm;
+            Cowain_AutoMotion.Machine.Alignment.ShowshowHealth += showHealthForm;
+            Cowain_AutoMotion.Machine.RunnerIn.ShowshowHealth += showHealthForm;
+            Cowain_AutoMotion.Machine.RunnerOut.ShowshowHealth += showHealthForm;
+            Cowain_AutoMotion.Machine.OutRunnerOut.ShowshowHealth += showHealthForm;
+            Cowain_AutoMotion.Machine.RunnerOutBuffer.ShowshowHealth += showHealthForm;
+            Cowain_AutoMotion.Machine.OutPlcRunnerIn.ShowshowHealth += showHealthForm;
             AppDomain.CurrentDomain.UnhandledException += CurrentDomain_UnhandledException;
             ChartTime.txtMachineStatus += DoHIVE;
             Application.ThreadException += new System.Threading.ThreadExceptionEventHandler(Application_ThreadException);
             Form.CheckForIllegalCrossThreadCalls = false;  //開放UI之Thread可被跨執行緒存取UI            
                                                            //---------------------------------------
-            MachineDataDefine.FormVisibled = new bool[(int)(enformList.enMax)];
+            MachineDataDefine.FormVisibled = new bool[(int)(MainViewPage.enMax)];
             MachineDataDefine.pMachine = new clsMachine();
             MachineDataDefine.pMachine.pfrmMain = this;
             frm_Recipe.GetInstance().LoadConfig();
@@ -453,42 +447,42 @@ namespace Cowain_Form.FormView
             #endregion
             //---------------------
             HomeForm hfm = new HomeForm(ref MachineDataDefine.pMachine);
-            pFormView[(int)enformList.enHomeForm] = hfm;
+            pFormView[(int)MainViewPage.enHomeForm] = hfm;
 
-            pFormView[(int)enformList.enSettingForm] = new SettingForm(MachineDataDefine.pMachine);
+            pFormView[(int)MainViewPage.enSettingForm] = new SettingForm(MachineDataDefine.pMachine);
 
             ToolStripButton[] pToolstrip = {btnHome, btnSetting};
             for (int i = 0; i < pFormView.Length; i++)
             {
-                FormList.Add((enformList)i, pFormView[i]);
-                FormList[(enformList)i].MdiParent = this;
+                FormList.Add((MainViewPage)i, pFormView[i]);
+                FormList[(MainViewPage)i].MdiParent = this;
                 // 不用 WindowState=Maximized：最大化 MDI 子窗体会在主窗体客户区右上角
                 // 画出 最小化/还原/关闭 按钮，压住工具栏右侧控件。
                 // 子窗体本身是 FormBorderStyle.None，用 Dock=Fill 撑满客户区，效果相同且无按钮。
-                FormList[(enformList)i].Dock = DockStyle.Fill;
-                FormButtonList.Add((enformList)i, pToolstrip[i]);
+                FormList[(MainViewPage)i].Dock = DockStyle.Fill;
+                FormButtonList.Add((MainViewPage)i, pToolstrip[i]);
             }
             //******************************************************************
             if (m_bNomalMode)
             {
                 ShowUserButton(Sys_Define.enPasswordType.UnLogin);
             }
-            ChangForm(enformList.enHomeForm);
+            ChangForm(MainViewPage.enHomeForm);
             m_bShowViewOK = true;
         }
 
-        private void ChangForm(enformList enFormName)
+        private void ChangForm(MainViewPage enFormName)
         {
             if (MachineDataDefine.IsFormChanging)
                 return;
             MachineDataDefine.IsFormChanging = true;
             //DelayMS(50);
             int Widths = 0, Heights = 0, Widths2 = 0, Heights2 = 0; ;
-            int iMax = Convert.ToInt16(enformList.enMax);
+            int iMax = Convert.ToInt16(MainViewPage.enMax);
             for (int i = 0; i < iMax; i++)
             {
-                FormList[(enformList)i].Hide();
-                FormButtonList[(enformList)i].Checked = false;
+                FormList[(MainViewPage)i].Hide();
+                FormButtonList[(MainViewPage)i].Checked = false;
             }
             if (ShowList.Count > 0)
             {
@@ -497,10 +491,10 @@ namespace Cowain_Form.FormView
             //图标切换
             switch (m_LastSelect)
             {
-                case enformList.enHomeForm:
+                case MainViewPage.enHomeForm:
                     btnHome.Image = Cowain_AutoMotion.Properties.Resources.Home_De_energized;
                     break;
-                case enformList.enSettingForm:
+                case MainViewPage.enSettingForm:
                     btnSetting.Image = Cowain_AutoMotion.Properties.Resources.Setting_De_energized;
                     break;
                 default:
@@ -509,13 +503,13 @@ namespace Cowain_Form.FormView
 
             switch (enFormName)
             {
-                case enformList.enHomeForm:
+                case MainViewPage.enHomeForm:
                     btnHome.Image = Cowain_AutoMotion.Properties.Resources.Home_Energized;
-                    m_LastSelect = enformList.enHomeForm;
+                    m_LastSelect = MainViewPage.enHomeForm;
                     break;
-                case enformList.enSettingForm:
+                case MainViewPage.enSettingForm:
                     btnSetting.Image = Cowain_AutoMotion.Properties.Resources.Setting_Energized;
-                    m_LastSelect = enformList.enSettingForm;
+                    m_LastSelect = MainViewPage.enSettingForm;
                     break;
                 default:
                     break;
@@ -523,7 +517,7 @@ namespace Cowain_Form.FormView
 
             //------------------------------------
             FormList[enFormName].Dock = DockStyle.Fill;
-            if (enFormName == enformList.enSettingForm)
+            if (enFormName == MainViewPage.enSettingForm)
             {
                 SettingForm settingForm = (SettingForm)FormList[enFormName];
             }
@@ -625,7 +619,7 @@ namespace Cowain_Form.FormView
                                 MachineDataDefine.pMachine.myErrorStack.Clear();
                                 pErrDlg = null;
                             }
-                            ChangForm(enformList.enHomeForm);
+                            ChangForm(MainViewPage.enHomeForm);
                             dia_EMG pEmgDlg = new dia_EMG(ref MachineDataDefine.pMachine, dia_EMG.dia_ShowStatus.enShowEMG);
                             pEmgDlg.ShowDialog();
                             //MachineDataDefine.MachineControlS.IsAlarmShow = true;
@@ -646,7 +640,7 @@ namespace Cowain_Form.FormView
                         break;
                     case WM_HomeCompleted:
                         {
-                            //ChangForm(enformList.enAutoForm);
+                            //ChangForm(MainViewPage.enAutoForm);
                         }
                         break;
                     case WM_DoorisNotClosed:
@@ -785,7 +779,7 @@ namespace Cowain_Form.FormView
 
                             showstate.ShowDialog();
                             ChangeRunPic(enRunstate.enRunning);
-                            ChangForm(enformList.enHomeForm);
+                            ChangForm(MainViewPage.enHomeForm);
                         }
                         break;
                     case WM_MalStop:
@@ -795,7 +789,7 @@ namespace Cowain_Form.FormView
                         ChangeRunPic(enRunstate.enPause);
                         break;
                     case WM_ChangeToHome:
-                        ChangForm(enformList.enHomeForm);
+                        ChangForm(MainViewPage.enHomeForm);
                         break;
                 }
             }
@@ -862,14 +856,14 @@ namespace Cowain_Form.FormView
                 btnLogin.Text = JudgeLanguage.JudgeLag("登录");
                 #endregion
             }
-            SettingForm fm = pFormView[(int)enformList.enSettingForm] as SettingForm;
+            SettingForm fm = pFormView[(int)MainViewPage.enSettingForm] as SettingForm;
             if (fm != null)
             {
                 fm.SetUserButton(enLoginType);
             }
 
             //----------------------
-            //ChangForm(enformList.enHomeForm);
+            //ChangForm(MainViewPage.enHomeForm);
         }
 
         private void CheckMachineError()
@@ -1025,12 +1019,12 @@ namespace Cowain_Form.FormView
 
         private void btnSetting_Click(object sender, EventArgs e)
         {
-            ChangForm(enformList.enSettingForm);
+            ChangForm(MainViewPage.enSettingForm);
         }
 
         private void btnHome_Click(object sender, EventArgs e)
         {
-            ChangForm(enformList.enHomeForm);
+            ChangForm(MainViewPage.enHomeForm);
         }
 
         private void btnStart_Click(object sender, EventArgs e)
@@ -1340,7 +1334,7 @@ namespace Cowain_Form.FormView
                     LogAuto.Notify("退出登录" + ":" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff") + $" User:{MachineDataDefine.Login_Name} Function:{MachineDataDefine.Login_Function} UID:{MachineDataDefine.Login_CardID} Authorize:{MachineDataDefine.Authorize_Name} Function:{MachineDataDefine.Authorize_Function} UID:{MachineDataDefine.Authorize_CardID} ", (int)MachineStation.主监控, LogLevel.Info);
                     string ss = $" User:{MachineDataDefine.Login_Name} Function:{MachineDataDefine.Login_Function} UID:{MachineDataDefine.Login_CardID} Authorize:{MachineDataDefine.Authorize_Name} Function:{MachineDataDefine.Authorize_Function} UID:{MachineDataDefine.Authorize_CardID} ";
                     MachineDataDefine.msg = ss;
-                    ChangForm(enformList.enHomeForm);
+                    ChangForm(MainViewPage.enHomeForm);
                     ShowUserButton(MachineDataDefine.pMachine.m_LoginUser);
                 }
                 else
@@ -1382,7 +1376,7 @@ namespace Cowain_Form.FormView
             }
             #endregion
             ShowUserButton(MachineDataDefine.pMachine.m_LoginUser);
-            ChangForm(enformList.enHomeForm);
+            ChangForm(MainViewPage.enHomeForm);
             //m_LoginDlg.Close();
             //-------------------------
         }

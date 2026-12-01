@@ -1,5 +1,8 @@
-﻿using Cowain;
-using Cowain_Machine;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
 using MotionBase;
 using System;
 using System.Collections.Generic;
@@ -11,9 +14,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using static Cowain_AutoMotion.SQLSugarHelper;
+using static Cowain_AutoMotion.Infrastructure.SQLSugarHelper;
 
-namespace Cowain_AutoMotion
+namespace Cowain_AutoMotion.UI
 {
     public partial class frm_PointsManage : Form
     {

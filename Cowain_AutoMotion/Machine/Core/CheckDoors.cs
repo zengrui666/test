@@ -1,4 +1,8 @@
-﻿using Cowain_Machine;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
 using MotionBase;
 using System;
 using System.Collections.Generic;
@@ -7,7 +11,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Cowain_AutoMotion
+namespace Cowain_AutoMotion.Machine
 {
     public class CheckDoors
     {

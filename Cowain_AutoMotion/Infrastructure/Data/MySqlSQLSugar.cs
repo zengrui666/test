@@ -1,4 +1,8 @@
-﻿using Cowain_Machine;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
 using MySql.Data.MySqlClient;
 using SqlSugar;
 using System;
@@ -9,7 +13,7 @@ using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Cowain_AutoMotion.Flow.Common
+namespace Cowain_AutoMotion.Infrastructure
 {
     public class MySqlSQLSugar
     {

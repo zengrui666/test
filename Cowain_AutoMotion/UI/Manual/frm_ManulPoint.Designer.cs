@@ -1,4 +1,9 @@
-﻿namespace Cowain_Form.FormView
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
+namespace Cowain_AutoMotion.UI
 {
     partial class frm_ManulPoint
     {

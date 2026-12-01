@@ -1,4 +1,9 @@
-﻿using System;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -6,23 +11,16 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using Cowain_Machine.Flow;
 using System.Threading;
 using MotionBase;
 using System.Threading.Tasks;
 using System.Net.NetworkInformation;
 using System.Diagnostics;
-using Cowain_AutoMotion.Flow;
-using Cowain_AutoMotion.Flow.Hive;
 using Chart;
-using Cowain_Machine;
-using Cowain_AutoMotion;
-using Cowain;
-using Cowain_AutoMotion.Flow.MESAndHIVE.Control;
 using static Chart.ChartTime;
-using static Cowain_Form.FormView.frm_Main;
+using static Cowain_AutoMotion.UI.frm_Main;
 
-namespace Cowain_Form.FormView
+namespace Cowain_AutoMotion.UI
 {
     public partial class dia_EMG : Form
     {

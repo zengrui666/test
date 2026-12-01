@@ -1,29 +1,24 @@
-﻿using System;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Linq;
 using System.Windows.Forms;
-using Cowain_Machine.Flow;
-using Cowain_AutoMotion;
-using Cowain;
-using ReadAndWriteConfig;
-using Cowain_AutoMotion.Flow;
-using static Cowain_AutoMotion.SQLSugarHelper;
+using static Cowain_AutoMotion.Infrastructure.SQLSugarHelper;
 using System.Reflection;
 using MotionBase;
 using Chart;
 using System.Linq.Expressions;
-using Cowain_Machine;
-using Cowain_AutoDispenser.FormView._4弹窗;
 using System.IO;
-using static Cowain_AutoMotion.Flow.Common.MySqlSQLSugar;
-using Cowain_AutoMotion.Flow.Common;
-using Cowain_AutoMotion.Flow.MySqlData;
-using Cowain_AutoMotion.Flow._2Work;
+using static Cowain_AutoMotion.Infrastructure.MySqlSQLSugar;
 
-namespace Cowain_Form.FormView
+namespace Cowain_AutoMotion.UI
 {
 
 
@@ -42,7 +37,7 @@ namespace Cowain_Form.FormView
 
 
         DataTable m_ParamTable = new DataTable();
-        public enum enformList
+        public enum SettingPage
         {
             None = 0,
             enRecipeForm,
@@ -51,7 +46,7 @@ namespace Cowain_Form.FormView
             enMax,
         };
 
-        private Form[] pFormView = new Form[(int)(enformList.enMax)];
+        private Form[] pFormView = new Form[(int)(SettingPage.enMax)];
 
         #endregion
 
@@ -114,7 +109,7 @@ namespace Cowain_Form.FormView
             fmRecipe.Dock = DockStyle.Fill;
             fmRecipe.FormBorderStyle = FormBorderStyle.None;
             TabPage胶路参数.Controls.Add(fmRecipe);
-            pFormView[(int)enformList.enRecipeForm] = fmRecipe;
+            pFormView[(int)SettingPage.enRecipeForm] = fmRecipe;
 
             //设备参数
             frm_Teach fmTeach = new frm_Teach(ref pMachine);
@@ -122,7 +117,7 @@ namespace Cowain_Form.FormView
             fmTeach.Dock = DockStyle.Fill;
             fmTeach.FormBorderStyle = FormBorderStyle.None;
             TabPage设备参数.Controls.Add(fmTeach);
-            pFormView[(int)enformList.enTeachForm] = fmTeach;
+            pFormView[(int)SettingPage.enTeachForm] = fmTeach;
 
             //手动
             frm_Manul fmManul = new frm_Manul(ref pMachine);
@@ -130,7 +125,7 @@ namespace Cowain_Form.FormView
             fmManul.Dock = DockStyle.Fill;
             fmManul.FormBorderStyle = FormBorderStyle.None;
             TabPage手动.Controls.Add(fmManul);
-            pFormView[(int)enformList.enManulForm] = fmManul;
+            pFormView[(int)SettingPage.enManulForm] = fmManul;
         }
 
         private void ShowUserButton(Sys_Define.enPasswordType enLoginType)
@@ -232,7 +227,7 @@ namespace Cowain_Form.FormView
             {
                 return;
             }
-            for (int i = 0; i < (int)enformList.enMax; i++)
+            for (int i = 0; i < (int)SettingPage.enMax; i++)
             {
                 if (pFormView[i] != null)
                 {
@@ -552,8 +547,8 @@ namespace Cowain_Form.FormView
         private void btn_Config_Click(object sender, EventArgs e)
         {
 
-            frm_HardWare frm_HardWare = new frm_HardWare();
-            if (frm_HardWare.ShowDialog() == DialogResult.OK)
+            frm_HardWare hardWare = new frm_HardWare();
+            if (hardWare.ShowDialog() == DialogResult.OK)
             {
 
             }

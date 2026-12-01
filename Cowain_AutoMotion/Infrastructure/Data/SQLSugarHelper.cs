@@ -1,4 +1,9 @@
-﻿using SqlSugar.Access;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
+using SqlSugar.Access;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,7 +15,7 @@ using SqlSugar;
 using Newtonsoft.Json;
 using System.Windows.Forms;
 
-namespace Cowain_AutoMotion
+namespace Cowain_AutoMotion.Infrastructure
 {
     public class SQLSugarHelper
     {

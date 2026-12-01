@@ -1,37 +1,31 @@
-﻿using Chart;
-using Cowain_AutoMotion.Flow;
-using Cowain_Form.FormView;
-using Cowain_Machine;
-using Cowain_Machine.Flow;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
+using Chart;
 using MotionBase;
-using Post;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using static Cowain_AutoMotion.SQLSugarHelper;
-using static Cowain_Machine.Flow.MErrorDefine;
+using static Cowain_AutoMotion.Infrastructure.SQLSugarHelper;
+using static Cowain_AutoMotion.Machine.MErrorDefine;
 using System.Windows.Forms;
-using Cowain;
 using System.Diagnostics;
-using static Cowain_AutoMotion.Flow.Common.MySqlSQLSugar;
-using Cowain_AutoMotion.Flow.Common;
-using Cowain_AutoMotion.Flow.MySqlData;
+using static Cowain_AutoMotion.Infrastructure.MySqlSQLSugar;
 using System.IO;
-using Cowain_AutoDispenser.MESAndHIVE;
 using MySqlX.XDevAPI.Common;
-using static Cowain_AutoMotion.RunnerIn;
+using static Cowain_AutoMotion.Machine.RunnerIn;
 using System.Data;
-using Cowain_AutoDispenser.MESAndHIVE.Flow.HIVE;
 using Newtonsoft.Json;
 using System.Net;
 using System.Net.Sockets;
 using static Chart.ChartTime;
-using Cowain_AutoMotion.Flow._2Work;
 
-namespace Cowain_AutoMotion
+namespace Cowain_AutoMotion.Machine
 {
     public class Alignment : Base
     {
@@ -56,7 +50,7 @@ namespace Cowain_AutoMotion
 
             //实例化hive报警流程
             hiveFlow = new HIVEFlow();
-            axisCalibration = new Cowain_AutoMotion.AxisCalibration(this);
+            axisCalibration = new Cowain_AutoMotion.Machine.AxisCalibration(this);
             AddBase(ref axisCalibration.m_NowAddress);
             nullModelStep = new List<double[]>();
             nullModelStep.Add(new double[] { 0.2, 0.2, 1 });
@@ -952,15 +946,15 @@ namespace Cowain_AutoMotion
                                     下料 = true;
                                     if (Alignment.PhotoNGmsg[0] == "G3D_Run_Error")
                                     {
-                                        ShowshowHealth(Alignment.PhotoNGmsg[0] + ";" + "拍照NG");/*+";"+ Cowain_AutoMotion.Alignment.PhotoNGmsg[1]*/
+                                        ShowshowHealth(Alignment.PhotoNGmsg[0] + ";" + "拍照NG");/*+";"+ Cowain_AutoMotion.Machine.Alignment.PhotoNGmsg[1]*/
                                     }
                                     else if (Alignment.PhotoNGmsg[0] == "Proucts_NG")
                                     {
-                                        ShowshowHealth(Alignment.PhotoNGmsg[0] + ";" + "产品NG");/*+";"+ Cowain_AutoMotion.Alignment.PhotoNGmsg[1]*/
+                                        ShowshowHealth(Alignment.PhotoNGmsg[0] + ";" + "产品NG");/*+";"+ Cowain_AutoMotion.Machine.Alignment.PhotoNGmsg[1]*/
                                     }
                                     else if (Alignment.PhotoNGmsg[0] == "Acq_Overtime")
                                     {
-                                        ShowshowHealth(Alignment.PhotoNGmsg[0] + ";" + "取相NG");/*+";"+ Cowain_AutoMotion.Alignment.PhotoNGmsg[1]*/
+                                        ShowshowHealth(Alignment.PhotoNGmsg[0] + ";" + "取相NG");/*+";"+ Cowain_AutoMotion.Machine.Alignment.PhotoNGmsg[1]*/
                                     }
                                     else
                                     {
@@ -2471,7 +2465,7 @@ namespace Cowain_AutoMotion
                             //    }
                             //}
                             Thread.Sleep(100);
-                            ZIPHelper.myZIPHelper.ZIP(MESDataDefine.MESLXData.StrCCDPicturePath, fullFileName, ref errMSG);
+                            myZIPHelper.ZIP(MESDataDefine.MESLXData.StrCCDPicturePath, fullFileName, ref errMSG);
                             m_nStep = (int)AlignmentMode_WorkStep.上传HIVE;
                         }
                         break;
@@ -3095,7 +3089,7 @@ namespace Cowain_AutoMotion
                             datas11.Add("电脑名称", MESDataDefine.MESLXData.StrUser);
                             datas11.Add("电脑密码", MESDataDefine.MESLXData.StrPassWord);
 
-                            Post.POSTClass.AddCMD(0, Post.CMDStep.上传PDCA, datas11);
+                            Cowain_AutoMotion.Mes.POSTClass.AddCMD(0, Cowain_AutoMotion.Mes.CMDStep.上传PDCA, datas11);
                             timerDelay.Enabled = false;
                             timerDelay.Interval = 8000;
                             timerDelay.Start();
@@ -3104,7 +3098,7 @@ namespace Cowain_AutoMotion
                         }
                         break;
                     case AlignmentMode_WorkStep.等待PDCA上传完成:
-                        if (Post.POSTClass.getResult(0, CMDStep.上传PDCA).Result == "OK")
+                        if (Cowain_AutoMotion.Mes.POSTClass.getResult(0, CMDStep.上传PDCA).Result == "OK")
                         {
                             LogAuto.Notify("上传PDCA OK！", (int)MachineStation.主监控, LogLevel.Info);
                             //string ct = (Convert.ToDateTime(TimeManages.getTimeManage(Alignment.SN).alignmentEndTime.timeForStradd) - Convert.ToDateTime(TimeManages.getTimeManage(Alignment.SN).alignmentStartTime.timeForStr)).ToString("0.00");
@@ -3125,7 +3119,7 @@ namespace Cowain_AutoMotion
                             m_nStep = (int)AlignmentMode_WorkStep.连三不连五变量;
 
                         }
-                        else if (Post.POSTClass.getResult(0, CMDStep.上传PDCA).Result == "NG")
+                        else if (Cowain_AutoMotion.Mes.POSTClass.getResult(0, CMDStep.上传PDCA).Result == "NG")
                         {
                             LogAuto.Notify("上传数据给PDCA失败！", (int)MachineStation.主监控, LogLevel.Info);
                             string str = Alignment.product.SN + "," + Alignment.product.UC + "," + "上传数据给PDCA失败！";

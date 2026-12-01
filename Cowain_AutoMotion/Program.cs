@@ -1,10 +1,8 @@
-﻿using Cowain_AutoMotion.Flow;
-using Cowain_AutoMotion.Flow.Common;
-using Cowain_AutoMotion.Flow.Hive;
-using Cowain_AutoMotion.FormView;
-using Cowain_Form.FormView;
-using Cowain_Machine;
-using Cowain_Machine.Flow;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -27,7 +25,7 @@ namespace Cowain_AutoMotion
             Application.SetCompatibleTextRenderingDefault(false);
             if (!HslCommunication.Authorization.SetAuthorizationCode("whx"))
             {
-                MessageBox.Show(Cowain.JudgeLanguage.JudgeLag("授权失败！当前程序只能使用8小时！"));
+                MessageBox.Show(Cowain_AutoMotion.Infrastructure.JudgeLanguage.JudgeLag("授权失败！当前程序只能使用8小时！"));
                 return;
             }
             System.Diagnostics.Process[] myProcesses = System.Diagnostics.Process.GetProcessesByName("Cowain_AutoMotion");

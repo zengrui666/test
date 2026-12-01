@@ -1,4 +1,8 @@
-﻿using Cowain_Machine;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
 using Get_SHA1_Help;
 using MotionBase;
 using System;
@@ -10,10 +14,10 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using static Cowain_AutoMotion.Alignment;
-using static Cowain_Machine.Flow.MErrorDefine;
+using static Cowain_AutoMotion.Machine.Alignment;
+using static Cowain_AutoMotion.Machine.MErrorDefine;
 
-namespace Cowain_AutoMotion.Flow.Hive
+namespace Cowain_AutoMotion.Mes
 {
     class HIVEDataDefine
     {
@@ -57,7 +61,7 @@ namespace Cowain_AutoMotion.Flow.Hive
 
             //}
             //return StrSHA1_NAME;
-            return Hashkey_Get_SHA1.HashKeyQuickAccess.HashKeyInstance.Get_SHA1(filepath);
+            return Cowain_AutoMotion.Mes.HashKeyQuickAccess.HashKeyInstance.Get_SHA1(filepath);
 
         }
         public static void Init()

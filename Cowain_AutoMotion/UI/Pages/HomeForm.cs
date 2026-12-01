@@ -1,7 +1,11 @@
-﻿using System.Windows.Forms;
-using Cowain_Machine.Flow;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
+using System.Windows.Forms;
 
-namespace Cowain_Form.FormView
+namespace Cowain_AutoMotion.UI
 {
     public partial class HomeForm : Form
     {

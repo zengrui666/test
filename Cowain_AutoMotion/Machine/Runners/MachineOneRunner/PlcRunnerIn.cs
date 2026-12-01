@@ -1,12 +1,13 @@
-﻿using Cowain_AutoMotion.Flow;
-using Cowain_Form.FormView;
-using Cowain_Machine;
-using Cowain_Machine.Flow;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
 using MotionBase;
 using System;
 using System.Threading.Tasks;
 
-namespace Cowain_AutoMotion
+namespace Cowain_AutoMotion.Machine
 {
     public class PlcRunnerIn : Base
     {

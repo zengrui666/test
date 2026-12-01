@@ -1,7 +1,9 @@
-﻿using Cowain_AutoDispenser.MESAndHIVE;
-using Cowain_Machine.Flow;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
 using Newtonsoft.Json;
-using Post;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -10,9 +12,9 @@ using System.Net;
 using System.Reflection.Emit;
 using System.Text;
 using System.Threading.Tasks;
-using static Cowain_AutoDispenser.MESAndHIVE.RequestTool;
+using static Cowain_AutoMotion.Mes.RequestTool;
 
-namespace Cowain_AutoDispenser.MESAndHIVE
+namespace Cowain_AutoMotion.Mes
 {
     /// <summary>
     /// 请求类

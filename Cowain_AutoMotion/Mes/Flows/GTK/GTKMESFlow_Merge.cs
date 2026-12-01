@@ -1,16 +1,18 @@
-﻿using Cowain_AutoMotion;
-using Cowain_Machine;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
 using Newtonsoft.Json;
-using Post;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using static Cowain_AutoDispenser.MESAndHIVE.MESAndHIVEType;
+using static Cowain_AutoMotion.Mes.MESAndHIVEType;
 
-namespace Cowain_AutoDispenser.MESAndHIVE
+namespace Cowain_AutoMotion.Mes
 {
     /// <summary>
     /// GTK 独立的MES方法聚合再此MES流程中

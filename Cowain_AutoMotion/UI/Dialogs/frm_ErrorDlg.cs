@@ -1,4 +1,9 @@
-﻿using System;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -6,21 +11,14 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using Cowain_Machine.Flow;
 using System.Threading;
 using MotionBase;
 using Chart;   //EVT三色灯新增
 using System.Threading.Tasks;
 using System.Diagnostics;
-using Cowain_Machine;
-using Cowain_AutoMotion.Flow.Hive;
-using Cowain_AutoMotion;
-using Cowain_AutoMotion.Flow;
-using Cowain_AutoMotion.Flow.MESAndHIVE.Control;
 using static Chart.ChartTime;
-using Cowain_AutoDispenser.MESAndHIVE;
 
-namespace Cowain_Form.FormView
+namespace Cowain_AutoMotion.UI
 {
     public partial class frm_ErrorDlg : Form
     {
@@ -160,7 +158,7 @@ namespace Cowain_Form.FormView
                         DrvValve.pSelectValve11 = null;
                     }
 
-                    Cowain_AutoMotion.Alignment.膨胀顶升气缸报警 = true;
+                    Cowain_AutoMotion.Machine.Alignment.膨胀顶升气缸报警 = true;
 
                     MachineDataDefine.pMachine.workProcess_AlignmentMode.Action2();
                     Isallowclosing = true;

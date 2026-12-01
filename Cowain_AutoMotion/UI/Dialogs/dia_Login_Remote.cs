@@ -1,4 +1,9 @@
-﻿using System;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -7,21 +12,11 @@ using System.Text;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Cowain_Machine.Flow;
-using Cowain_AutoMotion.Flow;
 using System.IO;
-using Post;
-using Cowain_AutoMotion;
 using System.Threading;
-using Cowain_Machine;
-using Cowain;
-using Cowain_AutoMotion.Flow._1AutoMachine;
-using Cowain_AutoMotion.Flow._3MESAndPDCA;
-using Cowain_AutoMotion.Flow.Hive;
-using Cowain_AutoDispenser.MESAndHIVE;
-using static Cowain_AutoMotion.SQLSugarHelper;
+using static Cowain_AutoMotion.Infrastructure.SQLSugarHelper;
 
-namespace Cowain_Form.FormView
+namespace Cowain_AutoMotion.UI
 {
     public partial class dia_Login_Remote : Form
     {

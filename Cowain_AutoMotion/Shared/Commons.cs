@@ -1,6 +1,8 @@
-﻿using Cowain_Charts;
-using Cowain_Form.FormView;
-using Cowain_Machine.Flow;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
 using MotionBase;
 using System;
 using System.Collections.Generic;
@@ -12,7 +14,7 @@ using System.Net.NetworkInformation;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Cowain_AutoMotion
+namespace Cowain_AutoMotion.Shared
 {
     public static class Commons
     {

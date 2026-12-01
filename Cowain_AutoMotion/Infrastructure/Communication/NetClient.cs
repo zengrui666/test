@@ -1,4 +1,8 @@
-﻿using Cowain_AutoMotion.Flow;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -9,7 +13,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace ToolTotal_1
+namespace Cowain_AutoMotion.Infrastructure
 {
     public class NetClientPort : ToolTotal.NetClient
     {

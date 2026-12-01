@@ -1,5 +1,8 @@
-﻿using Cowain_Machine;
-using Cowain_Machine.Flow;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -11,7 +14,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Cowain_AutoMotion.Flow
+namespace Cowain_AutoMotion.Infrastructure
 {
     /// <summary>
     /// 数据变更的记录的种类

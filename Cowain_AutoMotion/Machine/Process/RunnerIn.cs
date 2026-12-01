@@ -1,16 +1,14 @@
-﻿using Cowain_AutoMotion.Flow;
-using Cowain_AutoMotion.Flow.Common;
-using Cowain_Form.FormView;
-using Cowain_Machine;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
 using MotionBase;
 using System;
 using System.Collections.Generic;
-using Cowain_AutoMotion.Flow.MySqlData;
-using Cowain_AutoDispenser.MESAndHIVE;
 using static Chart.ChartTime;
-using Cowain_AutoMotion.Flow._2Work;
 
-namespace Cowain_AutoMotion
+namespace Cowain_AutoMotion.Machine
 {
     public class RunnerIn : Base
     {

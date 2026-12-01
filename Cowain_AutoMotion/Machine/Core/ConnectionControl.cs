@@ -1,4 +1,8 @@
-﻿using Cowain_AutoMotion;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -7,9 +11,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using ToolTotal;
-using ToolTotal_1;
+using RS232 = Cowain_AutoMotion.Infrastructure.RS232;
 
-namespace Cowain_AutoMotion
+namespace Cowain_AutoMotion.Machine
 {
     public class ConnectionControl
     {
@@ -52,7 +56,7 @@ namespace Cowain_AutoMotion
             {
                 if (currentInstance == null)
                 {
-                    currentInstance = new Cowain_AutoMotion.Connections();
+                    currentInstance = new Cowain_AutoMotion.Machine.Connections();
                 }
                 return currentInstance;
             }
@@ -76,7 +80,7 @@ namespace Cowain_AutoMotion
                 {
                     if (item.b_Use)
                     {
-                        Cowain_AutoMotion.RS232 Scanner = new Cowain_AutoMotion.RS232(item);
+                        Cowain_AutoMotion.Infrastructure.RS232 Scanner = new Cowain_AutoMotion.Infrastructure.RS232(item);
                         Scanner.COMPort_Connect();
                         RS232ControlList.Add(item.controlName, Scanner);
                     }

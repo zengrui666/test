@@ -1,20 +1,20 @@
-﻿using Cowain_AutoMotion.Flow;
-using Cowain_Form.FormView;
-using Cowain_Machine;
-using Cowain_Machine.Flow;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
 using MotionBase;
-using Post;
 using SqlSugar;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using static Cowain_AutoMotion.Alignment;
-using static Cowain_AutoMotion.OutPlcRunnerIn;
-using static Cowain_Machine.Flow.MErrorDefine;
+using static Cowain_AutoMotion.Machine.Alignment;
+using static Cowain_AutoMotion.Machine.OutPlcRunnerIn;
+using static Cowain_AutoMotion.Machine.MErrorDefine;
 
-namespace Cowain_AutoMotion
+namespace Cowain_AutoMotion.Machine
 {
     public class RunnerInBuffer : Base
     {

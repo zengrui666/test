@@ -1,14 +1,11 @@
-﻿using Chart;
-using Cowain_AutoMotion;
-using Cowain_AutoMotion.Flow;
-using Cowain_AutoMotion.Flow._3MESAndPDCA;
-using Cowain_AutoMotion.Flow.Hive;
-using Cowain_AutoMotion.Flow.MESAndHIVE.Control;
-using Cowain_Form.FormView;
-using Cowain_Machine.Flow;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
+using Chart;
 using lixun_upload_HIVE;
 using Newtonsoft.Json;
-using Post;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -23,7 +20,7 @@ using ToolTotal;
 using static Chart.ChartTime;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
-namespace Cowain_Machine.Flow
+namespace Cowain_AutoMotion.Mes
 {
     public class HIVE
     {

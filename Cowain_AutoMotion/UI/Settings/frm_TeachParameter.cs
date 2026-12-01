@@ -1,4 +1,9 @@
-﻿using System;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -8,14 +13,10 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using MotionBase;
-using Cowain_Machine.Flow;
 using ToolTotal;
-using Cowain_AutoMotion.Flow;
 using System.IO;
-using Cowain;
-using Cowain_AutoMotion;
 
-namespace Cowain_Form.FormView
+namespace Cowain_AutoMotion.UI
 {
     public partial class frm_TeachParameter : Form
     {

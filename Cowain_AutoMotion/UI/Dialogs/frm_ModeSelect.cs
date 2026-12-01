@@ -1,4 +1,9 @@
-﻿using System;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -7,22 +12,12 @@ using System.Text;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Cowain_Machine.Flow;
-using Cowain_AutoMotion.Flow.Hive;
-using Cowain_AutoMotion;
 using System.Threading;
 using Chart;
-using Cowain_Machine;
-using Cowain_AutoMotion.Flow;
-using Cowain_AutoMotion.Flow._3MESAndPDCA;
-using Post;
 using static Chart.ChartTime;
-using Cowain_AutoDispenser.MESAndHIVE;
-using static Cowain_AutoDispenser.MESAndHIVE.MESAndHIVEType;
-using Cowain_AutoDispenser.MESAndHIVE.Flow.HIVE;
-using Cowain_AutoMotion.Flow.MESAndHIVE.Control;
+using static Cowain_AutoMotion.Mes.MESAndHIVEType;
 
-namespace Cowain_Form.FormView
+namespace Cowain_AutoMotion.UI
 {
     public partial class frm_ModeSelect : Form
     {

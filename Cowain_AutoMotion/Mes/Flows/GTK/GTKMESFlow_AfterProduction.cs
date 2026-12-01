@@ -1,13 +1,17 @@
-﻿using Cowain_AutoDispenser.MESAndHIVE.Flow.HIVE;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using static Cowain_AutoDispenser.MESAndHIVE.MESAndHIVEType;
+using static Cowain_AutoMotion.Mes.MESAndHIVEType;
 using static HslCommunication.Profinet.Knx.KnxCode;
 
-namespace Cowain_AutoDispenser.MESAndHIVE
+namespace Cowain_AutoMotion.Mes
 {
     /// <summary>
     /// GTK 产品进入生产流程后的MES流程

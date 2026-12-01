@@ -1,5 +1,8 @@
-﻿using Cowain_Form.FormView;
-using Cowain_Machine.Flow;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -10,7 +13,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Cowain_AutoMotion.Flow
+namespace Cowain_AutoMotion.Infrastructure
 {
     /// <summary>
     /// 运行过程中保存的数据

@@ -1,4 +1,9 @@
-﻿using System;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -7,11 +12,8 @@ using System.Text;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Cowain_AutoMotion;
-using Cowain_Machine.Flow;
-using Cowain_Machine;
 
-namespace Cowain_Form.FormView
+namespace Cowain_AutoMotion.UI
 {
     public partial class frm_Maintenance : Form
     {
@@ -180,7 +182,7 @@ namespace Cowain_Form.FormView
 
         private void radioButton11_Click(object sender, EventArgs e)
         {
-            dia_LADForm lad = new Cowain_AutoMotion.dia_LADForm();
+            dia_LADForm lad = new Cowain_AutoMotion.UI.dia_LADForm();
             DialogResult dialogResult = lad.ShowDialog();
             if (dialogResult == DialogResult.OK)
             {

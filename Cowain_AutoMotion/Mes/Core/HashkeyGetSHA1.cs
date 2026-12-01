@@ -1,4 +1,9 @@
-﻿using System;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
+using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
@@ -8,7 +13,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Get_SHA1_Help;
 
-namespace Hashkey_Get_SHA1
+namespace Cowain_AutoMotion.Mes
 {
     /// <summary>
     /// 提供对哈希键的快速访问和管理。

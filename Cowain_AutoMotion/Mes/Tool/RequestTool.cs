@@ -1,4 +1,9 @@
-﻿using lixun_upload_HIVE.Models;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
+using lixun_upload_HIVE.Models;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -11,13 +16,9 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Diagnostics;
 using System.Net.Cache;
-using Cowain_AutoMotion.Flow;
-using Cowain_Machine;
-using static Cowain_AutoDispenser.MESAndHIVE.Flow.HIVE.HIVEFlow_Merge;
-using Cowain_AutoMotion.Flow.Hive;
-using Cowain_AutoMotion;
+using static Cowain_AutoMotion.Mes.HIVEFlow_Merge;
 
-namespace Cowain_AutoDispenser.MESAndHIVE
+namespace Cowain_AutoMotion.Mes
 {
     /// <summary>
     /// 请求工具类

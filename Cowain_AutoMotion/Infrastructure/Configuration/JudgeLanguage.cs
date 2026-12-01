@@ -1,12 +1,15 @@
-﻿using System;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using ReadAndWriteConfig;
-using Cowain_AutoMotion.Flow;
 
-namespace Cowain
+namespace Cowain_AutoMotion.Infrastructure
 {
     class JudgeLanguage
     {

@@ -1,16 +1,18 @@
-﻿using System;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Threading;
-using Cowain_AutoDispenser.MESAndHIVE;
-using Cowain_Machine;
-using Cowain_Form.FormView;
 using Chart;
 using System.Diagnostics.Tracing;
 
-namespace Cowain_AutoMotion.Flow._2Work
+namespace Cowain_AutoMotion.Machine
 {
     public class OtherMachineFlow
     {

@@ -1,4 +1,9 @@
-﻿using System;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,20 +15,15 @@ using System.Reflection;
 using System.Windows;
 using System.Threading;
 using MotionBase;
-using ToolTotal_1;
 using System.Drawing;
-using Cowain_AutoMotion.Flow;
-using Cowain_AutoMotion;
 using AutoBackup;
-using static Cowain_AutoMotion.SQLSugarHelper;
+using static Cowain_AutoMotion.Infrastructure.SQLSugarHelper;
 using System.ComponentModel;
-using Cowain_Machine.Flow;
 using ToolTotal;
 using Chart;
 using Newtonsoft.Json;
-using Cowain_Form.FormView;
 
-namespace Cowain_Machine
+namespace Cowain_AutoMotion.Machine
 {
     /// <summary>
     /// 设备运行参数类：包含功能启用禁用 设备信息参数 流程控制变量等信息
@@ -328,7 +328,7 @@ namespace Cowain_Machine
                 string strNowPath11 = strPath11.Replace("\\Cowain_AutoMotion\\bin\\x64\\Debug", "");
                 string StrBaseDic = strNowPath11 + "\\DataBaseData\\CowainConfig\\ParamFile";
                 string str = "CName,HiSpeed,LoSpeed,HiAccTime,HiDesTime,LoAccTime,LoDesTime";
-                var buffer = Cowain_AutoMotion.SQLSugarHelper.DBContext<object>.GetInstance($"{strNowPath11}\\DataBaseData\\Machine.mdb").Db.Queryable("Motors", "ID").AS("Motors").ToList();
+                var buffer = Cowain_AutoMotion.Infrastructure.SQLSugarHelper.DBContext<object>.GetInstance($"{strNowPath11}\\DataBaseData\\Machine.mdb").Db.Queryable("Motors", "ID").AS("Motors").ToList();
                 List<Dictionary<string, object>> data = new List<Dictionary<string, object>>();
                 foreach (var item in buffer)
                 {
@@ -408,14 +408,14 @@ namespace Cowain_Machine
             {
                 for (int i = 0; i < 14; i++)
                 {
-                    MachineCfgS.RelMovePoints.Add(new Cowain_Machine.RelMovePoint(0, 0, 0));
+                    MachineCfgS.RelMovePoints.Add(new Cowain_AutoMotion.Machine.RelMovePoint(0, 0, 0));
                 }
             }
             if (MachineCfgS.QiuMovePoints.Count == 0)
             {
                 for (int i = 0; i < 3; i++)
                 {
-                    MachineCfgS.QiuMovePoints.Add(new Cowain_Machine.RelMovePoint(0, 0, 0));
+                    MachineCfgS.QiuMovePoints.Add(new Cowain_AutoMotion.Machine.RelMovePoint(0, 0, 0));
                 }
             }
             MachineCfgS.SetSaveFile(Program.StrBaseDic, "MachineConfigClass", MachineCfgS);

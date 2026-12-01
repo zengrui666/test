@@ -1,21 +1,21 @@
-﻿using Cowain_AutoDispenser.MESAndHIVE.Flow.HIVE;
-using Cowain_AutoDispenser.MESAndHIVE;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Cowain_Machine;
-using Cowain_AutoMotion.Flow.Hive;
 using Get_SHA1_Help;
 using System.Threading;
 using System.IO;
 using Chart;
 using static Chart.ChartTime;
 using ToolTotal;
-using Cowain_Form.FormView;
 
-namespace Cowain_AutoMotion.Flow.MESAndHIVE.Control
+namespace Cowain_AutoMotion.Mes
 {
     /// <summary>
     /// HIVE相关控制层代码
@@ -820,7 +820,7 @@ namespace Cowain_AutoMotion.Flow.MESAndHIVE.Control
 
             //return StrSHA1_NAME;
 
-            return Hashkey_Get_SHA1.HashKeyQuickAccess.HashKeyInstance.Get_SHA1(filepath);
+            return Cowain_AutoMotion.Mes.HashKeyQuickAccess.HashKeyInstance.Get_SHA1(filepath);
 
         }
 

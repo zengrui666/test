@@ -1,6 +1,8 @@
-﻿using Cowain_AutoMotion;
-using Cowain_Form.FormView;
-using Cowain_Machine;
+﻿using Cowain_AutoMotion.UI;
+using Cowain_AutoMotion.Machine;
+using Cowain_AutoMotion.Mes;
+using Cowain_AutoMotion.Infrastructure;
+using Cowain_AutoMotion.Shared;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -10,9 +12,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using static Cowain_Form.FormView.frm_ModeSelect;
+using static Cowain_AutoMotion.UI.frm_ModeSelect;
 
-namespace Cowain_AutoMotion
+namespace Cowain_AutoMotion.UI
 {
     public partial class dia_LADForm : Form
     {
