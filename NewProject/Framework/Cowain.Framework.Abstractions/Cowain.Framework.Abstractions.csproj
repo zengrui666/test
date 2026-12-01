@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <Platforms>AnyCPU;x64</Platforms>
+    <PlatformTarget Condition="'$(Platform)' == 'x64'">x64</PlatformTarget>
+    <RootNamespace>Cowain.Framework</RootNamespace>
+    <AssemblyName>Cowain.Framework.Abstractions</AssemblyName>
+  </PropertyGroup>
+</Project>
