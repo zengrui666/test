@@ -38,15 +38,15 @@ There is no lint or test command.
 4. `Connections.Instance.initial()` opens all configured serial/TCP connections (from `ConnectionControlParam.json`); `MySqlSQLSugar.InitMysql()` connects MySQL.
 5. Runs the singleton main form `frm_Main.GetInstance()`.
 
-`frm_Main`'s constructor creates `MachineDataDefine.pMachine = new clsMachine()` **before** `InitializeComponent()`, then shows `frm_LoadingDlg` while `clsMachine` initializes. The main form now hosts two top-level views under `FormView\最新一级界面`: `HomeForm` and `SettingForm`; dialogs live in `FormView\4弹窗`, teaching/manual screens in `FormView\2参数界面` and `FormView\3手动界面`. `HomeForm` is intentionally an empty shell (all controls and its refresh/chart logic were removed); only the constructor and `pMachine` reference remain. (The DataReview, Alarm and Control pages, the `ShowInfo` dialog and the `FormView\Others` popup helper were removed at the operator's request; alarm-queue errors are still surfaced through `frm_ErrorDlg`.)
+`frm_Main`'s constructor creates `MachineDataDefine.pMachine = new clsMachine()` **before** `InitializeComponent()`, then shows `frm_LoadingDlg` while `clsMachine` initializes. The main form now hosts two top-level views under `UI\Pages`: `HomeForm` and `SettingForm`; dialogs live in `UI\Dialogs`, teaching/manual screens in `UI\Settings` and `UI\Manual`. `HomeForm` is intentionally an empty shell (all controls and its refresh/chart logic were removed); only the constructor and `pMachine` reference remain. (The DataReview, Alarm and Control pages, the `ShowInfo` dialog and the old `Others` popup helper were removed at the operator's request; alarm-queue errors are still surfaced through `frm_ErrorDlg`.)
 
 ### Parameter persistence
 
-`Flow\Common\JsonHelper.cs` is the base for parameter classes. Each class is serialized to `DataBaseData\CowainConfig\ParamFile\<ClassName>.json` and mirrored to a `开机备份` (boot backup) subfolder; `ReadParams()` offers to restore the backup if the main JSON fails to deserialize. `SettingData` is stored instead under `Access Control`. `MachineDataDefine` (class `Cowain_Machine.MachineDataDefine`) is the global static hub: feature switches (`machineState`), machine/MySQL/LAD config (`MachineCfgS`), runtime flags (`pause`, `IsAutoing`, `IsMainFormLoading`, `machineDatas`, ...). Global mutable statics are the normal cross-thread communication mechanism here.
+`Infrastructure\Data\JsonHelper.cs` is the base for parameter classes. Each class is serialized to `DataBaseData\CowainConfig\ParamFile\<ClassName>.json` and mirrored to a `开机备份` (boot backup) subfolder; `ReadParams()` offers to restore the backup if the main JSON fails to deserialize. `SettingData` is stored instead under `Access Control`. `MachineDataDefine` (class `Cowain_Machine.MachineDataDefine`) is the global static hub: feature switches (`machineState`), machine/MySQL/LAD config (`MachineCfgS`), runtime flags (`pause`, `IsAutoing`, `IsMainFormLoading`, `machineDatas`, ...). Global mutable statics are the normal cross-thread communication mechanism here.
 
 ### Hardware description and IO lookup
 
-Physical IO, motors, cylinders and machine points are defined in the MS Access file `DataBaseData\Machine.mdb` and loaded at startup (`clsMachine.loadIO`, `Base.LoadIOMachineData`, `Base.LoadMachineData`) through `SQLSugarHelper` (`Provider=Microsoft.ACE.OLEDB.12.0`) and `MotionBase.AddMDBMachineData`. `Flow\1AutoMachine\EnumParam.cs` declares enums such as `EnumParam_Axis`, `EnumParam_InputIO`, `EnumParam_OutputIO`, `EnumParam_Valve`, `EnumParam_Point`. `HardWareControl`/`IOConvert` resolve those enum values **by `ToString()` name** against the dictionaries loaded from the `.mdb` (and `MachineDataDefine.machineDatas`). Enum names and `.mdb` row names must stay exactly in sync; renaming either breaks lookup at runtime.
+Physical IO, motors, cylinders and machine points are defined in the MS Access file `DataBaseData\Machine.mdb` and loaded at startup (`clsMachine.loadIO`, `Base.LoadIOMachineData`, `Base.LoadMachineData`) through `SQLSugarHelper` (`Provider=Microsoft.ACE.OLEDB.12.0`) and `MotionBase.AddMDBMachineData`. `Machine\Core\EnumParam.cs` declares enums such as `EnumParam_Axis`, `EnumParam_InputIO`, `EnumParam_OutputIO`, `EnumParam_Valve`, `EnumParam_Point`. `HardWareControl`/`IOConvert` resolve those enum values **by `ToString()` name** against the dictionaries loaded from the `.mdb` (and `MachineDataDefine.machineDatas`). Enum names and `.mdb` row names must stay exactly in sync; renaming either breaks lookup at runtime.
 
 ### Flow engine (`2297\2297\MotionBase\MotionBase\Base.cs`)
 
@@ -60,28 +60,28 @@ This is the core pattern to understand before touching machine logic:
 
 ### Machine composition and work flow
 
-`Flow\1AutoMachine\clsMachine.cs` is the root flow. It creates the signal tower, motors, cylinders and IO sets, the point manager, then the work processes:
+`Machine\Core\clsMachine.cs` is the root flow. It creates the signal tower, motors, cylinders and IO sets, the point manager, then the work processes:
 
-- `Flow\2Work\RunnerIn.cs` — infeed conveyor / carrier handling.
-- `Flow\2Work\AxisTakeIn.cs` — pick from infeed.
-- `Flow\2Work\Alignment.cs` — adjustment station, CCD alignment, MES/PDCA/HIVE product flow hooks.
-- `Flow\2Work\AxisTakeOut.cs` — outfeed pick.
-- `Flow\2Work\RunnerManager.cs` — selects station layout: station `"1"` uses `MachineOneRunner` (`PlcRunnerIn`, `RunnerOut`, `RunnerOutBuffer`) or station `"2"` uses `MachineTwoRunner` (`OutPlcRunnerIn`, `OutRunnerOut`, `RunnerInBuffer`). Selection depends on `MachineDataDefine.machineState.b_UseStation2`; single-machine vs. inline (串机) mode depends on `b_SignalMode`.
-- `Flow\2Work\OtherMachineFlow.cs` — timer-driven inter-machine/line communication (MES state exchange with the neighboring machine).
+- `Machine\Process\RunnerIn.cs` — infeed conveyor / carrier handling.
+- `Machine\Process\AxisTakeIn.cs` — pick from infeed.
+- `Machine\Process\Alignment.cs` — adjustment station, CCD alignment, MES/PDCA/HIVE product flow hooks.
+- `Machine\Process\AxisTakeOut.cs` — outfeed pick.
+- `Machine\Process\RunnerManager.cs` — selects station layout: station `"1"` uses `MachineOneRunner` (`PlcRunnerIn`, `RunnerOut`, `RunnerOutBuffer`) or station `"2"` uses `MachineTwoRunner` (`OutPlcRunnerIn`, `OutRunnerOut`, `RunnerInBuffer`). Selection depends on `MachineDataDefine.machineState.b_UseStation2`; single-machine vs. inline (串机) mode depends on `b_SignalMode`.
+- `Machine\Process\OtherMachineFlow.cs` — timer-driven inter-machine/line communication (MES state exchange with the neighboring machine).
 
 `clsMachine.StepCycle` starts all of these with `DoStep(0)` and then monitors static flags; each work process advances through its own enum (`RunnerOut_WorkStep`, `AxisTakeOut_WorkStep`, etc.). `clsMachine.Cycle` also handles the physical start/stop/reset/e-stop buttons, safety doors, HIVE connectivity checks and light tower.
 
 ### UI conventions
 
-`frm_Main.cs` is ~2,300 lines and central. All screens now use standard WinForms controls (no third-party UI suite). Chart code goes through the thin `Cowain_Charts` adapter (`Flow\Common\CowainCharts.cs`, built on `System.Windows.Forms.DataVisualization`); date pickers that still expose `EditValue`/`Properties.MinValue` use `Cowain_UI.DateTimePickerEx` (`Flow\Common\CowainControls.cs`). Cross-thread UI access is explicitly allowed (`Form.CheckForIllegalCrossThreadCalls = false`). Machine code posts `public const int WM_*` messages to the main form's handle via `PostMessage` (e.g. `WM_ShowErrorDlg`, `WM_HomeCompleted`, `WM_DoorisNotClosed`) instead of raising events. A background refresh thread and several timers update status. Three-language text lives in `Cowain_AutoMotion\configuration.xml` (`Paramter/Language`: 1=CN, 2=UK, 3=VN); wrap user-visible strings in `JudgeLanguage.JudgeLag(...)` / `GetLanguage.getLanguage(...)` to keep localization working.
+`UI\Shell\frm_Main.cs` is ~1,500 lines and central. All screens now use standard WinForms controls (no third-party UI suite). Chart code goes through the thin `Cowain_Charts` adapter (`Shared\CowainCharts.cs`, built on `System.Windows.Forms.DataVisualization`). Cross-thread UI access is explicitly allowed (`Form.CheckForIllegalCrossThreadCalls = false`). Machine code posts `public const int WM_*` messages to the main form's handle via `PostMessage` (e.g. `WM_ShowErrorDlg`, `WM_HomeCompleted`, `WM_DoorisNotClosed`) instead of raising events. Timers and background flow threads update status. Three-language text lives in `Cowain_AutoMotion\configuration.xml` (`Paramter/Language`: 1=CN, 2=UK, 3=VN); wrap user-visible strings in `JudgeLanguage.JudgeLag(...)` / `GetLanguage.getLanguage(...)` to keep localization working.
 
 ### MES / PDCA / HIVE integration
 
-- Site selection: `MachineDataDefine.settingData.Site` is `"GTK"` or anything else (ICT). `frm_Main` and `OtherMachineFlow` instantiate `GTKMESFlow` or `ICTMESFlow`; both implement `IMESFlow` (`Flow\MESAndHIVE\Flow\IMESFlow.cs`) using the `MESAndHIVEType.运行阶段` stage enum. Shared base: `MESFlowBase` runs a background `StepLoop` thread.
-- Endpoint templates live in `RequestConfig\{ICT,GTK,HIVE,PDCA}\*.txt`. Per `RequestConfig\配置文件说明.txt`: **file name = request name**, the **first line = URL**, the remaining lines = request body; keywords in the body are replaced with runtime parameters. `Flow\MESAndHIVE\HTTPRequest.cs` loads the whole folder for the active site; `FileTool.LoadRequestConfig` resolves it from `\RequestConfig\...` relative to the repo root. Commented-out code also points at `DataBaseData\RequestConfig`.
+- Site selection: `MachineDataDefine.settingData.Site` is `"GTK"` or anything else (ICT). `frm_Main` and `OtherMachineFlow` instantiate `GTKMESFlow` or `ICTMESFlow`; both implement `IMESFlow` (`Mes\Flows\IMESFlow.cs`) using the `MESAndHIVEType.运行阶段` stage enum. Shared base: `MESFlowBase` runs a background `StepLoop` thread.
+- Endpoint templates live in `RequestConfig\{ICT,GTK,HIVE,PDCA}\*.txt`. Per `RequestConfig\配置文件说明.txt`: **file name = request name**, the **first line = URL**, the remaining lines = request body; keywords in the body are replaced with runtime parameters. `Mes\Core\HTTPRequest.cs` loads the whole folder for the active site; `FileTool.LoadRequestConfig` resolves it from `\RequestConfig\...` relative to the repo root. Commented-out code also points at `DataBaseData\RequestConfig`.
 - `DataBaseData\MESType\{MES,HIVE}` holds data-field template text files read by `MESDataDefine.readMESAndHIVEDataType`.
-- `Flow\Hive\HIVE.cs` is the singleton that uploads machine data/state/errors to HIVE (via `lixun_upload_HIVE`), writes logs under `D:\DATA\HIVE Log\` / `D:\DATA\HIVE记录\`, and tracks product in/out timestamps for CT. `Chart\Chart\ChartTime.cs` persists run status to `C:\Hive\LatestHiveState.ini` and raises status changes consumed by HIVE reporting.
-- MySQL access uses SqlSugar (`Flow\Common\MySqlSQLSugar.cs`); connection settings come from `MachineCfgS` (`MySQLIP`, `MySQLUserID`, ...), not from `App.config`'s `connString`.
+- `Mes\Hive\HIVE.cs` is the singleton that uploads machine data/state/errors to HIVE (via `lixun_upload_HIVE`), writes logs under `D:\DATA\HIVE Log\` / `D:\DATA\HIVE记录\`, and tracks product in/out timestamps for CT. `Chart\Chart\ChartTime.cs` persists run status to `C:\Hive\LatestHiveState.ini` and raises status changes consumed by HIVE reporting.
+- MySQL access uses SqlSugar (`Infrastructure\Data\MySqlSQLSugar.cs`); connection settings come from `MachineCfgS` (`MySQLIP`, `MySQLUserID`, ...), not from `App.config`'s `connString`.
 
 ### Supporting projects
 

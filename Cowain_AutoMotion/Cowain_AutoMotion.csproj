@@ -177,226 +177,226 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Flow\1AutoMachine\CheckDoors.cs" />
-    <Compile Include="Flow\1AutoMachine\clsPointMove.cs" />
-    <Compile Include="Flow\1AutoMachine\clsPointsMoveManage.cs" />
-    <Compile Include="Flow\1AutoMachine\ConnectionControl.cs" />
-    <Compile Include="Flow\1AutoMachine\EnumParam.cs" />
-    <Compile Include="Flow\1AutoMachine\HardWareControl.cs" />
-    <Compile Include="Flow\1AutoMachine\Local login.cs" />
-    <Compile Include="Flow\2Work\Alignment.cs" />
-    <Compile Include="Flow\2Work\AxisCalibration.cs" />
-    <Compile Include="Flow\2Work\AxisTakeIn.cs" />
-    <Compile Include="Flow\2Work\AxisTakeOut.cs" />
-    <Compile Include="Flow\2Work\IOConvert.cs" />
-    <Compile Include="Flow\2Work\LinkMachine.cs" />
-    <Compile Include="Flow\2Work\MachineOneRunner\RunnerOutBuffer.cs" />
-    <Compile Include="Flow\2Work\MachineTwoRunner\OutPlcRunnerIn.cs" />
-    <Compile Include="Flow\2Work\MachineTwoRunner\OutRunnerOut.cs" />
-    <Compile Include="Flow\2Work\MachineTwoRunner\RunnerInBuffer.cs" />
-    <Compile Include="Flow\2Work\OtherMachineFlow.cs" />
-    <Compile Include="Flow\2Work\PLCConnection.cs" />
-    <Compile Include="Flow\2Work\CacheConnection.cs" />
-    <Compile Include="Flow\2Work\MachineOneRunner\PlcRunnerIn.cs" />
-    <Compile Include="Flow\2Work\ProductPoint.cs" />
-    <Compile Include="Flow\2Work\RunnerIn.cs" />
-    <Compile Include="Flow\2Work\MachineOneRunner\RunnerOut.cs" />
-    <Compile Include="Flow\2Work\RunnerManager.cs" />
-    <Compile Include="Flow\3MESAndPDCA\MesMachineState.cs" />
-    <Compile Include="Flow\3MESAndPDCA\MesPostData.cs" />
-    <Compile Include="Flow\3MESAndPDCA\MESDataDefine.cs" />
-    <Compile Include="Flow\3MESAndPDCA\MesResult.cs" />
-    <Compile Include="Flow\3MESAndPDCA\POSTClass.cs" />
-    <Compile Include="Flow\Common\Commons.cs" />
-    <Compile Include="Flow\Common\CowainCharts.cs" />
-    <Compile Include="Flow\Common\ConvertHelper.cs" />
-    <Compile Include="Flow\Common\JsonHelper.cs" />
-    <Compile Include="Flow\Common\MessageBoxHelper.cs" />
-    <Compile Include="Flow\Common\mySocket.cs" />
-    <Compile Include="Flow\Common\MySqlSQLSugar.cs" />
-    <Compile Include="Flow\Hive\HIVEDataDefine.cs" />
-    <Compile Include="Flow\Hive\HiveMachineState.cs" />
-    <Compile Include="Flow\Hive\ZIPHelper.cs" />
-    <Compile Include="Flow\Log\LogAuto.cs" />
-    <Compile Include="Flow\MESAndHIVE\Bean\MESFlowResult.cs" />
-    <Compile Include="Flow\MESAndHIVE\Bean\RequestInfo.cs" />
-    <Compile Include="Flow\MESAndHIVE\Control\HIVEControl.cs" />
-    <Compile Include="Flow\MESAndHIVE\Control\MESControl.cs" />
-    <Compile Include="Flow\MESAndHIVE\Flow\GTK\GTKMESFlow.cs" />
-    <Compile Include="Flow\MESAndHIVE\Flow\GTK\GTKMESFlow_AfterProduction.cs" />
-    <Compile Include="Flow\MESAndHIVE\Flow\GTK\GTKMESFlow_BeforeProduction.cs" />
-    <Compile Include="Flow\MESAndHIVE\Flow\GTK\GTKMESFlow_HIVEStateToMes.cs" />
-    <Compile Include="Flow\MESAndHIVE\Flow\GTK\GTKMESFlow_Merge.cs" />
-    <Compile Include="Flow\MESAndHIVE\Flow\HIVE\HIVEFlow.cs" />
-    <Compile Include="Flow\MESAndHIVE\Flow\HIVE\HIVEFlow_Merge.cs" />
-    <Compile Include="Flow\MESAndHIVE\Flow\ICT\ICTMESFlow.cs" />
-    <Compile Include="Flow\MESAndHIVE\Flow\ICT\ICTMESFlow_AfterProduction.cs" />
-    <Compile Include="Flow\MESAndHIVE\Flow\ICT\ICTMESFlow_BeforeProduction.cs" />
-    <Compile Include="Flow\MESAndHIVE\Flow\ICT\ICTMESFlow_HIVEStateToMes.cs" />
-    <Compile Include="Flow\MESAndHIVE\Flow\ICT\ICTMESFlow_Merge.cs" />
-    <Compile Include="Flow\MESAndHIVE\Flow\IMESFlow.cs" />
-    <Compile Include="Flow\MESAndHIVE\Flow\MESFlowBase.cs" />
-    <Compile Include="Flow\MESAndHIVE\Flow\PDCA\PDCAFlow.cs" />
-    <Compile Include="Flow\MESAndHIVE\Flow\PDCA\PDCAFlow_PDCAReadCode.cs" />
-    <Compile Include="Flow\MESAndHIVE\Flow\PDCA\PDCAFlow_PDCAUploadImg.cs" />
-    <Compile Include="Flow\MESAndHIVE\HashkeyGetSHA1.cs" />
-    <Compile Include="Flow\MESAndHIVE\HTTPRequest.cs" />
-    <Compile Include="Flow\MESAndHIVE\Tool\BaseNettyTCPClient.cs" />
-    <Compile Include="Flow\MESAndHIVE\Tool\BaseNettyTCPServer.cs" />
-    <Compile Include="Flow\MESAndHIVE\Tool\FileTool.cs" />
-    <Compile Include="Flow\MESAndHIVE\Tool\InternetTool.cs" />
-    <Compile Include="Flow\MESAndHIVE\Tool\RequestTool.cs" />
-    <Compile Include="Flow\MESAndHIVE\Tool\TimeTool.cs" />
-    <Compile Include="Flow\MySqlData\HolderCaChe.cs" />
-    <Compile Include="Flow\MySqlData\NoEnterHolderCaChe.cs" />
-    <Compile Include="Flow\Remote\Remote.cs" />
-    <Compile Include="Flow\RunDate\RunDataDefine.cs" />
-    <Compile Include="Flow\Language\GetLanguage.cs" />
-    <Compile Include="Flow\Hive\HIVE.cs" />
-    <Compile Include="Flow\Language\JudgeLanguage.cs" />
-    <Compile Include="Flow\1AutoMachine\clsMachine.cs" />
-    <Compile Include="Flow\1AutoMachine\MachineDataDefine.cs" />
-    <Compile Include="Flow\1AutoMachine\MErrorDefine.cs" />
-    <Compile Include="Flow\1AutoMachine\clsMSignalTower.cs" />
-    <Compile Include="Flow\Common\NetClient.cs" />
-    <Compile Include="Flow\Language\ReadAndWriteConfig.cs" />
-    <Compile Include="Flow\Common\RS232.cs" />
-    <Compile Include="FormView\3手动界面\frm_PointsManage.cs">
+    <Compile Include="Machine\Core\CheckDoors.cs" />
+    <Compile Include="Machine\Core\clsPointMove.cs" />
+    <Compile Include="Machine\Core\clsPointsMoveManage.cs" />
+    <Compile Include="Machine\Core\ConnectionControl.cs" />
+    <Compile Include="Machine\Core\EnumParam.cs" />
+    <Compile Include="Machine\Core\HardWareControl.cs" />
+    <Compile Include="Machine\Core\Local login.cs" />
+    <Compile Include="Machine\Process\Alignment.cs" />
+    <Compile Include="Machine\Process\AxisCalibration.cs" />
+    <Compile Include="Machine\Process\AxisTakeIn.cs" />
+    <Compile Include="Machine\Process\AxisTakeOut.cs" />
+    <Compile Include="Machine\Process\IOConvert.cs" />
+    <Compile Include="Machine\Process\LinkMachine.cs" />
+    <Compile Include="Machine\Runners\MachineOneRunner\RunnerOutBuffer.cs" />
+    <Compile Include="Machine\Runners\MachineTwoRunner\OutPlcRunnerIn.cs" />
+    <Compile Include="Machine\Runners\MachineTwoRunner\OutRunnerOut.cs" />
+    <Compile Include="Machine\Runners\MachineTwoRunner\RunnerInBuffer.cs" />
+    <Compile Include="Machine\Process\OtherMachineFlow.cs" />
+    <Compile Include="Infrastructure\Communication\PLCConnection.cs" />
+    <Compile Include="Infrastructure\Communication\CacheConnection.cs" />
+    <Compile Include="Machine\Runners\MachineOneRunner\PlcRunnerIn.cs" />
+    <Compile Include="Machine\Process\ProductPoint.cs" />
+    <Compile Include="Machine\Process\RunnerIn.cs" />
+    <Compile Include="Machine\Runners\MachineOneRunner\RunnerOut.cs" />
+    <Compile Include="Machine\Process\RunnerManager.cs" />
+    <Compile Include="Mes\Legacy\MesMachineState.cs" />
+    <Compile Include="Mes\Legacy\MesPostData.cs" />
+    <Compile Include="Mes\Legacy\MESDataDefine.cs" />
+    <Compile Include="Mes\Legacy\MesResult.cs" />
+    <Compile Include="Mes\Legacy\POSTClass.cs" />
+    <Compile Include="Shared\Commons.cs" />
+    <Compile Include="Shared\CowainCharts.cs" />
+    <Compile Include="Shared\ConvertHelper.cs" />
+    <Compile Include="Infrastructure\Data\JsonHelper.cs" />
+    <Compile Include="Shared\MessageBoxHelper.cs" />
+    <Compile Include="Infrastructure\Communication\mySocket.cs" />
+    <Compile Include="Infrastructure\Data\MySqlSQLSugar.cs" />
+    <Compile Include="Mes\Hive\HIVEDataDefine.cs" />
+    <Compile Include="Mes\Hive\HiveMachineState.cs" />
+    <Compile Include="Mes\Hive\ZIPHelper.cs" />
+    <Compile Include="Infrastructure\Logging\LogAuto.cs" />
+    <Compile Include="Mes\Bean\MESFlowResult.cs" />
+    <Compile Include="Mes\Bean\RequestInfo.cs" />
+    <Compile Include="Mes\Control\HIVEControl.cs" />
+    <Compile Include="Mes\Control\MESControl.cs" />
+    <Compile Include="Mes\Flows\GTK\GTKMESFlow.cs" />
+    <Compile Include="Mes\Flows\GTK\GTKMESFlow_AfterProduction.cs" />
+    <Compile Include="Mes\Flows\GTK\GTKMESFlow_BeforeProduction.cs" />
+    <Compile Include="Mes\Flows\GTK\GTKMESFlow_HIVEStateToMes.cs" />
+    <Compile Include="Mes\Flows\GTK\GTKMESFlow_Merge.cs" />
+    <Compile Include="Mes\Flows\HIVE\HIVEFlow.cs" />
+    <Compile Include="Mes\Flows\HIVE\HIVEFlow_Merge.cs" />
+    <Compile Include="Mes\Flows\ICT\ICTMESFlow.cs" />
+    <Compile Include="Mes\Flows\ICT\ICTMESFlow_AfterProduction.cs" />
+    <Compile Include="Mes\Flows\ICT\ICTMESFlow_BeforeProduction.cs" />
+    <Compile Include="Mes\Flows\ICT\ICTMESFlow_HIVEStateToMes.cs" />
+    <Compile Include="Mes\Flows\ICT\ICTMESFlow_Merge.cs" />
+    <Compile Include="Mes\Flows\IMESFlow.cs" />
+    <Compile Include="Mes\Flows\MESFlowBase.cs" />
+    <Compile Include="Mes\Flows\PDCA\PDCAFlow.cs" />
+    <Compile Include="Mes\Flows\PDCA\PDCAFlow_PDCAReadCode.cs" />
+    <Compile Include="Mes\Flows\PDCA\PDCAFlow_PDCAUploadImg.cs" />
+    <Compile Include="Mes\Core\HashkeyGetSHA1.cs" />
+    <Compile Include="Mes\Core\HTTPRequest.cs" />
+    <Compile Include="Mes\Tool\BaseNettyTCPClient.cs" />
+    <Compile Include="Mes\Tool\BaseNettyTCPServer.cs" />
+    <Compile Include="Mes\Tool\FileTool.cs" />
+    <Compile Include="Mes\Tool\InternetTool.cs" />
+    <Compile Include="Mes\Tool\RequestTool.cs" />
+    <Compile Include="Mes\Tool\TimeTool.cs" />
+    <Compile Include="Infrastructure\Data\Models\HolderCaChe.cs" />
+    <Compile Include="Infrastructure\Data\Models\NoEnterHolderCaChe.cs" />
+    <Compile Include="Infrastructure\Logging\Remote.cs" />
+    <Compile Include="Infrastructure\Runtime\RunDataDefine.cs" />
+    <Compile Include="Infrastructure\Configuration\GetLanguage.cs" />
+    <Compile Include="Mes\Hive\HIVE.cs" />
+    <Compile Include="Infrastructure\Configuration\JudgeLanguage.cs" />
+    <Compile Include="Machine\Core\clsMachine.cs" />
+    <Compile Include="Machine\Core\MachineDataDefine.cs" />
+    <Compile Include="Machine\Core\MErrorDefine.cs" />
+    <Compile Include="Machine\Core\clsMSignalTower.cs" />
+    <Compile Include="Infrastructure\Communication\NetClient.cs" />
+    <Compile Include="Infrastructure\Configuration\ReadAndWriteConfig.cs" />
+    <Compile Include="Infrastructure\Communication\RS232.cs" />
+    <Compile Include="UI\Manual\frm_PointsManage.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormView\3手动界面\frm_PointsManage.Designer.cs">
+    <Compile Include="UI\Manual\frm_PointsManage.Designer.cs">
       <DependentUpon>frm_PointsManage.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormView\4弹窗\dia_AddNewMSG.cs">
+    <Compile Include="UI\Dialogs\dia_AddNewMSG.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormView\4弹窗\dia_AddNewMSG.Designer.cs">
+    <Compile Include="UI\Dialogs\dia_AddNewMSG.Designer.cs">
       <DependentUpon>dia_AddNewMSG.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormView\4弹窗\dia_EMG.cs">
+    <Compile Include="UI\Dialogs\dia_EMG.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormView\4弹窗\dia_EMG.designer.cs">
+    <Compile Include="UI\Dialogs\dia_EMG.designer.cs">
       <DependentUpon>dia_EMG.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormView\4弹窗\dia_LADForm.cs">
+    <Compile Include="UI\Dialogs\dia_LADForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormView\4弹窗\dia_LADForm.Designer.cs">
+    <Compile Include="UI\Dialogs\dia_LADForm.Designer.cs">
       <DependentUpon>dia_LADForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormView\4弹窗\dia_Login_Remote.cs">
+    <Compile Include="UI\Dialogs\dia_Login_Remote.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormView\4弹窗\dia_Login_Remote.Designer.cs">
+    <Compile Include="UI\Dialogs\dia_Login_Remote.Designer.cs">
       <DependentUpon>dia_Login_Remote.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormView\4弹窗\dia_ShowModel.cs">
+    <Compile Include="UI\Dialogs\dia_ShowModel.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormView\4弹窗\dia_ShowModel.Designer.cs">
+    <Compile Include="UI\Dialogs\dia_ShowModel.Designer.cs">
       <DependentUpon>dia_ShowModel.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormView\4弹窗\frm_HardWare.cs">
+    <Compile Include="UI\Dialogs\frm_HardWare.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormView\4弹窗\frm_HardWare.Designer.cs">
+    <Compile Include="UI\Dialogs\frm_HardWare.Designer.cs">
       <DependentUpon>frm_HardWare.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormView\4弹窗\frm_HealthWarm.cs">
+    <Compile Include="UI\Dialogs\frm_HealthWarm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormView\4弹窗\frm_HealthWarm.Designer.cs">
+    <Compile Include="UI\Dialogs\frm_HealthWarm.Designer.cs">
       <DependentUpon>frm_HealthWarm.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormView\4弹窗\frm_ModeSelect.cs">
+    <Compile Include="UI\Dialogs\frm_ModeSelect.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormView\4弹窗\frm_ModeSelect.Designer.cs">
+    <Compile Include="UI\Dialogs\frm_ModeSelect.Designer.cs">
       <DependentUpon>frm_ModeSelect.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormView\4弹窗\frm_Maintenance.cs">
+    <Compile Include="UI\Dialogs\frm_Maintenance.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormView\4弹窗\frm_Maintenance.Designer.cs">
+    <Compile Include="UI\Dialogs\frm_Maintenance.Designer.cs">
       <DependentUpon>frm_Maintenance.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormView\4弹窗\frm_ErrorDlg.cs">
+    <Compile Include="UI\Dialogs\frm_ErrorDlg.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormView\4弹窗\frm_ErrorDlg.designer.cs">
+    <Compile Include="UI\Dialogs\frm_ErrorDlg.designer.cs">
       <DependentUpon>frm_ErrorDlg.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormView\4弹窗\frm_LoadingDlg.cs">
+    <Compile Include="UI\Dialogs\frm_LoadingDlg.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormView\4弹窗\frm_LoadingDlg.designer.cs">
+    <Compile Include="UI\Dialogs\frm_LoadingDlg.designer.cs">
       <DependentUpon>frm_LoadingDlg.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormView\3手动界面\frm_Manul.cs">
+    <Compile Include="UI\Manual\frm_Manul.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormView\3手动界面\frm_Manul.designer.cs">
+    <Compile Include="UI\Manual\frm_Manul.designer.cs">
       <DependentUpon>frm_Manul.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormView\3手动界面\frm_ManulPoint.cs">
+    <Compile Include="UI\Manual\frm_ManulPoint.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormView\3手动界面\frm_ManulPoint.Designer.cs">
+    <Compile Include="UI\Manual\frm_ManulPoint.Designer.cs">
       <DependentUpon>frm_ManulPoint.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormView\2参数界面\frm_Recipe.cs">
+    <Compile Include="UI\Settings\frm_Recipe.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormView\2参数界面\frm_Recipe.designer.cs">
+    <Compile Include="UI\Settings\frm_Recipe.designer.cs">
       <DependentUpon>frm_Recipe.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormView\2参数界面\frm_Teach.cs">
+    <Compile Include="UI\Settings\frm_Teach.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormView\2参数界面\frm_Teach.designer.cs">
+    <Compile Include="UI\Settings\frm_Teach.designer.cs">
       <DependentUpon>frm_Teach.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormView\2参数界面\frm_TeachIOView.cs">
+    <Compile Include="UI\Settings\frm_TeachIOView.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormView\2参数界面\frm_TeachIOView.designer.cs">
+    <Compile Include="UI\Settings\frm_TeachIOView.designer.cs">
       <DependentUpon>frm_TeachIOView.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormView\2参数界面\frm_TeachMotorView.cs">
+    <Compile Include="UI\Settings\frm_TeachMotorView.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormView\2参数界面\frm_TeachMotorView.designer.cs">
+    <Compile Include="UI\Settings\frm_TeachMotorView.designer.cs">
       <DependentUpon>frm_TeachMotorView.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormView\2参数界面\frm_TeachParameter.cs">
+    <Compile Include="UI\Settings\frm_TeachParameter.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormView\2参数界面\frm_TeachParameter.Designer.cs">
+    <Compile Include="UI\Settings\frm_TeachParameter.Designer.cs">
       <DependentUpon>frm_TeachParameter.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormView\2参数界面\frm_TeachValveView.cs">
+    <Compile Include="UI\Settings\frm_TeachValveView.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormView\2参数界面\frm_TeachValveView.designer.cs">
+    <Compile Include="UI\Settings\frm_TeachValveView.designer.cs">
       <DependentUpon>frm_TeachValveView.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormView\容器界面\frm_Main.cs">
+    <Compile Include="UI\Shell\frm_Main.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormView\容器界面\frm_Main.Designer.cs">
+    <Compile Include="UI\Shell\frm_Main.Designer.cs">
       <DependentUpon>frm_Main.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormView\最新一级界面\HomeForm.cs">
+    <Compile Include="UI\Pages\HomeForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormView\最新一级界面\HomeForm.Designer.cs">
+    <Compile Include="UI\Pages\HomeForm.Designer.cs">
       <DependentUpon>HomeForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormView\最新一级界面\SettingForm.cs">
+    <Compile Include="UI\Pages\SettingForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormView\最新一级界面\SettingForm.Designer.cs">
+    <Compile Include="UI\Pages\SettingForm.Designer.cs">
       <DependentUpon>SettingForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
@@ -406,79 +406,79 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <Compile Include="Flow\Common\SQLSugarHelper.cs" />
+    <Compile Include="Infrastructure\Data\SQLSugarHelper.cs" />
     <Compile Include="Web References\WebReferencePicture\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.map</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="FormView\3手动界面\frm_PointsManage.resx">
+    <EmbeddedResource Include="UI\Manual\frm_PointsManage.resx">
       <DependentUpon>frm_PointsManage.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormView\4弹窗\dia_AddNewMSG.resx">
+    <EmbeddedResource Include="UI\Dialogs\dia_AddNewMSG.resx">
       <DependentUpon>dia_AddNewMSG.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormView\4弹窗\dia_EMG.resx">
+    <EmbeddedResource Include="UI\Dialogs\dia_EMG.resx">
       <DependentUpon>dia_EMG.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormView\4弹窗\dia_LADForm.resx">
+    <EmbeddedResource Include="UI\Dialogs\dia_LADForm.resx">
       <DependentUpon>dia_LADForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormView\4弹窗\dia_Login_Remote.resx">
+    <EmbeddedResource Include="UI\Dialogs\dia_Login_Remote.resx">
       <DependentUpon>dia_Login_Remote.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormView\4弹窗\dia_ShowModel.resx">
+    <EmbeddedResource Include="UI\Dialogs\dia_ShowModel.resx">
       <DependentUpon>dia_ShowModel.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormView\4弹窗\frm_HardWare.resx">
+    <EmbeddedResource Include="UI\Dialogs\frm_HardWare.resx">
       <DependentUpon>frm_HardWare.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormView\4弹窗\frm_HealthWarm.resx">
+    <EmbeddedResource Include="UI\Dialogs\frm_HealthWarm.resx">
       <DependentUpon>frm_HealthWarm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormView\4弹窗\frm_ModeSelect.resx">
+    <EmbeddedResource Include="UI\Dialogs\frm_ModeSelect.resx">
       <DependentUpon>frm_ModeSelect.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormView\4弹窗\frm_Maintenance.resx">
+    <EmbeddedResource Include="UI\Dialogs\frm_Maintenance.resx">
       <DependentUpon>frm_Maintenance.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormView\4弹窗\frm_ErrorDlg.resx">
+    <EmbeddedResource Include="UI\Dialogs\frm_ErrorDlg.resx">
       <DependentUpon>frm_ErrorDlg.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormView\4弹窗\frm_LoadingDlg.resx">
+    <EmbeddedResource Include="UI\Dialogs\frm_LoadingDlg.resx">
       <DependentUpon>frm_LoadingDlg.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormView\3手动界面\frm_Manul.resx">
+    <EmbeddedResource Include="UI\Manual\frm_Manul.resx">
       <DependentUpon>frm_Manul.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormView\3手动界面\frm_ManulPoint.resx">
+    <EmbeddedResource Include="UI\Manual\frm_ManulPoint.resx">
       <DependentUpon>frm_ManulPoint.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormView\2参数界面\frm_Recipe.resx">
+    <EmbeddedResource Include="UI\Settings\frm_Recipe.resx">
       <DependentUpon>frm_Recipe.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormView\2参数界面\frm_Teach.resx">
+    <EmbeddedResource Include="UI\Settings\frm_Teach.resx">
       <DependentUpon>frm_Teach.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormView\2参数界面\frm_TeachIOView.resx">
+    <EmbeddedResource Include="UI\Settings\frm_TeachIOView.resx">
       <DependentUpon>frm_TeachIOView.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormView\2参数界面\frm_TeachMotorView.resx">
+    <EmbeddedResource Include="UI\Settings\frm_TeachMotorView.resx">
       <DependentUpon>frm_TeachMotorView.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormView\2参数界面\frm_TeachParameter.resx">
+    <EmbeddedResource Include="UI\Settings\frm_TeachParameter.resx">
       <DependentUpon>frm_TeachParameter.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormView\2参数界面\frm_TeachValveView.resx">
+    <EmbeddedResource Include="UI\Settings\frm_TeachValveView.resx">
       <DependentUpon>frm_TeachValveView.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormView\容器界面\frm_Main.resx">
+    <EmbeddedResource Include="UI\Shell\frm_Main.resx">
       <DependentUpon>frm_Main.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormView\最新一级界面\SettingForm.resx">
+    <EmbeddedResource Include="UI\Pages\SettingForm.resx">
       <DependentUpon>SettingForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
