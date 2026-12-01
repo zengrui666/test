@@ -364,31 +364,6 @@ namespace Cowain_AutoMotion.Machine
                                 //拿到产品SN
                                 RunnerIn.product.SN = result.outParameters["产品码"];
 
-                                #region 数据库串机 取消
-                                //try
-                                //{
-                                //    NoEnterHolderCaChe noEnterHolderCaChe = MySqlSQLSugar.mDb.Queryable<NoEnterHolderCaChe>().First(t => t.SN == RunnerIn.product.SN);
-                                //    if (noEnterHolderCaChe != null)
-                                //    {
-                                //        HolderCaChe holderCaChe = new HolderCaChe();
-                                //        holderCaChe.SN = noEnterHolderCaChe.SN;
-                                //        holderCaChe.UCID = noEnterHolderCaChe.UCID;
-                                //        holderCaChe.GlueTime = noEnterHolderCaChe.GlueTime;
-                                //        holderCaChe.EnterTime = DateTime.Now;
-                                //        //MySqlSQLSugar.mDb.BeginTran();
-                                //        LogAuto.Notify("将数据记录到已进站数据库！！！", (int)MachineStation.主监控, LogLevel.Info);
-                                //        MySqlSQLSugar.mDb.Insertable(holderCaChe).ExecuteCommand();
-                                //        LogAuto.Notify("将数据在未进站数据库中删除！！！", (int)MachineStation.主监控, LogLevel.Info);
-                                //        MySqlSQLSugar.mDb.Deleteable<NoEnterHolderCaChe>(new NoEnterHolderCaChe { SN = RunnerIn.product.SN }).ExecuteCommandHasChange();
-                                //        // MySqlSQLSugar.mDb.CommitTran();
-                                //        ShowLogintoSettingTextBox1();
-                                //    }
-                                //}
-                                //catch (Exception ex)
-                                //{
-                                //    LogAuto.SaveMySqlErrLog("MySql数据库异常 SN:" + RunnerIn.product.SN + " 结果" + ex.Message);
-                                //}
-                                #endregion
 
                                 if (MachineDataDefine.b_UseLAD && MachineDataDefine.LADModel == 2)
                                 {

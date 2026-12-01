@@ -1560,47 +1560,7 @@ namespace Cowain_AutoMotion.Infrastructure
             }
             catch{}
         }
-        public static void SaveMySqlErrLog(string message)
-        {
-            try
-            {
-                string fileName;
-                fileName = string.Format("{0}.txt", DateTime.Now.ToString("yyyy_MM_dd"));
-                string outputPath = @"D:\DATA\串机记录\MySqlErr\";
-                if (!Directory.Exists(outputPath))
-                {
-                    Directory.CreateDirectory(outputPath);
-                }
-                string fullFileName = Path.Combine(outputPath, fileName);
-                System.IO.FileStream fs;
-                StreamWriter sw;
-                if (!File.Exists(fullFileName))
-                {
-                    fs = new System.IO.FileStream(fullFileName, System.IO.FileMode.Append, System.IO.FileAccess.Write, FileShare.Read);
-                    sw = new StreamWriter(fs, System.Text.Encoding.Default);
-                    sw.WriteLine(DateTime.Now.ToString("HH:mm:ss") + "   " + message);
-                    sw.Close();
-                    fs.Close();
-
-                }
-                else
-                {
-                    fs = new System.IO.FileStream(fullFileName, System.IO.FileMode.Append, System.IO.FileAccess.Write, FileShare.Read);
-                    sw = new StreamWriter(fs, System.Text.Encoding.Default);
-                    sw.WriteLine(DateTime.Now.ToString("HH:mm:ss") + "   " + message);
-                    sw.Close();
-                    fs.Close();
-                }
-
-            }
-            catch
-            {
-
-
-            }
-        }
         static object locke = new object();
-        // 假设这是你记录日志的方法
         public static void SaveHoldCacheLog(string message)
         {
             try

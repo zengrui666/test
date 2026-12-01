@@ -207,7 +207,6 @@ namespace Cowain_AutoMotion.Infrastructure
             // 更新操作的代码
             //public void UpdateSampleData(SqlSugarClient db, string newSn, DateTime newdatetime, int newID, string oldSn)
             //{
-            //    var updateObj = new NoEnterHolderCaChe { UCID = newSn ,datetime= newdatetime, ID= newID }; // 新的数据
             //    var updateCount = db.Updateable(updateObj)
             //                         .Where(it => it.UCID == oldSn) // 更新条件
             //                         .ExecuteCommand(); // 执行更新

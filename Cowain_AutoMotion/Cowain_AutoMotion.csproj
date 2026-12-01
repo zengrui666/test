@@ -129,10 +129,6 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>bin\x64\Debug\ModuleAPI.dll</HintPath>
     </Reference>
-    <Reference Include="MySql.Data, Version=8.0.26.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>bin\x64\Debug\MySql.Data.dll</HintPath>
-    </Reference>
     <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>bin\x64\Debug\Newtonsoft.Json.dll</HintPath>
@@ -196,7 +192,6 @@
     <Compile Include="Machine\Runners\MachineTwoRunner\RunnerInBuffer.cs" />
     <Compile Include="Machine\Process\OtherMachineFlow.cs" />
     <Compile Include="Infrastructure\Communication\PLCConnection.cs" />
-    <Compile Include="Infrastructure\Communication\CacheConnection.cs" />
     <Compile Include="Machine\Runners\MachineOneRunner\PlcRunnerIn.cs" />
     <Compile Include="Machine\Process\ProductPoint.cs" />
     <Compile Include="Machine\Process\RunnerIn.cs" />
@@ -209,7 +204,6 @@
     <Compile Include="Infrastructure\Data\JsonHelper.cs" />
     <Compile Include="Shared\MessageBoxHelper.cs" />
     <Compile Include="Infrastructure\Communication\mySocket.cs" />
-    <Compile Include="Infrastructure\Data\MySqlSQLSugar.cs" />
     <Compile Include="Mes\Hive\HIVEDataDefine.cs" />
     <Compile Include="Mes\Hive\HiveMachineState.cs" />
     <Compile Include="Mes\Hive\ZIPHelper.cs" />
@@ -240,8 +234,6 @@
     <Compile Include="Mes\Tool\InternetTool.cs" />
     <Compile Include="Mes\Tool\RequestTool.cs" />
     <Compile Include="Mes\Tool\TimeTool.cs" />
-    <Compile Include="Infrastructure\Data\Models\HolderCaChe.cs" />
-    <Compile Include="Infrastructure\Data\Models\NoEnterHolderCaChe.cs" />
     <Compile Include="Infrastructure\Logging\Remote.cs" />
     <Compile Include="Infrastructure\Runtime\RunDataDefine.cs" />
     <Compile Include="Infrastructure\Configuration\GetLanguage.cs" />

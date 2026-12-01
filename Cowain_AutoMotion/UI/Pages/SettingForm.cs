@@ -16,7 +16,6 @@ using MotionBase;
 using Chart;
 using System.Linq.Expressions;
 using System.IO;
-using static Cowain_AutoMotion.Infrastructure.MySqlSQLSugar;
 
 namespace Cowain_AutoMotion.UI
 {

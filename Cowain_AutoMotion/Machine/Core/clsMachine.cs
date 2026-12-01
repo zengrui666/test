@@ -35,7 +35,6 @@ namespace Cowain_AutoMotion.Machine
         public clsPointsMoveManage clsPointsMoveManage;
         public RunnerManager workProcess_RunnerManager;
 
-        public CacheConnection otherMachine = new CacheConnection();//串机
         public PLCConnection plcConnection;// = new PLCConnection();//串机
         public LinkMachine linkMachine= new LinkMachine();
         public clsMachine() : base()
@@ -1048,40 +1047,6 @@ namespace Cowain_AutoMotion.Machine
         {
             m_bPausing = false;
             pfrmMain.ChangeRunPic(enRunstate.enPause);
-        }
-        internal bool ResServer()
-        {
-            if (MachineDataDefine.machineState.Usecache)
-            {
-                try
-                {
-                    if (otherMachine.socketSever._listener != null)
-                    {
-                        otherMachine.socketSever.Close();//关闭当前的TcpListener
-                        otherMachine.socketSever._listener = null;//释放资源
-                    }
-                    return otherMachine.socketSever.Start(MachineDataDefine.machineState.ServerPort.ToString());
-                }
-                catch
-                {
-                    return false;
-                }
-            }
-            return false;
-        }
-
-        internal bool CloseServer()
-        {
-            try
-            {
-                otherMachine.socketSever.Close();
-                otherMachine.socketSever._listener = null;//释放资源
-                return true;
-            }
-            catch
-            {
-                return false;
-            }
         }
 
         public void ErrorToMes(string msg)

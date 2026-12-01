@@ -582,14 +582,6 @@ namespace Cowain_AutoMotion.Machine
         public int CylinderCount { get; set; } = 0;
         [Category("当前膨胀气缸动作次数"), DisplayName("当前膨胀气缸动作次数"), Description("当前膨胀气缸动作次数")]
         public int CurrentCylinderCount { get; set; } = 0;
-        [Category("MySQL数据库"), DisplayName("MySQL数据库IP"), Description("MySQL数据库IP")]
-        public string MySQLIP { get; set; } = "127.0.0.1";
-        [Category("MySQL数据库"), DisplayName("MySQL数据库用户"), Description("MySQL数据库用户")]
-        public string MySQLUserID { get; set; } = "root";
-        [Category("MySQL数据库"), DisplayName("MySQL数据库密码"), Description("MySQL数据库密码")]
-        public string MySQLPassword { get; set; } = "123456";
-        [Category("MySQL数据库"), DisplayName("MySQL数据库名称"), Description("MySQL数据库名称")]
-        public string MySQLDatabase { get; set; } = "cowain";
     }
     /// <summary>
     /// 设备启禁用集合
@@ -717,22 +709,6 @@ namespace Cowain_AutoMotion.Machine
         /// </summary>
         public int NGNumTime = 60;
 
-        /// <summary>
-        /// 是否启用缓存服务器
-        /// </summary>
-        public bool Usecache = false;
-        /// <summary>
-        /// 客户端端口号
-        /// </summary>
-        public int ServerPort = 9000;
-        /// <summary>
-        /// 超过几秒删除
-        /// </summary>
-        public int DeleteTime = 0;
-        /// <summary>
-        /// 允许缓存未进站个数
-        /// </summary>
-        public int NoEnter = 0;
 
         /// <summary>
         /// 可点胶个数

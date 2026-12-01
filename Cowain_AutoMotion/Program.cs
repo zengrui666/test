@@ -52,7 +52,6 @@ namespace Cowain_AutoMotion
             HIVEDataDefine.ReadParams();
             Connections.Instance.initial();
             // WeighGlueDefine.ReadParams();
-            MySqlSQLSugar.InitMysql();
             Process curProcess = Process.GetCurrentProcess();
             curProcess.PriorityClass = ProcessPriorityClass.High;
             Application.Run(frm_Main.GetInstance());

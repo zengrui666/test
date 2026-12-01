@@ -15,9 +15,7 @@ using static Cowain_AutoMotion.Infrastructure.SQLSugarHelper;
 using static Cowain_AutoMotion.Machine.MErrorDefine;
 using System.Windows.Forms;
 using System.Diagnostics;
-using static Cowain_AutoMotion.Infrastructure.MySqlSQLSugar;
 using System.IO;
-using MySqlX.XDevAPI.Common;
 using static Cowain_AutoMotion.Machine.RunnerIn;
 using System.Data;
 using Newtonsoft.Json;
@@ -2045,42 +2043,6 @@ namespace Cowain_AutoMotion.Machine
                         break;
                     case AlignmentMode_WorkStep.等待做料完成信号置位:
 
-                        #region 数据库串机，取消
-                        //try
-                        //{
-                        //    holderCaChe = MySqlSQLSugar.mDb.Queryable<HolderCaChe>().Where(t => t.SN == Alignment.product.SN).First();
-                        //}
-                        //catch (Exception e)
-                        //{
-                        //    LogAuto.SaveMySqlErrLog("获取数据库异常 SN:" + Alignment.product.SN + " 结果" + e.Message);
-                        //}
-
-                        //if (holderCaChe != null)
-                        //{
-                        //    try
-                        //    {
-                        //        opentime = Convert.ToInt32((holderCaChe.EnterTime - holderCaChe.GlueTime).TotalSeconds);
-                        //    }
-                        //    catch (Exception)
-                        //    {
-                        //        opentime = 0;
-                        //    }
-                        //}
-                        //else
-                        //{
-                        //    opentime = 0;
-                        //}
-                        ////作料结束，清除数据库
-                        //try
-                        //{
-                        //    MySqlSQLSugar.mDb.Deleteable<HolderCaChe>(new HolderCaChe { SN = Alignment.product.SN }).ExecuteCommandHasChange();
-                        //    ShowLogintoSettingTextBox11();
-                        //}
-                        //catch (Exception e)
-                        //{
-                        //    LogAuto.SaveMySqlErrLog("清除数据库异常 SN:" + Alignment.product.SN + " 结果" + e.Message);
-                        //}
-                        #endregion
 
                         if (流道NG抛料)
                         {
