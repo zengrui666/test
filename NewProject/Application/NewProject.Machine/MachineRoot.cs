@@ -108,6 +108,10 @@ namespace NewProject.Machine
         /// <summary>
         /// 开始自动运行。
         /// 前提：已经 Initialize，根节点和工位都在“待命”。
+        ///
+        /// 当前只有一个工位，所以直接对根节点和 _station 调用 DoStep。
+        /// 增加到多个工位时，不要在这里递归 ChildList 全部 DoStep：
+        /// 应在 StepCycle 中按安全条件和工艺顺序逐个启动（见 StepCycle 注释）。
         /// </summary>
         public void StartAuto()
         {
@@ -134,6 +138,10 @@ namespace NewProject.Machine
         /// <summary>
         /// 回 HOME。
         /// 先 Stop 让根节点回到待命，再分别触发根节点和工位的 DoHomeStep。
+        ///
+        /// 多工位时不要在这里递归所有子节点 DoHomeStep：
+        /// 应在 HomeCycle 中按“先安全位、再缩回气缸、最后轴回原点”的顺序编排
+        /// （见 HomeCycle 注释）。
         /// </summary>
         public void DoHome()
         {
@@ -176,15 +184,38 @@ namespace NewProject.Machine
         }
 
         /// <summary>
-        /// 停止自动运行，根节点和工位都回到待命。
+        /// 停止自动运行。
+        ///
+        /// 安全原则：停止要尽快作用到整棵子树，因此这里递归停止所有子节点，
+        /// 最后再停止根节点自身。
+        ///
+        /// 注意：StopSubtree 只对子节点调用 Stop，不对 this 调用，
+        /// 避免再次进入本方法造成无限递归。
         /// </summary>
         public override void Stop()
         {
             _sim.SetInput("允许启动", false);
+
+            // 先递归停止所有子节点（含孙节点），最后停根节点自身。
+            StopSubtree(this);
             base.Stop();
-            _station.Stop();
+
             _paused = false;
             _ctx.Ui.SetMachineState("待命");
+        }
+
+        /// <summary>
+        /// 递归停止 node 的所有子节点。
+        /// 不调用 node.Stop()，由调用方决定是否停止 node 自身。
+        /// 停止顺序：先停最深层子节点，再停上层节点。
+        /// </summary>
+        private static void StopSubtree(Base node)
+        {
+            foreach (Base child in node.ChildList.Values)
+            {
+                StopSubtree(child);
+                child.Stop();
+            }
         }
 
         /// <summary>
@@ -200,6 +231,44 @@ namespace NewProject.Machine
         /// <summary>
         /// 根节点的自动步骤。骨架阶段不处理系统级逻辑。
         /// 后续可在这里加入按钮、安全门、急停、灯塔等系统逻辑。
+        ///
+        /// 多工位启动编排示例（示意，实际工位名按新项目替换）：
+        ///
+        /// private enum RootStep
+        /// {
+        ///     Start = 0,
+        ///     等待安全条件,
+        ///     启动入料,
+        ///     启动取料,
+        ///     启动对位,
+        ///     启动出料,
+        ///     运行,
+        /// }
+        ///
+        /// switch ((RootStep)m_nStep)
+        /// {
+        ///     case RootStep.等待安全条件:
+        ///         if (!IsSafe()) return;              // 安全门/气压/急停等
+        ///         m_nStep = (int)RootStep.启动入料;
+        ///         break;
+        ///
+        ///     case RootStep.启动入料:
+        ///         if (_runnerIn.DoStep(0))            // 只在待命时成功
+        ///             m_nStep = (int)RootStep.启动取料;
+        ///         break;
+        ///
+        ///     case RootStep.启动取料:
+        ///         if (_axisTakeIn.isIDLE() && _axisTakeIn.DoStep(0))
+        ///             m_nStep = (int)RootStep.启动对位;
+        ///         break;
+        ///
+        ///     // ... 对位、出料、流道管理依次启动
+        /// }
+        ///
+        /// 关键原则：
+        /// - 不要在这里递归调用所有子节点的 DoStep；
+        /// - 每个子节点只在“待命且前置条件满足”时启动；
+        /// - 启动顺序与工艺/安全相关，不要一次性全部启动。
         /// </summary>
         public override void StepCycle(ref double dbTime)
         {
@@ -208,6 +277,19 @@ namespace NewProject.Machine
         /// <summary>
         /// 根节点的回 Home 步骤。
         /// 等工位回 Home 完成后，根节点自己才结束回 Home。
+        ///
+        /// 多工位回原建议顺序（示意）：
+        /// 1. 判断安全位（夹爪松开、顶升下降、无载具）；
+        /// 2. 缩回气缸/压板，避免轴运动时碰撞；
+        /// 3. 按顺序调用子工位 DoHomeStep(0)：
+        ///    - 入料/出料流道；
+        ///    - 取料轴；
+        ///    - 对位站；
+        ///    - 流道管理；
+        /// 4. 等待各子工位 GetStatus()==待命 或 isIDLE() 后，再进入下一步；
+        /// 5. 全部完成后，根节点置待命并置 m_bHomeCompleted。
+        ///
+        /// 不要一次性递归所有子节点 DoHomeStep：回原顺序和碰撞风险强相关。
         /// </summary>
         public override void HomeCycle(ref double dbTime)
         {

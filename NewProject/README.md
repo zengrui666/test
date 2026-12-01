@@ -190,6 +190,15 @@ public override void StepCycle(ref double dbTime)
 
 `EmptyStation` 已经用它实现“动作保持 500ms”。
 
+## 5.2 多工位时的启动 / 回原 / 停止
+
+- **停止**：`MachineRoot.Stop()` 使用 `StopSubtree` 递归停止所有子节点，确保任何工位都能尽快停下。
+- **启动**：不要递归调用所有子节点的 `DoStep`。由根节点在 `StepCycle` 中按安全条件和工艺顺序逐个启动。
+- **回原**：不要递归调用所有子节点的 `DoHomeStep`。由根节点在 `HomeCycle` 中按“安全位 → 缩回气缸 → 轴回原点”的顺序编排。
+- 每个子节点只有在“待命且前置条件满足”时才能 `DoStep/DoHomeStep`。
+
+`MachineRoot.StepCycle` / `HomeCycle` 的注释里保留了多工位编排示例。
+
 ## 6. 接入真实硬件的下一步
 
 1. **实现 `MotionHardwareService : IHardwareService`**
