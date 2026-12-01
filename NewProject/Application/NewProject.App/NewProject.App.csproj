@@ -8,6 +8,8 @@
     <RootNamespace>NewProject.App</RootNamespace>
     <AssemblyName>NewProject.App</AssemblyName>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <!-- net48 + PlatformTarget=x64 时 SDK 会使用 win7-x64 RID；显式声明避免 restore/build 资产不一致 -->
+    <RuntimeIdentifiers>win7-x64</RuntimeIdentifiers>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\Framework\Cowain.Framework.Abstractions\Cowain.Framework.Abstractions.csproj" />
