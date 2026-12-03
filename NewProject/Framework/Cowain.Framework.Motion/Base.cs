@@ -333,6 +333,13 @@ namespace MotionBase
         /// <summary>当前节点使用的参数存储方式。</summary>
         public enSystemDataBaseType m_SystemDataBaseType = enSystemDataBaseType.enMDB;
 
+        /// <summary>
+        /// 初始化时是否为每个子节点创建独立步骤线程。
+        /// 旧架构为 true；新单线程框架在调用 StartInitial 前设为 false，
+        /// 由根节点的 Cycle 递归 Tick 所有子节点。
+        /// </summary>
+        public bool CreateChildStepThreads = true;
+
         /// <summary>当前节点状态，决定 Cycle() 调 StepCycle 还是 HomeCycle。</summary>
         public 狀態 m_Status;
 
@@ -1343,11 +1350,14 @@ namespace MotionBase
                                 SearchValveUseIO();    //取得Valve IO Address
 
 
-                                int iCount = ChildList.Count;
-                                for (int i = 0; i < iCount; i++)
+                                if (CreateChildStepThreads)
                                 {
-                                    StartStepCycle(ChildList[i]);
-                                    getChild(ChildList[i]);
+                                    int iCount = ChildList.Count;
+                                    for (int i = 0; i < iCount; i++)
+                                    {
+                                        StartStepCycle(ChildList[i]);
+                                        getChild(ChildList[i]);
+                                    }
                                 }
                                 Init();
                                 Stop();

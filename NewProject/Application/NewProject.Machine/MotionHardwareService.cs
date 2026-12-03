@@ -19,7 +19,7 @@ namespace NewProject.Machine
     /// - 建议使用 EnumParam_InputIO / EnumParam_OutputIO 的 ToString()，
     ///   避免手写字符串拼错。
     /// </summary>
-    public sealed class MotionHardwareService : IHardwareService
+    public sealed class MotionHardwareService : IMotionHardwareService
     {
         /// <summary>读取输入 IO 的值。</summary>
         public bool GetInput(string name)
@@ -58,6 +58,92 @@ namespace NewProject.Machine
         public string[] GetOutputNames()
         {
             return Base.GetOutputsIOList().Keys.OrderBy(x => x).ToArray();
+        }
+
+        /// <summary>返回所有电机名称。</summary>
+        public string[] GetMotorNames()
+        {
+            return Base.GetMotorList().Keys.OrderBy(x => x).ToArray();
+        }
+
+        /// <summary>返回所有气缸/阀名称。</summary>
+        public string[] GetValveNames()
+        {
+            return Base.GetValveList().Keys.OrderBy(x => x).ToArray();
+        }
+
+        /// <summary>绝对定位。</summary>
+        public bool MoveMotorAbsolute(string name, double position, double speed = 100)
+        {
+            return GetMotorDrv(name).AbsMove(position, speed);
+        }
+
+        /// <summary>相对移动。</summary>
+        public bool MoveMotorRelative(string name, double distance, double speed = 100)
+        {
+            return GetMotorDrv(name).RevMove(distance, speed);
+        }
+
+        /// <summary>执行回原点。</summary>
+        public bool HomeMotor(string name)
+        {
+            return GetMotorDrv(name).DoHome();
+        }
+
+        /// <summary>电机是否空闲。</summary>
+        public bool IsMotorIdle(string name)
+        {
+            return GetMotorDrv(name).isIDLE();
+        }
+
+        /// <summary>读取电机当前位置。</summary>
+        public double GetMotorPosition(string name)
+        {
+            return GetMotorDrv(name).GetPosition();
+        }
+
+        /// <summary>打开气缸/阀。</summary>
+        public bool OpenValve(string name)
+        {
+            return GetValveDrv(name).Open();
+        }
+
+        /// <summary>关闭气缸/阀。</summary>
+        public bool CloseValve(string name)
+        {
+            return GetValveDrv(name).Close();
+        }
+
+        /// <summary>气缸/阀是否空闲。</summary>
+        public bool IsValveIdle(string name)
+        {
+            return GetValveDrv(name).isIDLE();
+        }
+
+        /// <summary>按名称查找电机；不存在时给出明确错误。</summary>
+        private static DrvMotor GetMotorDrv(string name)
+        {
+            Dictionary<string, DrvMotor> list = Base.GetMotorList();
+            EnsureLoaded(list.Count, "电机");
+            DrvMotor motor;
+            if (!list.TryGetValue(name, out motor))
+            {
+                throw new KeyNotFoundException("电机不存在: " + name);
+            }
+            return motor;
+        }
+
+        /// <summary>按名称查找气缸/阀；不存在时给出明确错误。</summary>
+        private static DrvValve GetValveDrv(string name)
+        {
+            Dictionary<string, DrvValve> list = Base.GetValveList();
+            EnsureLoaded(list.Count, "气缸/阀");
+            DrvValve valve;
+            if (!list.TryGetValue(name, out valve))
+            {
+                throw new KeyNotFoundException("气缸/阀不存在: " + name);
+            }
+            return valve;
         }
 
         /// <summary>按名称查找输入 DrvIO；不存在时给出明确错误。</summary>

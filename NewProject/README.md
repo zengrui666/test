@@ -222,11 +222,45 @@ public override void StepCycle(ref double dbTime)
 
 说明：
 - `HardwareMachineRoot.Cycle` 重写为「根节点 + 递归 Tick 子节点」，仍保持单线程调度。
+- 初始化前会创建 `clsMotors` / `clsCylinders` / `clsIO_Ports` 读取 MDB，填充 `MotorList` / `ValveList` / `IOList`；`CreateChildStepThreads=false` 阻止 Base 创建旧式节点线程。
 - 工位必须在 `InitializeHardware()` 完成后再 `AddStation`，避免 Base 给工位创建独立线程。
 - `NewProject.App.csproj` 会把 `ThirdParty\Hardware` 下的 DLL/XML 复制到输出目录，并把 `Data\` 复制到输出目录。
 - `ThirdParty\Hardware\*.dll` 不纳入 Git（EtherCAT DLL 各约 98MB），请按 `ThirdParty\Hardware\README.md` 从汇川驱动目录放置。
 - 开卡失败会记录最后阶段/返回码；初始化成功后启动 `CardHealthMonitor`，每秒检查主站是否处于 OP，掉线/非 OP 时通过 UI 报警。
 - 没有运动卡时，初始化会超时并提示；仿真模式不受影响。
+
+## 5.4 轴 / IO / 气缸调用
+
+工位中通过 `IFlowContext` 获取硬件：
+
+```csharp
+// IO：name 与 Machine.mdb 的 CName 一致
+bool ready = _ctx.Hardware.GetInput("启动按钮");
+_ctx.Hardware.SetOutput("指示灯", true);
+
+// 轴 / 气缸：需要真机实现 IMotionHardwareService
+var motion = (IMotionHardwareService)_ctx.Hardware;
+
+motion.MoveMotorAbsolute("Y1", 100.0, 50);
+motion.MoveMotorRelative("Z1", -5.0, 30);
+motion.HomeMotor("Y1");
+bool motorIdle = motion.IsMotorIdle("Y1");
+double pos = motion.GetMotorPosition("Y1");
+
+motion.OpenValve("夹爪气缸");
+motion.CloseValve("夹爪气缸");
+bool valveIdle = motion.IsValveIdle("夹爪气缸");
+```
+
+名称必须与 `Machine.mdb` 中的 CName 一致，可使用：
+
+```csharp
+motion.GetMotorNames();
+motion.GetValveNames();
+```
+
+或在定义中引用 `EnumParam_Axis` / `EnumParam_Valve` 的 `ToString()`。
+仿真模式下 `SimulationHardwareService` 目前只实现 IO，轴/气缸需要后续补一个仿真实现。
 
 ## 6. 接入真实硬件的下一步
 

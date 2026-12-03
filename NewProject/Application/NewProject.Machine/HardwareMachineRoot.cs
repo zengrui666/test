@@ -1,6 +1,8 @@
 using System.Diagnostics;
 using System.Threading;
 using Cowain.Framework;
+using Cowain_AutoMachine.Flow.IO_Cylinder;
+using Cowain_AutoMachine.Flow.IO_Cylinder_Motor;
 using MotionBase;
 
 namespace NewProject.Machine
@@ -30,6 +32,18 @@ namespace NewProject.Machine
         /// <summary>EtherCAT 主站健康监控；初始化成功后启动。</summary>
         private CardHealthMonitor _health;
 
+        /// <summary>电机表加载节点：读取 MDB 并创建 DrvMotor。</summary>
+        private clsMotors _motorLoader;
+
+        /// <summary>气缸/阀表加载节点：读取 MDB 并创建 DrvValve。</summary>
+        private clsCylinders _cylinderLoader;
+
+        /// <summary>IO 表加载节点：读取 MDB 并创建 DrvIO。</summary>
+        private clsIO_Ports _ioLoader;
+
+        /// <summary>是否已经创建过硬件加载节点。</summary>
+        private bool _loadersCreated;
+
         /// <summary>
         /// 创建真机根节点。
         /// 此时只设置路径，不启动初始化线程。
@@ -43,6 +57,9 @@ namespace NewProject.Machine
             // Base 初始化线程会读取这两个路径。
             SetMachineDataPath(paths.MachineMdb);
             m_strWorkPath = paths.WorkDataFile;
+
+            // 新框架使用根节点单线程递归 Tick，不让 Base 给每个节点创建线程。
+            CreateChildStepThreads = false;
         }
 
         /// <summary>
@@ -62,6 +79,10 @@ namespace NewProject.Machine
 
             _ctx.Ui.SetMachineState("硬件初始化中");
             _ctx.Ui.Log("开始初始化硬件: " + _paths.MachineMdb);
+
+            // 先读取 MDB 表并创建 DrvMotor/DrvValve/DrvIO。
+            // 这些节点不创建独立线程，后续由本类 Cycle 递归 Tick。
+            CreateHardwareLoaders();
 
             StartInitial();
 
@@ -89,6 +110,34 @@ namespace NewProject.Machine
                 : DrvECatCard.LastErrorMessage;
             _ctx.Ui.ShowError("硬件初始化超时: " + detail);
             return false;
+        }
+
+        /// <summary>
+        /// 创建硬件表加载节点：
+        /// - clsMotors 读取 Motors 表并创建 DrvMotor；
+        /// - clsCylinders 读取 Cylinders 表并创建 DrvValve；
+        /// - clsIO_Ports 读取 InPuts/OutPuts 表并创建 DrvIO。
+        ///
+        /// 这些节点本身也会加入 ChildList，Base.DoThread 会加载它们的参数；
+        /// CreateChildStepThreads=false 保证不会给它们创建独立线程。
+        /// </summary>
+        private void CreateHardwareLoaders()
+        {
+            if (_loadersCreated)
+            {
+                return;
+            }
+
+            _loadersCreated = true;
+
+            _motorLoader = new clsMotors(this, 0, _paths.MachineMdb, "", 2000);
+            AddBase(ref _motorLoader.m_NowAddress);
+
+            _cylinderLoader = new clsCylinders(this, 0, _paths.MachineMdb, "", 2000);
+            AddBase(ref _cylinderLoader.m_NowAddress);
+
+            _ioLoader = new clsIO_Ports(this, 0, _paths.MachineMdb, "", 2000);
+            AddBase(ref _ioLoader.m_NowAddress);
         }
 
         /// <summary>
