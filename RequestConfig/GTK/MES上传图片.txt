@@ -1,1 +1,0 @@
-﻿http://10.191.250.235/api/image/upload?sn=产品条码&stationCode=工位&imageType=图片类型

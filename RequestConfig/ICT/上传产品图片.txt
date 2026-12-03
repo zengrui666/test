@@ -1,8 +1,0 @@
-﻿http://10.58.25.36/api/File/UploadFile
-{
-	"terminal_Name": "设备ID",
-	"serial_Number": "产品码",
-	"fileName": "文件名",
-	"equipmentName": "设备名称",
-	"bytes": 文件数据
-}

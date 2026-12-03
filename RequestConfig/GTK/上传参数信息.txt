@@ -1,8 +1,0 @@
-﻿http://10.191.250.234/api/autogate
-{
-	"cmd": 16,
-	"Hwd": "令牌",
-	"Indicator": "ADD_ATTR",
-	"SerializeData": "{\"LineCode\":\"线体\",\"SectionCode\":\"工站\",\"StationCode\":工位,\"OPCategory\":\"UPLOAD_INFOS\",\"OPRequestInfo\":{\"SN\":\"产品条码\",\"machine_type\":\"aoi\",\"first_vision_tossing_ng\":\"0\",\"recheck_result_ok\":\"1\",\"H820_H850_Result_Bin\":\"剩余时间\",\"offset_y\":\"OffsetY值\",\"offset_y1\":\"OffsetY_1值\",\"offset_x\":\"OffsetX值\",
-\"offset_x1\":\"OffsetX_1值\",\"offset_r\":\"OffsetR值\",\"offset_r1\":\"OffsetR_1值\",\"p1\":\"段差值1\",\"p2\":\"段差值2\",\"p3\":\"段差值3\",\"p4\":\"段差值4\",\"p5\":\"段差值5\",\"p6\":\"段差值6\",\"p7\":\"段差值7\",\"p8\":\"段差值8\",\"p11\":\"段差_1值\",\"p21\":\"段差_2值\",\"p31\":\"段差_3值\",\"p41\":\"段差_4值\",\"p51\":\"段差_5值\",\"p61\":\"段差_6值\",\"p71\":\"段差_7值\",\"p81\":\"段差_8值\",\"bestvaule\":\"最优解值\",\"shift_p1_to_p5\":\"ShiftP1P5值\",\"shift_p2_to_p6\":\"ShiftP2P6值\",\"shift_p3_to_p7\":\"ShiftP3P7值\",\"shift_p4_to_p8\":\"ShiftP4P8值\",\"shift_p11_to_p51\":\"ShiftP11P15值\",\"shift_p21_to_p61\":\"ShiftP12P16值\",\"shift_p31_to_p71\":\"ShiftP13P17值\",\"shift_p41_to_p81\":\"ShiftP14P18值\",\"open_time\":\"open_time时间\",\"CAP15_1\":\"CAP15值1\",\"CAP26_1\":\"CAP26值1\",\"CAP37_1\":\"CAP37值1\",\"CAP48_1\":\"CAP48值1\",\"HSG15_1\":\"HSG15值1\",\"HSG26_1\":\"HSG26值1\",\"HSG37_1\":\"HSG37值1\",\"HSG48_1\":\"HSG48值1\",\"CAP15_2\":\"CAP15值2\",\"CAP26_2\":\"CAP26值2\",\"CAP37_2\":\"CAP37值2\",\"CAP48_2\":\"CAP48值2\",\"HSG15_2\":\"HSG15值2\",\"HSG26_2\":\"HSG26值2\",\"HSG37_2\":\"HSG37值2\",\"HSG48_2\":\"HSG48值2\"},\"OPResponseInfo\":{}}"
-}

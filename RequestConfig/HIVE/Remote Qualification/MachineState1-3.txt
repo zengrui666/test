@@ -1,2 +1,0 @@
-﻿http://10.0.0.2:5008/v5/capture/machinestate
-{"machine_state":当前状态,"state_change_time":"状态改变时间","data":{"previous state":以前状态,"sequence":流道编号,流道信息"sw_version":"软件版本",哈希值内容"u_id":"卡号"}}

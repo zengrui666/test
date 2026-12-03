@@ -1,7 +1,0 @@
-﻿http://10.191.246.244/api/gate
-{
-	"cmd": 16,
-	"Hwd": "令牌",
-	"Indicator": "ADD_ATTR",
-	"SerializeData": "{\"LineCode\":\"线体\",\"SectionCode\":\"工站\",\"StationCode\":工位,\"OPCategory\":\"UPLOAD_INFOS\",\"OPRequestInfo\":{\"SN\":\"产品SN\",\"OffsetX\":\"OffsetX值\",\"OffsetY\":\"OffsetY值\",\"OffsetR\":\"OffsetR值\",\"Cavity_No\":\"1\",\"P1\":\"P1值\",\"P2\":\"P2值\",\"P3\":\"P3值\",\"P4\":\"P4值\",\"P5\":\"P5值\",\"P6\":\"P6值\",\"P7\":\"P7值\",\"P8\":\"P8值\",\"ShiftP1P5\":\"ShiftP15值\",\"ShiftP2P6\":\"ShiftP26值\",\"ShiftP3P7\":\"ShiftP37值\",\"ShiftP4P8\":\"ShiftP48值\",\"BestVaule\":\"最优解值\",\"OffsetX1\":\"OffsetX_1值\",\"OffsetY1\":\"OffsetY_1值\",\"OffsetR1\":\"OffsetR_1值\",\"P11\":\"P1_1值\",\"P12\":\"P2_1值\",\"P13\":\"P3_1值\",\"P14\":\"P4_1值\",\"P15\":\"P5_1值\",\"P16\":\"P6_1值\",\"P17\":\"P7_1值\",\"P18\":\"P8_1值\",\"P11P15\":\"ShiftP15_1值\",\"P14P18\":\"ShiftP48_1值\",\"P13P17\":\"ShiftP37_1值\",\"P12P16\":\"ShiftP26_1值\",\"BestVaule1\":\"最优3\",\"AlignmentCt\":\"设备CT\",\"ShiftP\":\"1\",\"AlignmentCount\":\"调整次数\"},\"OPResponseInfo\":{}}"
-}

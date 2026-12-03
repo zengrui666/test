@@ -1,7 +1,0 @@
-﻿http://10.191.250.234/api/autogate
-{
-"cmd":16,
-"Hwd":"令牌",
-"Indicator":"QUERY_RECORD",
-"SerializeData":"{\"LineCode\":\"线体\",\"SectionCode\":\"工站\",\"StationCode\": 工位,\"OPCategory\":\"CHECK_EQUIP_HASH_INFO\",\"OPRequestInfo\":{\"vendor\":\"GTK\",\"sw_version\":\"软件版本号\",GTK_Hash值},\"OPResponseInfo\":{\"Result\":null}}"
-}

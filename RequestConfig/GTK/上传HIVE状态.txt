@@ -1,7 +1,0 @@
-﻿http://10.191.250.234/api/autogate
-{
-	"cmd": 16,
-	"Hwd": "令牌",
-	"Indicator": "ADD_RECORD",
-	"SerializeData": "{\"LineCode\":\"线体\",\"SectionCode\":\"工站\",\"StationCode\":工位,\"OPCategory\":\"DT_REPORT_UPLOAD\",\"OPRequestInfo\":{\"ERROR_CODE\":\"报警代码\", \"ERROR_MESSAGE\": \"报警信息\",\"MACHINE_NO\":\"机台在Line中的编号\",\"VENDOR_CODE\":\"COWAIN\",\"ISSUE_CATEGORY\":\"报警类别\",\"ROOT_CAUSE\":\"根本原因\",\"DRI\":\"张三\",\"ACTION\":\"解决措施\",\"FUNCTION\":\"AME\",\"UPLOAD_TIME\":\"停机时间\"},\"OPResponseInfo\":{}}","Language":"CN"
-}
