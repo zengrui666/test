@@ -9,7 +9,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\Framework\Cowain.Framework.Abstractions\Cowain.Framework.Abstractions.csproj" />
-    <ProjectReference Include="..\..\..\2297\2297\MotionBase\MotionBase\MotionBase.csproj" />
+    <ProjectReference Include="..\..\Framework\Cowain.Framework.Motion\Cowain.Framework.Motion.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System.Windows.Forms" />

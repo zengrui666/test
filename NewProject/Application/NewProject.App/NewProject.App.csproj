@@ -21,20 +21,31 @@
     <Reference Include="System.Drawing" />
   </ItemGroup>
 
-  <!-- 真机模式需要的 Inovance 原生 DLL：
-       从旧项目 bin 复制到新 App 输出目录。未找到旧 bin 时自动跳过。 -->
+  <!-- 真机模式需要的 Inovance 原生 DLL / 配置：
+       已复制到 NewProject/ThirdParty/Hardware，不再依赖旧项目。 -->
   <PropertyGroup>
-    <LegacyBinDir>$(MSBuildThisFileDirectory)..\..\..\Cowain_AutoMotion\bin\x64\Debug\</LegacyBinDir>
+    <ThirdPartyHardwareDir>$(MSBuildThisFileDirectory)..\..\..\ThirdParty\Hardware\</ThirdPartyHardwareDir>
   </PropertyGroup>
   <ItemGroup>
-    <HardwareDependency Include="$(LegacyBinDir)IMC_API_x64.dll" />
-    <HardwareDependency Include="$(LegacyBinDir)EtherCAT_DLL.dll" />
-    <HardwareDependency Include="$(LegacyBinDir)EtherCAT_DLL_x64.dll" />
+    <HardwareDependency Include="$(ThirdPartyHardwareDir)IMC_API_x64.dll" />
+    <HardwareDependency Include="$(ThirdPartyHardwareDir)EtherCAT_DLL.dll" />
+    <HardwareDependency Include="$(ThirdPartyHardwareDir)EtherCAT_DLL_x64.dll" />
+    <HardwareDependency Include="$(ThirdPartyHardwareDir)deviceconfig.xml" />
+    <HardwareDependency Include="$(ThirdPartyHardwareDir)systemconfig.xml" />
   </ItemGroup>
   <Target Name="CopyHardwareDependencies" AfterTargets="Build"
-          Condition="Exists('$(LegacyBinDir)IMC_API_x64.dll')">
+          Condition="Exists('$(ThirdPartyHardwareDir)IMC_API_x64.dll')">
     <Copy SourceFiles="@(HardwareDependency)"
           DestinationFolder="$(OutDir)"
           SkipUnchangedFiles="true" />
   </Target>
+
+  <!-- 运行时数据：Machine.mdb 和 WorkData 复制到输出目录 Data\ 下，
+       保证新程序不依赖旧仓库的 DataBaseData。 -->
+  <ItemGroup>
+    <Content Include="..\..\Data\**\*">
+      <Link>Data\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
 </Project>

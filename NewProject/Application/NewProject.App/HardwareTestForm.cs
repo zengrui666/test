@@ -14,7 +14,7 @@ namespace NewProject.App
     /// 真机硬件测试页。
     ///
     /// 功能：
-    /// - 初始化 EtherCAT 卡并加载 DataBaseData\Machine.mdb；
+    /// - 初始化 EtherCAT 卡并加载 Data\Machine.mdb；
     /// - 列出所有输入 IO 并周期刷新值；
     /// - 列出所有输出 IO，勾选即可切换。
     ///
@@ -125,7 +125,11 @@ namespace NewProject.App
             _refreshTimer = new Timer { Interval = 200 };
             _refreshTimer.Tick += (sender, args) => RefreshIoValues();
 
-            FormClosing += (sender, args) => _refreshTimer.Stop();
+            FormClosing += (sender, args) =>
+            {
+                _refreshTimer.Stop();
+                _root.Shutdown();
+            };
         }
 
         /// <summary>创建统一风格的 ListView。</summary>

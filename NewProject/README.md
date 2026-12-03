@@ -1,6 +1,6 @@
 # NewProject — 干净框架骨架
 
-这是从旧项目 `Cowain_AutoMotion` 抽出的新项目骨架，用于替换 `Machine/Process` 下的全部旧流程。
+这是新项目的独立骨架，已从旧项目解耦：流程引擎、驱动、运行数据和原生依赖都已复制进 `NewProject`。
 
 当前骨架可以编译、可以运行（仿真 IO），不依赖运动卡，适合先验证流程树、UI、日志。
 
@@ -18,9 +18,12 @@ NewProject/
 │  │   ILogService
 │  │   IConfigStore
 │  │   IUiStatus
-│  └─ Cowain.Framework.Infrastructure/   # 基础实现
-│      FileLogService
-│      InMemoryConfigStore
+│  ├─ Cowain.Framework.Infrastructure/   # 基础实现
+│  │   FileLogService
+│  │   InMemoryConfigStore
+│  └─ Cowain.Framework.Motion/           # 自带流程引擎/驱动(namespace MotionBase)
+│      Base / Drv* / ImcApi
+│      OpenOffice/AddMDBMachineData.cs
 ├─ Application/
 │  ├─ NewProject.Machine/                # 机器根节点 + 工位 + 硬件服务
 │  │   MachineRoot                       # 仿真模式
@@ -28,15 +31,21 @@ NewProject/
 │  │   EmptyStation                      # 空工位模板
 │  │   MachineContext
 │  │   SimulationHardwareService         # 仿真 IO
-│  │   MotionHardwareService             # 真机 IO(MotionBase 静态列表)
-│  │   MachinePaths                      # 查找 DataBaseData\Machine.mdb
+│  │   MotionHardwareService             # 真机 IO(Cowain.Framework.Motion 静态列表)
+│  │   MachinePaths                      # 查找 Data\Machine.mdb
 │  │   FlowWait                          # 非阻塞等待
-│  │   EnumParam                         # 从旧项目复制的硬件枚举
+│  │   EnumParam                         # 硬件枚举(自带)
 │  └─ NewProject.App/                    # WinExe 壳
 │      Program
 │      MainForm
 │      HardwareTestForm                  # 真机 IO 测试页
-└─ (引用) 2297/2297/MotionBase           # 现有流程引擎（Base / Drv*）
+├─ ThirdParty/
+│  ├─ NPOI/                              # NPOI DLL
+│  └─ Hardware/                          # 原生 DLL 本地放置 + deviceconfig/systemconfig
+└─ Data/
+   ├─ Machine.mdb                        # 硬件/IO/电机定义
+   ├─ WorkData/MYTEST.xml                # 工作数据
+   └─ Config/ERROR.xls                   # 电机/阀错误码表
 ```
 
 依赖方向：
@@ -47,7 +56,7 @@ NewProject.App
    ├─ Cowain.Framework.Infrastructure
    └─ Cowain.Framework.Abstractions
           ▲
-          └─ MotionBase (Base / Drv*)
+          └─ Cowain.Framework.Motion (Base / Drv*)
 ```
 
 **Framework 不引用 Application。** 新工位只依赖 `IFlowContext`。
@@ -78,7 +87,7 @@ Release：
 ```
 
 > 新项目是 SDK-style `net48` 项目；首次构建必须 restore 一次。
-> 旧 `MotionBase` 仍使用旧式 csproj，通过 ProjectReference 引入。
+> 解决方案已自包含：不引用旧项目、`2297` 目录或旧 bin。
 
 ---
 
@@ -150,7 +159,7 @@ Release：
 
 ## 5.1 非阻塞等待（FlowWait）
 
-旧项目常用 `timerDelay.Enabled` 表示“还在等待”。新骨架提供 `FlowWait`，语义更直观：
+传统写法常用 `timerDelay.Enabled` 表示“还在等待”。新骨架提供 `FlowWait`，语义更直观：
 
 ```csharp
 private readonly FlowWait _wait = new FlowWait();
@@ -202,8 +211,8 @@ public override void StepCycle(ref double dbTime)
 
 主界面点击「硬件测试」打开 `HardwareTestForm`：
 
-1. 自动从 exe 目录向上查找 `DataBaseData\Machine.mdb`；
-2. 点击「初始化硬件」后，`HardwareMachineRoot` 调用 `MotionBase.StartInitial()`：
+1. 自动从 exe 目录向上查找 `Data\Machine.mdb`（构建时会复制到输出目录）；
+2. 点击「初始化硬件」后，`HardwareMachineRoot` 调用 `Cowain.Framework.Motion` 的 `StartInitial()`：
    - 创建 EtherCAT 卡；
    - 加载 Machine.mdb 的 IO/电机/阀；
    - 启动 Base 根 CycleThread（唯一调度线程）；
@@ -214,16 +223,19 @@ public override void StepCycle(ref double dbTime)
 说明：
 - `HardwareMachineRoot.Cycle` 重写为「根节点 + 递归 Tick 子节点」，仍保持单线程调度。
 - 工位必须在 `InitializeHardware()` 完成后再 `AddStation`，避免 Base 给工位创建独立线程。
-- `NewProject.App.csproj` 会把 `IMC_API_x64.dll` / `EtherCAT_DLL*.dll` 从旧项目 bin 复制到输出目录。
+- `NewProject.App.csproj` 会把 `ThirdParty\Hardware` 下的 DLL/XML 复制到输出目录，并把 `Data\` 复制到输出目录。
+- `ThirdParty\Hardware\*.dll` 不纳入 Git（EtherCAT DLL 各约 98MB），请按 `ThirdParty\Hardware\README.md` 从汇川驱动目录放置。
+- 开卡失败会记录最后阶段/返回码；初始化成功后启动 `CardHealthMonitor`，每秒检查主站是否处于 OP，掉线/非 OP 时通过 UI 报警。
 - 没有运动卡时，初始化会超时并提示；仿真模式不受影响。
 
 ## 6. 接入真实硬件的下一步
 
 已完成：
-- `MotionHardwareService`：基于 `MotionBase` 静态 IO 列表实现 `IHardwareService`。
+- `MotionHardwareService`：基于 `Cowain.Framework.Motion` 静态 IO 列表实现 `IHardwareService`。
 - `HardwareMachineRoot`：`StartInitial()` 初始化真机 + 单线程 Tick。
 - `HardwareTestForm`：输入/输出 IO 手动测试。
-- `EnumParam`：从旧项目复制，名称与 `Machine.mdb` 保持一致。
+- `CardHealthMonitor`：主站 OP 状态监控与掉线提示。
+- `EnumParam`：已随项目自带，名称与 `Data\Machine.mdb` 保持一致。
 
 下一步：
 1. **实现新机台工位流程**
@@ -234,7 +246,7 @@ public override void StepCycle(ref double dbTime)
    - 增加 `IMotor` / `IValve` / `IPoint`，用于轴点动、气缸动作和点位示教。
 3. **接入配置**
    - 用 JSON 实现替换 `InMemoryConfigStore`。
-   - 参考旧项目 `JsonHelper` 的主文件 + 开机备份机制。
+   - 参考“主文件 + 开机备份”的 JSON 持久化模式。
 4. **拆分 UI**
    - 当前 `MainForm` 是骨架壳。
    - 后续可把旧 `frm_Main` / `SettingForm` 的通用部分迁入 `Cowain.Framework.UI`，业务页面放回 `NewProject.App`。

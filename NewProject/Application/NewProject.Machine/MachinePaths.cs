@@ -6,8 +6,9 @@ namespace NewProject.Machine
     /// <summary>
     /// 新项目的运行时路径解析。
     ///
-    /// 真机模式复用旧项目的 DataBaseData\Machine.mdb 和 WorkData，
-    /// 因此需要从 exe 所在目录向上查找仓库根目录。
+    /// 真机模式使用 NewProject\Data\Machine.mdb 和 WorkData，
+    /// 构建时会复制到程序输出目录的 Data\ 下；
+    /// 如果从仓库内运行，也会从 exe 目录向上查找 NewProject\Data。
     /// </summary>
     public sealed class MachinePaths
     {
@@ -24,7 +25,7 @@ namespace NewProject.Machine
         public string WorkDataFile { get; private set; }
 
         /// <summary>
-        /// 从当前 exe 所在目录向上查找 DataBaseData\Machine.mdb。
+        /// 从当前 exe 所在目录向上查找 Data\Machine.mdb。
         /// 找不到时抛出 FileNotFoundException，避免运行到一半才发现路径错误。
         /// </summary>
         public static MachinePaths Resolve()
@@ -33,10 +34,10 @@ namespace NewProject.Machine
 
             for (int i = 0; i < 12; i++)
             {
-                string mdb = Path.Combine(directory, "DataBaseData", "Machine.mdb");
+                string mdb = Path.Combine(directory, "Data", "Machine.mdb");
                 if (File.Exists(mdb))
                 {
-                    string workDirectory = Path.Combine(directory, "DataBaseData", "WorkData");
+                    string workDirectory = Path.Combine(directory, "Data", "WorkData");
                     return new MachinePaths
                     {
                         RepoRoot = directory,
@@ -56,7 +57,7 @@ namespace NewProject.Machine
             }
 
             throw new FileNotFoundException(
-                "未找到 DataBaseData\\Machine.mdb。请从仓库目录运行，或把 DataBaseData 复制到程序目录。");
+                "未找到 Data\\Machine.mdb。请从仓库目录运行，或把 NewProject\\Data 复制到程序目录。");
         }
     }
 }

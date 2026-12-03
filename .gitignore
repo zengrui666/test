@@ -24,6 +24,8 @@ packages/
 # Runtime logs and transient data
 Cowain_AutoMotion/Record/
 NewProject/Application/NewProject.App/net48/
+# 大型厂商原生 DLL：本地放置在 ThirdParty/Hardware，不纳入 Git
+NewProject/ThirdParty/Hardware/*.dll
 *.ldb
 *.log
 

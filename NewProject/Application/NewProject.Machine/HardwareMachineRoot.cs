@@ -14,7 +14,7 @@ namespace NewProject.Machine
     /// - 重写 Cycle：先执行根节点自身，再递归 Tick 所有子节点；
     /// - 工位在初始化完成后再 AddStation，避免 Base 为旧子节点创建独立步骤线程。
     ///
-    /// 这样仍保持“单线程 Tick”的模型，同时复用旧项目的硬件初始化。
+    /// 这样仍保持“单线程 Tick”的模型，同时复用 Cowain.Framework.Motion 的硬件初始化。
     /// </summary>
     public sealed class HardwareMachineRoot : Base
     {
@@ -26,6 +26,9 @@ namespace NewProject.Machine
 
         /// <summary>是否已经成功完成硬件初始化。</summary>
         private bool _initialized;
+
+        /// <summary>EtherCAT 主站健康监控；初始化成功后启动。</summary>
+        private CardHealthMonitor _health;
 
         /// <summary>
         /// 创建真机根节点。
@@ -71,6 +74,7 @@ namespace NewProject.Machine
                 if (GetInitCompleted() && GetInitialStatus(ref retCode))
                 {
                     _initialized = true;
+                    StartHealthMonitor();
                     _ctx.Ui.SetMachineState("待命");
                     _ctx.Ui.Log("硬件初始化完成");
                     return true;
@@ -80,7 +84,10 @@ namespace NewProject.Machine
             }
 
             _ctx.Ui.SetMachineState("初始化失败");
-            _ctx.Ui.ShowError("硬件初始化超时，返回码: " + retCode);
+            string detail = string.IsNullOrEmpty(DrvECatCard.LastErrorMessage)
+                ? "返回码: " + retCode
+                : DrvECatCard.LastErrorMessage;
+            _ctx.Ui.ShowError("硬件初始化超时: " + detail);
             return false;
         }
 
@@ -122,6 +129,57 @@ namespace NewProject.Machine
             {
                 Tick(child, ref dt);
             }
+        }
+
+        /// <summary>
+        /// 启动主站健康监控。只在初始化成功后调用一次。
+        /// </summary>
+        private void StartHealthMonitor()
+        {
+            if (_health != null)
+            {
+                return;
+            }
+
+            _health = new CardHealthMonitor(1000);
+            _health.StatusChanged += OnCardHealthChanged;
+            _health.Start();
+        }
+
+        /// <summary>
+        /// 主站状态变化：
+        /// - 恢复 OP：写日志并回到待命状态；
+        /// - 掉线/非 OP：写日志、提示 UI，由上层决定是否停机。
+        /// </summary>
+        private void OnCardHealthChanged(bool online, uint status)
+        {
+            if (online)
+            {
+                _ctx.Log.Info("EtherCAT 主站恢复 OP");
+                _ctx.Ui.SetMachineState("待命");
+                return;
+            }
+
+            string message = "EtherCAT 主站异常，状态=0x" + status.ToString("x8");
+            _ctx.Log.Error(message);
+            _ctx.Ui.SetMachineState("主站异常");
+            _ctx.Ui.ShowError(message);
+        }
+
+        /// <summary>
+        /// 关闭健康监控。窗体/程序退出时调用。
+        /// </summary>
+        public void Shutdown()
+        {
+            if (_health == null)
+            {
+                return;
+            }
+
+            _health.StatusChanged -= OnCardHealthChanged;
+            _health.Stop();
+            _health.Dispose();
+            _health = null;
         }
     }
 }
