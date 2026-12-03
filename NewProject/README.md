@@ -2,7 +2,7 @@
 
 这是从旧项目 `Cowain_AutoMotion` 抽出的新项目骨架，用于替换 `Machine/Process` 下的全部旧流程。
 
-当前骨架可以编译、可以运行（仿真 IO），不依赖运动卡，适合先验证流程树、UI、日志、MES/HIVE 接口。
+当前骨架可以编译、可以运行（仿真 IO），不依赖运动卡，适合先验证流程树、UI、日志。
 
 ---
 
@@ -17,24 +17,25 @@ NewProject/
 │  │   IHardwareService
 │  │   ILogService
 │  │   IConfigStore
-│  │   IMesClient
-│  │   IHiveClient
 │  │   IUiStatus
-│  │   MesResult
 │  └─ Cowain.Framework.Infrastructure/   # 基础实现
 │      FileLogService
 │      InMemoryConfigStore
-│      NullMesClient
-│      NullHiveClient
 ├─ Application/
-│  ├─ NewProject.Machine/                # 机器根节点 + 空工位 + 仿真硬件
-│  │   MachineRoot
-│  │   EmptyStation
+│  ├─ NewProject.Machine/                # 机器根节点 + 工位 + 硬件服务
+│  │   MachineRoot                       # 仿真模式
+│  │   HardwareMachineRoot               # 真机模式(StartInitial + 单线程 Tick)
+│  │   EmptyStation                      # 空工位模板
 │  │   MachineContext
-│  │   SimulationHardwareService
+│  │   SimulationHardwareService         # 仿真 IO
+│  │   MotionHardwareService             # 真机 IO(MotionBase 静态列表)
+│  │   MachinePaths                      # 查找 DataBaseData\Machine.mdb
+│  │   FlowWait                          # 非阻塞等待
+│  │   EnumParam                         # 从旧项目复制的硬件枚举
 │  └─ NewProject.App/                    # WinExe 壳
 │      Program
 │      MainForm
+│      HardwareTestForm                  # 真机 IO 测试页
 └─ (引用) 2297/2297/MotionBase           # 现有流程引擎（Base / Drv*）
 ```
 
@@ -109,14 +110,13 @@ Release：
 - 流程树：`MachineRoot -> EmptyStation`，继承 `MotionBase.Base`。
 - 自有 `FlowScheduler`（10ms 调度整棵树）。
 - Home / Auto / Pause / Stop 生命周期。
-- `IFlowContext` 注入：硬件、日志、配置、MES、HIVE、UI。
+- `IFlowContext` 注入：硬件、日志、配置、UI。
 - 仿真 IO 与 WinForms 状态输出。
 - SDK-style 分层项目，编译期强制 Framework/Application 依赖方向。
 
 ### 尚未接入
 - 真实 MotionBase 硬件初始化（`StartInitial()`、`Machine.mdb`、EtherCAT 卡）。
 - JSON 配置持久化（当前 `InMemoryConfigStore`）。
-- 真实的 MES / HIVE 实现（当前 `NullMesClient` / `NullHiveClient`）。
 - 具体工位流程（`Machine/Process` 旧代码已不在此项目内）。
 
 ---
@@ -142,7 +142,6 @@ Release：
 3. 不要在工位里直接访问：
    - `frm_Main.GetInstance()`
    - `MachineDataDefine` 全局静态字段
-   - `HIVE.HIVEInstance`
    - `HardWareControl` 静态查找
 
    全部通过 `IFlowContext` / 接口访问。
@@ -199,21 +198,44 @@ public override void StepCycle(ref double dbTime)
 
 `MachineRoot.StepCycle` / `HomeCycle` 的注释里保留了多工位编排示例。
 
+## 5.3 真机硬件测试
+
+主界面点击「硬件测试」打开 `HardwareTestForm`：
+
+1. 自动从 exe 目录向上查找 `DataBaseData\Machine.mdb`；
+2. 点击「初始化硬件」后，`HardwareMachineRoot` 调用 `MotionBase.StartInitial()`：
+   - 创建 EtherCAT 卡；
+   - 加载 Machine.mdb 的 IO/电机/阀；
+   - 启动 Base 根 CycleThread（唯一调度线程）；
+3. 初始化完成后：
+   - 左侧列出所有输入 IO，并每 200ms 刷新 ON/OFF；
+   - 右侧列出所有输出 IO，勾选即可切换。
+
+说明：
+- `HardwareMachineRoot.Cycle` 重写为「根节点 + 递归 Tick 子节点」，仍保持单线程调度。
+- 工位必须在 `InitializeHardware()` 完成后再 `AddStation`，避免 Base 给工位创建独立线程。
+- `NewProject.App.csproj` 会把 `IMC_API_x64.dll` / `EtherCAT_DLL*.dll` 从旧项目 bin 复制到输出目录。
+- 没有运动卡时，初始化会超时并提示；仿真模式不受影响。
+
 ## 6. 接入真实硬件的下一步
 
-1. **实现 `MotionHardwareService : IHardwareService`**
-   - 基于 `MotionBase.DrvIO` / `DrvMotor` / `DrvValve`。
-   - 保留按名称查找，但启动时校验名称是否存在于 `Machine.mdb`。
-2. **替换调度器**
-   - 当前 `MachineRoot` 使用自有 `SchedulerLoop`，避免无卡环境启动 EtherCAT。
-   - 真机版本可改为 `StartInitial()` / `StartStepCycle()`，或继续使用自有调度器并单独初始化硬件。
+已完成：
+- `MotionHardwareService`：基于 `MotionBase` 静态 IO 列表实现 `IHardwareService`。
+- `HardwareMachineRoot`：`StartInitial()` 初始化真机 + 单线程 Tick。
+- `HardwareTestForm`：输入/输出 IO 手动测试。
+- `EnumParam`：从旧项目复制，名称与 `Machine.mdb` 保持一致。
+
+下一步：
+1. **实现新机台工位流程**
+   - 提供新机台的工位列表、动作顺序、互锁/安全条件。
+   - 每个工位继承 `Base`，只使用 `IFlowContext`。
+   - 在 `InitializeHardware()` 完成后通过 `AddStation` 加入。
+2. **扩展硬件服务**
+   - 增加 `IMotor` / `IValve` / `IPoint`，用于轴点动、气缸动作和点位示教。
 3. **接入配置**
    - 用 JSON 实现替换 `InMemoryConfigStore`。
    - 参考旧项目 `JsonHelper` 的主文件 + 开机备份机制。
-4. **接入 MES/HIVE**
-   - 把旧项目 `Mes/Core`、`Mes/Tool`、`Mes/Hive` 中通用部分迁入 `Cowain.Framework.Mes`。
-   - 用 `IMesClient` / `IHiveClient` 接口适配，避免工位直接依赖 `HTTPRequest` 或静态单例。
-5. **拆分 UI**
+4. **拆分 UI**
    - 当前 `MainForm` 是骨架壳。
    - 后续可把旧 `frm_Main` / `SettingForm` 的通用部分迁入 `Cowain.Framework.UI`，业务页面放回 `NewProject.App`。
 

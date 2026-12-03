@@ -20,4 +20,21 @@
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Drawing" />
   </ItemGroup>
+
+  <!-- 真机模式需要的 Inovance 原生 DLL：
+       从旧项目 bin 复制到新 App 输出目录。未找到旧 bin 时自动跳过。 -->
+  <PropertyGroup>
+    <LegacyBinDir>$(MSBuildThisFileDirectory)..\..\..\Cowain_AutoMotion\bin\x64\Debug\</LegacyBinDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <HardwareDependency Include="$(LegacyBinDir)IMC_API_x64.dll" />
+    <HardwareDependency Include="$(LegacyBinDir)EtherCAT_DLL.dll" />
+    <HardwareDependency Include="$(LegacyBinDir)EtherCAT_DLL_x64.dll" />
+  </ItemGroup>
+  <Target Name="CopyHardwareDependencies" AfterTargets="Build"
+          Condition="Exists('$(LegacyBinDir)IMC_API_x64.dll')">
+    <Copy SourceFiles="@(HardwareDependency)"
+          DestinationFolder="$(OutDir)"
+          SkipUnchangedFiles="true" />
+  </Target>
 </Project>

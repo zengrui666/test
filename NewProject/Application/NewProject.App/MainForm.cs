@@ -12,7 +12,7 @@ namespace NewProject.App
     /// 骨架主界面。
     ///
     /// 职责：
-    /// - 作为 Composition Root 创建日志、配置、MES/HIVE、硬件和机器根节点；
+    /// - 作为 Composition Root 创建日志、配置、硬件和机器根节点；
     /// - 提供初始化 / 回 Home / 启动 / 暂停 / 停止按钮；
     /// - 实现 IUiStatus，把后台线程的输出安全地切回 UI 线程。
     ///
@@ -44,7 +44,7 @@ namespace NewProject.App
 
         /// <summary>
         /// 创建界面并完成服务组装。
-        /// 组装顺序：日志/配置/MES/HIVE -> MachineContext -> MachineRoot。
+        /// 组装顺序：日志/配置 -> MachineContext -> MachineRoot。
         /// </summary>
         public MainForm()
         {
@@ -80,6 +80,7 @@ namespace NewProject.App
             buttonPanel.Controls.Add(CreateButton("启动", OnStart));
             buttonPanel.Controls.Add(CreateButton("暂停/继续", OnPause));
             buttonPanel.Controls.Add(CreateButton("停止", OnStop));
+            buttonPanel.Controls.Add(CreateButton("硬件测试", OnHardwareTest));
             buttonPanel.Controls.Add(_stateLabel);
             buttonPanel.Controls.Add(_stationLabel);
 
@@ -97,14 +98,12 @@ namespace NewProject.App
             Controls.Add(rootLayout);
 
             // ---- Composition Root ----
-            // 第一版：文件日志 + 内存配置 + 空 MES/HIVE + 仿真 IO。
+            // 第一版：文件日志 + 内存配置 + 仿真 IO。
             var logService = new FileLogService(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "logs"));
             _ctx = new MachineContext(
                 _sim,
                 logService,
                 new InMemoryConfigStore(),
-                new NullMesClient(),
-                new NullHiveClient(),
                 this);
 
             _machine = new MachineRoot(_ctx, _sim);
@@ -170,6 +169,26 @@ namespace NewProject.App
         private void OnStop(object sender, EventArgs e)
         {
             _machine.Stop();
+        }
+
+        /// <summary>
+        /// 打开真机硬件测试页：初始化 EtherCAT/Machine.mdb，
+        /// 读取输入、勾选输出。用于第一次接真机时验证硬件与 IO 名称。
+        /// </summary>
+        private void OnHardwareTest(object sender, EventArgs e)
+        {
+            try
+            {
+                MachinePaths paths = MachinePaths.Resolve();
+                using (var form = new HardwareTestForm(paths))
+                {
+                    form.ShowDialog(this);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, ex.Message, "硬件测试", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         /// <summary>刷新工位计数与状态文本。</summary>

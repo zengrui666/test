@@ -11,8 +11,30 @@ using Inovance.InoMotionCotrollerShop.InoServiceContract.EtherCATConfigApi;
 
 namespace MotionBase
 {
+    /// <summary>
+    /// 汇川（Inovance）EtherCAT 轴卡驱动。
+    ///
+    /// 职责：
+    /// - 打开/关闭控制卡句柄（ImcApi.IMC_OpenCardHandle / IMC_CloseCard）；
+    /// - 下载 deviceconfig.xml、systemconfig.xml；
+    /// - 扫描 EtherCAT 总线，使主站进入 OP 状态；
+    /// - 维护全局“卡是否已打开”的标志。
+    ///
+    /// 注意：
+    /// - 卡句柄保存在静态 Sys_Define.m_cardHandle；
+    /// - m_bisOpenCard 也是静态的，因此一个进程内通常只由第一个实例真正开卡；
+    /// - 真实硬件依赖 IMC_API_x64.dll / EtherCAT_DLL*.dll。
+    /// </summary>
     public class DrvECatCard:DrvCard
     {
+        /// <summary>
+        /// 创建轴卡对象，但不自动开卡。
+        /// </summary>
+        /// <param name="parent">父节点。</param>
+        /// <param name="strEName">英文名。</param>
+        /// <param name="strCName">中文名。</param>
+        /// <param name="CardNumberID">卡序号，第一张卡从 0 开始。</param>
+        /// <param name="ErrCodeBase">错误码基准值。</param>
         public DrvECatCard(Base parent, String strEName, String strCName, ushort CardNumberID, int ErrCodeBase)   //第一張 DncNet CardNumberID由0開始
             : base(parent, strEName, strCName, ErrCodeBase)
         {
@@ -25,6 +47,15 @@ namespace MotionBase
             //--------------
             m_bisOpen = false;
         }
+        /// <summary>
+        /// 创建轴卡对象。
+        /// </summary>
+        /// <param name="parent">父节点。</param>
+        /// <param name="strEName">英文名。</param>
+        /// <param name="strCName">中文名。</param>
+        /// <param name="CardNumberID">卡序号，第一张卡从 0 开始。</param>
+        /// <param name="bOpenCard">true 时构造后立即 OpenCard()。</param>
+        /// <param name="ErrCodeBase">错误码基准值。</param>
         public DrvECatCard(Base parent, String strEName, String strCName, ushort CardNumberID,bool bOpenCard ,int ErrCodeBase)   //第一張 DncNet CardNumberID由0開始
             : base(parent, strEName, strCName, ErrCodeBase)
         {
@@ -39,27 +70,66 @@ namespace MotionBase
             if (bOpenCard)  //開卡 & Init
                 OpenCard();
         }
+        /// <summary>析构时尝试关闭卡，避免句柄泄漏。</summary>
         ~DrvECatCard()
         {
             CloseCard();
         }
         //---------------------------
 
+        /// <summary>
+        /// 全局卡状态：true 表示控制卡已打开并初始化成功。
+        /// 静态字段意味着同一进程内多个 DrvECatCard 共享同一个开卡状态。
+        /// </summary>
         static bool m_bisOpenCard = false;
+
+        /// <summary>历史字段：检测到的卡数量，当前代码未使用。</summary>
         static ushort m_existcard = 0;
         //--------
+
+        /// <summary>卡序号，第一张卡为 0。</summary>
         ushort nCardNumberID;
-        ushort  rc;
+
+        /// <summary>历史/预留字段，当前代码未使用。</summary>
+        ushort rc;
+
+        /// <summary>卡号，供 GetCardNo() 返回。</summary>
         ushort gCardNo = 0;
+
+        /// <summary>
+        /// 卡号列表，默认 99 表示“未开卡”。
+        /// 预留给多卡场景，当前代码只使用 gCardNo。
+        /// </summary>
         ushort[] gCardNoList = new ushort[16];
         //---------------------------
+
+        /// <summary>
+        /// 实例级开卡标记。
+        /// 注意：它隐藏了基类 DrvCard.m_bisOpen（CS0108），实际开卡状态以静态
+        /// m_bisOpenCard 为准。
+        /// </summary>
         protected bool m_bisOpen;
         //---------------------------
+        /// <summary>
+        /// 控制卡是否已经打开并初始化成功。
+        /// 读取的是静态 m_bisOpenCard，所有实例共享。
+        /// </summary>
         public bool CardisOpen()
         {
             return m_bisOpenCard;
         }
 
+        /// <summary>
+        /// 打开控制卡并完成初始化。
+        ///
+        /// 流程：
+        /// 1. IMC_OpenCardHandle 取得句柄；
+        /// 2. IMC_CloseCard 先关闭一次，再重新打开，用于复位句柄；
+        /// 3. IMC_GetECATMasterSts 检查主站是否处于 OP；
+        /// 4. 如果还没有 OP，调用 CardInit() 下载配置并扫描总线。
+        ///
+        /// 返回：最终卡处于可用状态返回 true。
+        /// </summary>
         virtual public bool OpenCard()
         {
             UInt32 m_retRtn, m_retRtn1, m_retRtn2;             //函数接口返回值
@@ -114,6 +184,10 @@ namespace MotionBase
             //-------------
             return m_bisOpenCard;
         }  //OpenCard & Init
+        /// <summary>
+        /// 关闭控制卡句柄，并把全局 m_bisOpenCard 置为 false。
+        /// 返回 true 表示关闭成功；卡本来就没打开时返回 false。
+        /// </summary>
         virtual public bool CloseCard()
         {
             UInt32 m_retRtn;             //函数接口返回值
@@ -134,6 +208,15 @@ namespace MotionBase
             }
             return bRet;
         }
+        /// <summary>
+        /// 初始化 EtherCAT 主站：
+        ///
+        /// 1. IMC_DownLoadDeviceConfig：下载 deviceconfig.xml（设备参数）；
+        /// 2. IMC_ScanCardECAT(..., 1)：阻塞式扫描总线，建立从站连接；
+        /// 3. IMC_DownLoadSystemConfig：下载 systemconfig.xml（系统参数）。
+        ///
+        /// 三步任一失败则返回 false。
+        /// </summary>
         public bool CardInit()
         {
             bool bRet = true;
@@ -178,6 +261,7 @@ namespace MotionBase
             //---------------
             return bRet;
         }
+        /// <summary>返回当前卡号。</summary>
         public ushort GetCardNo()
         {
             return gCardNo;

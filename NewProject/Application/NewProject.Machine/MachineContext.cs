@@ -16,22 +16,16 @@ namespace NewProject.Machine
         /// <param name="hardware">硬件访问（真实或仿真）。</param>
         /// <param name="log">日志服务。</param>
         /// <param name="config">配置存储。</param>
-        /// <param name="mes">MES 客户端。</param>
-        /// <param name="hive">HIVE 客户端。</param>
         /// <param name="ui">UI 状态输出。</param>
         public MachineContext(
             IHardwareService hardware,
             ILogService log,
             IConfigStore config,
-            IMesClient mes,
-            IHiveClient hive,
             IUiStatus ui)
         {
             Hardware = hardware;
             Log = log;
             Config = config;
-            Mes = mes;
-            Hive = hive;
             Ui = ui;
         }
 
@@ -43,12 +37,6 @@ namespace NewProject.Machine
 
         /// <summary>配置存储。</summary>
         public IConfigStore Config { get; private set; }
-
-        /// <summary>MES 客户端。</summary>
-        public IMesClient Mes { get; private set; }
-
-        /// <summary>HIVE 客户端。</summary>
-        public IHiveClient Hive { get; private set; }
 
         /// <summary>UI 状态输出。</summary>
         public IUiStatus Ui { get; private set; }

@@ -15,7 +15,7 @@ namespace NewProject.Machine
     /// 关键点：
     /// - 继承 MotionBase.Base，使用 StepCycle/HomeCycle 状态机；
     /// - 只通过 IFlowContext 访问硬件和 UI；
-    /// - 不访问 frm_Main、MachineDataDefine、HIVE 单例等旧静态入口。
+    /// - 不访问 frm_Main、MachineDataDefine 等旧静态入口。
     /// </summary>
     public sealed class EmptyStation : Base
     {
@@ -38,7 +38,7 @@ namespace NewProject.Machine
             完成,
         }
 
-        /// <summary>流程上下文（硬件、日志、MES、UI 等）。</summary>
+        /// <summary>流程上下文（硬件、日志、UI 等）。</summary>
         private readonly IFlowContext _ctx;
 
         /// <summary>仿真硬件；真实项目改为 IHardwareService 或更细的接口。</summary>

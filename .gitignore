@@ -23,6 +23,7 @@ packages/
 
 # Runtime logs and transient data
 Cowain_AutoMotion/Record/
+NewProject/Application/NewProject.App/net48/
 *.ldb
 *.log
 
