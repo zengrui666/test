@@ -269,6 +269,8 @@ motion.GetValveNames();
 - `HardwareMachineRoot`：`StartInitial()` 初始化真机 + 单线程 Tick。
 - `HardwareTestForm`：输入/输出 IO 手动测试。
 - `CardHealthMonitor`：主站 OP 状态监控与掉线提示。
+- `DrvECatIO`：IO 编号缓存 + 错误日志 5 秒限频。
+- `ErrorCodeTable`：ERROR.xls 只解析一次，供电机/阀共享。
 - `EnumParam`：已随项目自带，名称与 `Data\Machine.mdb` 保持一致。
 
 下一步：

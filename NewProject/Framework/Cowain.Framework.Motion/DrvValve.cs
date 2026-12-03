@@ -353,7 +353,7 @@ namespace MotionBase
                     baseDirectory = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Data");
                 }
                 string striniFilePath = System.IO.Path.Combine(baseDirectory, "Config", "ERROR.xls");
-                List<string[]> lists = ExcelHelper_.ReadFromExcel(striniFilePath, "ERROR");
+                List<string[]> lists = ErrorCodeTable.Read(striniFilePath);
                 List<string> datas = new List<string>();
                 for (int i = 0; i < lists.Count; i++)
                 {
